@@ -1,0 +1,190 @@
+"""Saatlik: kanal repolarının 'social-*' artifact'larını (video.mp4 + post.json) Instagram Reels ve TikTok'a koyar.
+
+Her kanal = channels.json'da bir slug; hesap token'ları tokens.enc'de (vault.py). Bir hesap için yuva saati
+(hours, UTC) geldiyse ve o yuvada gönderi yoksa, son 30 saatin henüz gönderilmemiş en eski videosu gönderilir.
+Ilk 7 gün günde 1 gönderi (yeni hesap ısınması). Durum: state.json (commit'lenir).
+Env: SOCIAL_KEY, GITHUB_TOKEN, TT_MODE (inbox|direct), ONLY (virgüllü slug), DRY=1, TELEGRAM_BOT_TOKEN/CHAT_ID (ops.).
+"""
+import io
+import json
+import os
+import re
+import sys
+import time
+import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+import ig
+import tt
+import vault
+
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / 'state.json'
+GH = 'https://api.github.com'
+HDR = {'Authorization': f"Bearer {os.environ.get('GITHUB_TOKEN', '')}", 'Accept': 'application/vnd.github+json'}
+NOW = datetime.now(timezone.utc)
+DRY = os.environ.get('DRY') == '1'
+
+
+def tg(text):
+    t, c = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
+    if t and c:
+        try:
+            requests.post(f'https://api.telegram.org/bot{t}/sendMessage', timeout=20,
+                          data={'chat_id': c, 'text': text[:4000], 'disable_web_page_preview': 'true'})
+        except requests.RequestException:
+            pass
+
+
+def five_tags(caption):
+    """Instagram: en fazla 5 etiket (fazlası silinir, metin korunur)."""
+    seen = []
+    def keep(m):
+        if len(seen) < 5 and m.group(0).lower() not in seen:
+            seen.append(m.group(0).lower()); return m.group(0)
+        return ''
+    return re.sub(r'[ \t]{2,}', ' ', re.sub(r'#\w+', keep, caption)).strip()
+
+
+def artifacts(repo, workflow, state):
+    since = (NOW - timedelta(hours=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    r = requests.get(f'{GH}/repos/{repo}/actions/artifacts', headers=HDR, params={'per_page': 100}, timeout=30)
+    r.raise_for_status()
+    out = []
+    for a in r.json().get('artifacts', []):
+        if not a['name'].startswith('social-') or a['expired'] or a['created_at'] < since:
+            continue
+        if workflow:                                          # aynı repoda iki kanal (konusan-meyveler TR/EN)
+            run = str(a['workflow_run']['id'])
+            wf = state['runs'].get(run)
+            if wf is None:
+                rr = requests.get(f'{GH}/repos/{repo}/actions/runs/{run}', headers=HDR, timeout=30)
+                wf = state['runs'][run] = Path(rr.json().get('path', '')).name if rr.ok else ''
+            if wf != workflow:
+                continue
+        out.append(a)
+    return sorted(out, key=lambda a: a['created_at'])
+
+
+_zip = {}
+
+
+def fetch(a):
+    if a['id'] not in _zip:
+        z = requests.get(a['archive_download_url'], headers=HDR, timeout=300)
+        z.raise_for_status()
+        with zipfile.ZipFile(io.BytesIO(z.content)) as zf:
+            _zip[a['id']] = {Path(n).name: zf.read(n) for n in zf.namelist()}
+    return _zip[a['id']]
+
+
+def slot_open(ch, acc, plat, slug, state):
+    """Şu an açık yuvanın başlangıcı (yoksa None). Yuva saati + 3 saat içinde, o yuvadan sonra gönderi yoksa açık."""
+    since = datetime.fromisoformat(acc['since'])
+    hours = ch['hours'][:1] if NOW - since < timedelta(days=7) else ch['hours']
+    last = state['last'].get(f'{plat}:{slug}')
+    for h in hours:
+        for day in (0, 1):
+            start = (NOW - timedelta(days=day)).replace(hour=h, minute=0, second=0, microsecond=0)
+            if start <= NOW < start + timedelta(hours=3) and (not last or datetime.fromisoformat(last) < start):
+                return start
+    return None
+
+
+def refresh_all(data):
+    changed = False
+    for slug, acc in data['ig'].items():
+        if NOW - datetime.fromisoformat(acc['refreshed']) > timedelta(days=7):
+            try:
+                acc['token'] = ig.refresh(acc['token'])['access_token']
+                acc['refreshed'] = NOW.isoformat(); changed = True
+                print(f'::add-mask::{acc["token"]}')
+            except Exception as e:  # noqa: BLE001
+                tg(f'⚠️ Instagram {slug}: token yenilenemedi — {e}')
+    for slug, acc in data['tt'].items():
+        if acc['expires'] - time.time() < 3600:
+            try:
+                acc.update(tt.refresh(data['app'], acc)); changed = True
+                print(f'::add-mask::{acc["access"]}'); print(f'::add-mask::{acc["refresh"]}')
+            except Exception as e:  # noqa: BLE001
+                tg(f'⚠️ TikTok {slug}: token yenilenemedi — {e}')
+    return changed
+
+
+def main():
+    chans = {k: v for k, v in json.loads((ROOT / 'channels.json').read_text(encoding='utf-8')).items() if k != '_'}
+    only = [s for s in os.environ.get('ONLY', '').split(',') if s]
+    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
+    for k in ('posted', 'last', 'runs', 'fails'):
+        state.setdefault(k, {})
+    data = vault.load()
+    for s in vault.secrets(data):
+        print(f'::add-mask::{s}')
+    dirty = refresh_all(data)
+    tt_mode = os.environ.get('TT_MODE') or 'inbox'
+    for slug, ch in chans.items():
+        if only and slug not in only:
+            continue
+        accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p]}
+        due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state))}
+        if not due:
+            continue
+        try:
+            arts = artifacts(ch['repo'], ch.get('workflow'), state)
+        except Exception as e:  # noqa: BLE001
+            print(f'{slug}: artifact listesi alınamadı: {e}'); continue
+        for plat in due:
+            for a in arts:
+                key = f"{plat}:{ch['repo']}#{a['id']}"
+                if key in state['posted'] or state['fails'].get(key, 0) >= 3:
+                    continue
+                try:
+                    files = fetch(a)
+                    post = json.loads(files['post.json'])
+                except Exception as e:  # noqa: BLE001
+                    print(f'{key}: indirilemedi {e}'); continue
+                nb = post.get('not_before')
+                if nb and datetime.fromisoformat(nb.replace('Z', '+00:00')) > NOW:
+                    continue                                  # YouTube'da henüz yayında değil (Marble)
+                mp4 = files['video.mp4']
+                print(f"→ {plat} {slug}: {post.get('title')} ({len(mp4) / 1e6:.1f} MB)")
+                if DRY:
+                    break
+                try:
+                    if plat == 'ig':
+                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram']))
+                        if ch.get('comment'):
+                            try:
+                                ig.comment(accs['ig'], mid, ch['comment'])
+                            except Exception as e:  # noqa: BLE001
+                                print(f'ilk yorum yazılamadı: {e}')
+                        ref = mid
+                    else:
+                        ref = tt.post(accs['tt'], mp4, post['tiktok'], tt_mode)
+                        if tt_mode == 'inbox':
+                            tg(f"🎵 TikTok taslağı geldi — {ch['name']} (@{accs['tt'].get('username', slug)})\n"
+                               f"Uygulamada bildirimden aç, açıklamayı yapıştır, Paylaş:\n\n{post['tiktok']}")
+                except Exception as e:  # noqa: BLE001
+                    state['fails'][key] = state['fails'].get(key, 0) + 1
+                    print(f'✗ {key}: {e}')
+                    if state['fails'][key] >= 3:
+                        tg(f"❌ {ch['name']} {plat.upper()}: 3 denemede gönderilemedi, atlandı.\n{e}")
+                    break
+                state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}
+                state['last'][f'{plat}:{slug}'] = NOW.isoformat()
+                print(f'✓ {key} → {ref}')
+                break
+    cutoff = (NOW - timedelta(days=10)).isoformat()
+    state['posted'] = {k: v for k, v in state['posted'].items() if v['at'] >= cutoff}
+    state['runs'] = dict(list(state['runs'].items())[-300:])
+    state['fails'] = dict(list(state['fails'].items())[-300:])
+    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding='utf-8')
+    if dirty and not DRY:
+        vault.save(data)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,49 @@
+"""Instagram API (Instagram Login): Reels yayını (resumable upload, dosya barındırmaya gerek yok) + ilk yorum + token yenileme."""
+import os
+import time
+
+import requests
+
+G = 'https://graph.instagram.com'
+VER = os.environ.get('IG_GRAPH_VER', 'v24.0')
+
+
+def _ok(r):
+    try:
+        j = r.json()
+    except ValueError:
+        j = {}
+    if not r.ok or 'error' in j:
+        raise RuntimeError(f'IG {r.status_code}: {str(j.get("error") or r.text)[:400]}')
+    return j
+
+
+def refresh(token):
+    """Uzun ömürlü token'ı (60 gün) yeniler; token en az 24 saatlik olmalı."""
+    return _ok(requests.get(f'{G}/refresh_access_token', params={'grant_type': 'ig_refresh_token', 'access_token': token},
+                            timeout=30))
+
+
+def post_reel(acc, mp4, caption):
+    tok, uid = acc['token'], acc['user_id']
+    cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data={
+        'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true',
+        'access_token': tok}))['id']
+    _ok(requests.post(f'https://rupload.facebook.com/ig-api-upload/{VER}/{cid}', data=mp4, timeout=900,
+                      headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(len(mp4))}))
+    for _ in range(90):                                      # işleme genelde 30-120 sn
+        time.sleep(10)
+        st = _ok(requests.get(f'{G}/{VER}/{cid}', params={'fields': 'status_code,status', 'access_token': tok}, timeout=30))
+        if st.get('status_code') == 'FINISHED':
+            break
+        if st.get('status_code') in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f"IG işleme hatası: {st.get('status')}")
+    else:
+        raise RuntimeError('IG işleme 15 dakikada bitmedi')
+    return _ok(requests.post(f'{G}/{VER}/{uid}/media_publish', data={'creation_id': cid, 'access_token': tok},
+                             timeout=60))['id']
+
+
+def comment(acc, media_id, text):
+    return _ok(requests.post(f'{G}/{VER}/{media_id}/comments', data={'message': text, 'access_token': acc['token']},
+                             timeout=30))

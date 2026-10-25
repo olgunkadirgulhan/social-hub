@@ -1,6 +1,7 @@
 """Yerelde (Mac) hesap bağlama — tarayıcıda hesaba giriş yapılır, token şifreli olarak tokens.enc'e yazılır ve push edilir.
 
   python connect.py ig <slug>     Instagram hesabını bağla (tarayıcıda o hesapla giriş → İzin ver)
+  python connect.py igpaste <slug>  Meta panelinde "Generate token" ile alınan token panodan (pbpaste) okunur — yönlendirme sayfası gerekmez
   python connect.py tt <slug>     TikTok hesabını bağla
   python connect.py status        bağlı hesaplar
 Uygulama bilgileri: ~/Documents/Fenek-Gizli/social/apps.json (ig_app_id, ig_app_secret, tt_client_key, tt_client_secret).
@@ -78,7 +79,17 @@ def main():
     state = rnd.token_urlsafe(16)
     now = datetime.now(timezone.utc).isoformat()
     app = data['app']
-    if plat == 'ig':
+    if plat == 'igpaste':
+        # Uygulama geliştirme modunda kalır (yalnız kendi hesaplarımız, uygulama incelemesi gerekmez); token 60 gün, publish.py yeniler
+        tok = subprocess.run(['pbpaste'], capture_output=True, text=True).stdout.strip()
+        if not tok.startswith('IG') or len(tok) < 50:
+            sys.exit('Panoda Instagram token yok (IG… ile başlamalı). Meta panelinde Generate token → Copy.')
+        me = ig._ok(requests.get(f'{ig.G}/{ig.VER}/me', params={'fields': 'user_id,username,account_type', 'access_token': tok}, timeout=30))
+        old = data['ig'].get(slug, {})
+        data['ig'][slug] = {'token': tok, 'user_id': me['user_id'], 'username': me['username'], 'refreshed': now, 'since': old.get('since', now)}
+        print(f"✓ Instagram @{me['username']} ({me.get('account_type')}) → {slug}")
+        subprocess.run(['pbcopy'], input='', text=True)   # token panoda kalmasın
+    elif plat == 'ig':
         url = 'https://www.instagram.com/oauth/authorize?' + urllib.parse.urlencode({
             'force_reauth': 'true', 'client_id': app['ig_app_id'], 'redirect_uri': REDIRECT, 'response_type': 'code',
             'scope': IG_SCOPES, 'state': state})

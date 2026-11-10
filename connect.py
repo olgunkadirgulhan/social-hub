@@ -1,6 +1,7 @@
 """Yerelde (Mac) hesap bağlama — tarayıcıda hesaba giriş yapılır, token şifreli olarak tokens.enc'e yazılır ve push edilir.
 
   python connect.py ig <slug>     Instagram hesabını bağla (tarayıcıda o hesapla giriş → İzin ver)
+  python connect.py fb <slug>      Facebook ile bağla (Fenek Social uygulaması, yapılandırma 'social'): sayfaya bağlı Instagram hesabı, süresiz sayfa token'ı
   python connect.py igpaste <slug>  Meta panelinde "Generate token" ile alınan token panodan (pbpaste) okunur — yönlendirme sayfası gerekmez
   python connect.py tt <slug>     TikTok hesabını bağla
   python connect.py status        bağlı hesaplar
@@ -31,7 +32,7 @@ IG_SCOPES = 'instagram_business_basic,instagram_business_content_publish,instagr
 TT_SCOPES = 'user.info.basic,video.upload,video.publish'
 
 
-def wait_code(url, state):
+def wait_code(url, state, browser=None):
     got = {}
 
     class H(http.server.BaseHTTPRequestHandler):
@@ -47,7 +48,7 @@ def wait_code(url, state):
             pass
 
     srv = http.server.HTTPServer(('127.0.0.1', PORT), H)
-    webbrowser.open(url)
+    subprocess.run(['open', '-a', browser, url]) if browser else webbrowser.open(url)
     print('Tarayıcıda giriş yap ve izin ver… (bekleniyor)')
     while 'code' not in got and 'error' not in got:
         srv.handle_request()
@@ -89,6 +90,39 @@ def main():
         data['ig'][slug] = {'token': tok, 'user_id': me['user_id'], 'username': me['username'], 'refreshed': now, 'since': old.get('since', now)}
         print(f"✓ Instagram @{me['username']} ({me.get('account_type')}) → {slug}")
         subprocess.run(['pbcopy'], input='', text=True)   # token panoda kalmasın
+    elif plat == 'fb':
+        # 2026-11-10: yeni Meta uygulamalarında Instagram girişi kapalı; Facebook girişi (Login for Business, user token yapılandırması)
+        # → uzun ömürlü kullanıcı token'ı → sayfa token'ı (süresi dolmaz) + sayfaya bağlı Instagram iş hesabı. Uygulama geliştirme modunda kalır.
+        G, V, redir = 'https://graph.facebook.com', ig.VER, f'http://localhost:{PORT}/'
+        url = 'https://www.facebook.com/v21.0/dialog/oauth?' + urllib.parse.urlencode({
+            'client_id': app['fb_app_id'], 'config_id': app.get('fb_config_id', '1133254489402524'), 'redirect_uri': redir,
+            'response_type': 'code', 'state': state})
+        code = wait_code(url, state, browser='Google Chrome')
+        short = ig._ok(requests.get(f'{G}/{V}/oauth/access_token', timeout=30, params={
+            'client_id': app['fb_app_id'], 'client_secret': app['fb_app_secret'], 'redirect_uri': redir, 'code': code}))['access_token']
+        long = ig._ok(requests.get(f'{G}/{V}/oauth/access_token', timeout=30, params={
+            'grant_type': 'fb_exchange_token', 'client_id': app['fb_app_id'], 'client_secret': app['fb_app_secret'],
+            'fb_exchange_token': short}))['access_token']
+        pages = ig._ok(requests.get(f'{G}/{V}/me/accounts', timeout=30, params={
+            'fields': 'name,access_token,instagram_business_account{id,username}', 'access_token': long}))['data']
+        if not pages:   # Login for Business: seçilen sayfalar granular_scopes'ta; me/accounts boş kalabilir
+            dbg = ig._ok(requests.get(f'{G}/{V}/debug_token', timeout=30, params={
+                'input_token': long, 'access_token': f"{app['fb_app_id']}|{app['fb_app_secret']}"}))['data']
+            me = ig._ok(requests.get(f'{G}/{V}/me', timeout=30, params={'fields': 'name', 'access_token': long}))
+            print('Facebook hesabı:', me.get('name'), '| izinler:', ', '.join(g['scope'] + ('(' + str(len(g.get('target_ids', []))) + ')' if 'target_ids' in g else '') for g in dbg.get('granular_scopes', [])))
+            ids = {t for g in dbg.get('granular_scopes', []) if g['scope'] in ('pages_show_list', 'pages_read_engagement') for t in g.get('target_ids', [])}
+            for pid in ids:
+                pg = requests.get(f'{G}/{V}/{pid}', timeout=30, params={'fields': 'name,access_token,instagram_business_account{id,username}', 'access_token': long}).json()
+                if 'name' in pg: pages.append(pg)
+        want = sys.argv[3].lstrip('@') if len(sys.argv) > 3 else None
+        pick = [p for p in pages if p.get('instagram_business_account') and (not want or p['instagram_business_account'].get('username') == want)]
+        if not pick:
+            sys.exit('Instagram hesabı bağlı sayfa bulunamadı: ' + ', '.join(p['name'] for p in pages))
+        p = pick[0]; acct = p['instagram_business_account']
+        old = data['ig'].get(slug, {})
+        data['ig'][slug] = {'api': 'fb', 'token': p['access_token'], 'user_id': acct['id'], 'username': acct['username'], 'page': p['name'],
+                            'refreshed': now, 'since': old.get('since', now)}
+        print(f"✓ Instagram @{acct['username']} (sayfa: {p['name']}) → {slug}")
     elif plat == 'ig':
         url = 'https://www.instagram.com/oauth/authorize?' + urllib.parse.urlencode({
             'force_reauth': 'true', 'client_id': app['ig_app_id'], 'redirect_uri': REDIRECT, 'response_type': 'code',

@@ -24,8 +24,13 @@ def refresh(token):
                             timeout=30))
 
 
+def base(acc):
+    """Facebook girişiyle bağlanan hesaplar (api=fb) graph.facebook.com üzerinden, sayfa token'ı ile çalışır."""
+    return 'https://graph.facebook.com' if acc.get('api') == 'fb' else G
+
+
 def post_reel(acc, mp4, caption):
-    tok, uid = acc['token'], acc['user_id']
+    tok, uid, G = acc['token'], acc['user_id'], base(acc)
     cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data={
         'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true',
         'access_token': tok}))['id']
@@ -45,5 +50,5 @@ def post_reel(acc, mp4, caption):
 
 
 def comment(acc, media_id, text):
-    return _ok(requests.post(f'{G}/{VER}/{media_id}/comments', data={'message': text, 'access_token': acc['token']},
+    return _ok(requests.post(f'{base(acc)}/{VER}/{media_id}/comments', data={'message': text, 'access_token': acc['token']},
                              timeout=30))

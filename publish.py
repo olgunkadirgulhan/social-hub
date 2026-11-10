@@ -97,7 +97,7 @@ def slot_open(ch, acc, plat, slug, state):
 def refresh_all(data):
     changed = False
     for slug, acc in data['ig'].items():
-        if NOW - datetime.fromisoformat(acc['refreshed']) > timedelta(days=7):
+        if acc.get('api') != 'fb' and NOW - datetime.fromisoformat(acc['refreshed']) > timedelta(days=7):   # fb: sayfa token'ı süresiz
             try:
                 acc['token'] = ig.refresh(acc['token'])['access_token']
                 acc['refreshed'] = NOW.isoformat(); changed = True

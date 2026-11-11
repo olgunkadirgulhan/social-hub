@@ -77,7 +77,7 @@ def main():
             i, t = data['ig'].get(slug), data['tt'].get(slug)
             print(f"{slug:8} IG: {'@' + i['username'] if i else '—':24} TikTok: {'@' + t.get('username', '?') if t else '—'}")
         return
-    plat, slug = cmd, sys.argv[2]
+    plat, slug = cmd, (sys.argv[2] if len(sys.argv) > 2 else 'fenek')
     assert slug in chans, f'bilinmeyen kanal: {slug}'
     state = rnd.token_urlsafe(16)
     now = datetime.now(timezone.utc).isoformat()
@@ -143,6 +143,30 @@ def main():
         data['ig'][slug] = {'token': long['access_token'], 'user_id': me['user_id'], 'username': me['username'],
                             'refreshed': now, 'since': old.get('since', now)}
         print(f"✓ Instagram @{me['username']} ({me.get('account_type')}) → {slug}")
+    elif plat == 'telegram':   # bot token panodan okunur, ekrana yazılmaz; sohbet kimliği getUpdates'ten
+        import time
+        tok = subprocess.run(['pbpaste'], capture_output=True, text=True).stdout.strip()
+        subprocess.run(['pbcopy'], input='', text=True)
+        me = requests.get(f'https://api.telegram.org/bot{tok}/getMe', timeout=20).json()
+        if not me.get('ok'):
+            sys.exit('panodaki şey bot token değil (BotFather → /mybots → bot → API Token → kopyala)')
+        print(f"bot @{me['result']['username']} — Telegram'da bu bota bir mesaj yaz (ör. merhaba)… (bekleniyor)")
+        chat = None
+        for _ in range(60):
+            for u in requests.get(f'https://api.telegram.org/bot{tok}/getUpdates', timeout=20).json().get('result', []):
+                m = u.get('message') or u.get('channel_post') or {}
+                chat = (m.get('chat') or {}).get('id') or chat
+            if chat:
+                break
+            time.sleep(3)
+        if not chat:
+            sys.exit('mesaj gelmedi; bota yazıp tekrar dene')
+        for k, v in (('TELEGRAM_BOT_TOKEN', tok), ('TELEGRAM_CHAT_ID', str(chat))):
+            subprocess.run(['gh', 'secret', 'set', k, '-R', 'olgunkadirgulhan/social-hub'], input=v, text=True, check=True)
+        requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', timeout=20,
+                      data={'chat_id': chat, 'text': '✅ Instagram/TikTok bildirimleri bağlandı.'})
+        print('✓ Telegram bağlandı (social-hub)')
+        return
     elif plat == 'tt':
         verifier = rnd.token_urlsafe(48)
         url = 'https://www.tiktok.com/v2/auth/authorize/?' + urllib.parse.urlencode({

@@ -176,6 +176,10 @@ def main():
                     if state['fails'][key] >= 3:
                         tg(f"❌ {ch['name']} {plat.upper()}: 3 denemede gönderilemedi, atlandı.\n{e}")
                     break
+                if plat == 'ig':
+                    tg(f"✅ Instagram'da paylaşıldı — {ch['name']} (@{accs['ig'].get('username', slug)})\n{post.get('title', '')}\n{ig.permalink(accs['ig'], ref)}")
+                elif tt_mode != 'inbox':
+                    tg(f"✅ TikTok'ta paylaşıldı — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}")
                 state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}
                 state['last'][f'{plat}:{slug}'] = (NOW.replace(hour=23, minute=59) if FORCE else NOW).isoformat()   # elle gönderim o günün yuvalarını doldurur (yeni hesapta günde 1 kuralı bozulmasın)
                 print(f'✓ {key} → {ref}')

@@ -52,3 +52,11 @@ def post_reel(acc, mp4, caption):
 def comment(acc, media_id, text):
     return _ok(requests.post(f'{base(acc)}/{VER}/{media_id}/comments', data={'message': text, 'access_token': acc['token']},
                              timeout=30))
+
+
+def permalink(acc, media_id):
+    try:
+        return requests.get(f'{base(acc)}/{VER}/{media_id}', params={'fields': 'permalink', 'access_token': acc['token']},
+                            timeout=30).json().get('permalink', '')
+    except Exception:  # noqa: BLE001
+        return ''

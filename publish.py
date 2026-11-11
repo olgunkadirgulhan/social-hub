@@ -40,8 +40,10 @@ def tg(text):
             pass
 
 
-def five_tags(caption):
-    """Instagram: en fazla 5 etiket (fazlası silinir, metin korunur)."""
+def five_tags(caption, tags=None):
+    """Instagram: en fazla 5 etiket (fazlası silinir, metin korunur). Kanalın 'tags' listesi varsa açıklamadaki etiketlerin yerine o konur."""
+    if tags:
+        caption = re.sub(r'[ \t]{2,}', ' ', re.sub(r'#\w+', '', caption)).rstrip() + '\n\n' + ' '.join(tags[:5])
     seen = []
     def keep(m):
         if len(seen) < 5 and m.group(0).lower() not in seen:
@@ -156,7 +158,7 @@ def main():
                     break
                 try:
                     if plat == 'ig':
-                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram']))
+                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram'], ch.get('tags')))
                         if ch.get('comment'):
                             try:
                                 ig.comment(accs['ig'], mid, ch['comment'])

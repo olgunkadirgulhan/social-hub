@@ -1,0 +1,90 @@
+"""Instagram yorumlarına kısa, kanal diline uygun cevaplar (2026-11-11). Her yorum bir kez; kendi yorumlarımız ve cevaplanmışlar atlanır.
+Link yok, satış yok, aynı cevap art arda tekrarlanmaz. Çalışma: publish workflow'unda gönderiden sonra. Env: SOCIAL_KEY, ONLY, DRY=1."""
+import json
+import os
+import random
+import re
+from pathlib import Path
+
+import requests
+
+import ig
+import vault
+
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / 'state.json'
+PER_ACCOUNT = 15
+R = {
+    'paw': {'cat': ['Team cat 🐱 noted! Who wins next round?', 'Cat squad 🐱 holding strong!', 'One more vote for the cats 🐱'],
+            'dog': ['Team dog 🐶 noted! Who wins next round?', 'Dog squad 🐶 holding strong!', 'One more vote for the dogs 🐶'],
+            'q': ['Good question! 🐾 Stay tuned for the next battle.', 'Great one! 🐾 More rivals coming every day.'],
+            'any': ['Thanks for watching! 🐾 Team cat or team dog?', 'Love it! 🐾 Who should battle next?', 'Thanks! 🐾 New battle every day.']},
+    'fenek': {'q': ['Güzel soru! 🦊 Bu konuyu yakında bir videoda anlatacağız.', 'Harika soru! 🦊 Takipte kal, yeni videolarda bakacağız.'],
+              'any': ['Teşekkürler! 🦊 Her gün yeni Almanca kelime geliyor.', 'Çok güzel! 🦊 Yarın tekrar etmeyi unutma.', 'Süpersin! 🦊 Almancaya devam!']},
+    '_': {'q': ['Good question! Stay tuned 🙌'], 'any': ['Thanks for watching! 🙌', 'Thank you! 🙌 New video every day.']},
+}
+
+
+def pick(slug, text, last):
+    t = text.lower()
+    bank = R.get(slug, R['_'])
+    kind = 'any'
+    if slug == 'paw' and (re.search(r'\b1\b', t) or any(w in t for w in ('cat', 'kedi', '🐱', '🐈'))):
+        kind = 'cat'
+    elif slug == 'paw' and (re.search(r'\b2\b', t) or any(w in t for w in ('dog', 'köpek', '🐶', '🐕'))):
+        kind = 'dog'
+    elif '?' in t:
+        kind = 'q'
+    opts = [o for o in bank.get(kind, bank['any']) if o != last] or bank['any']
+    return random.choice(opts)
+
+
+def main():
+    only = [s for s in os.environ.get('ONLY', '').split(',') if s]
+    dry = os.environ.get('DRY') == '1'
+    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
+    done = state.setdefault('replied', {})
+    data = vault.load()
+    if os.environ.get('GITHUB_ACTIONS'):   # yalnız Actions loglarında maskele; yerelde ekrana basma
+        for s in vault.secrets(data):
+            print(f'::add-mask::{s}')
+    for slug, acc in data['ig'].items():
+        if only and slug not in only:
+            continue
+        G, tok, n, last = ig.base(acc), acc['token'], 0, None
+        try:
+            media = ig._ok(requests.get(f"{G}/{ig.VER}/{acc['user_id']}/media", timeout=30,
+                                        params={'fields': 'id', 'limit': 12, 'access_token': tok}))['data']
+        except Exception as e:  # noqa: BLE001
+            print(f'{slug}: medya alınamadı {e}'); continue
+        for m in media:
+            if n >= PER_ACCOUNT:
+                break
+            try:
+                cs = ig._ok(requests.get(f"{G}/{ig.VER}/{m['id']}/comments", timeout=30, params={
+                    'fields': 'id,text,username,replies{username}', 'limit': 50, 'access_token': tok}))['data']
+            except Exception as e:  # noqa: BLE001
+                print(f'{slug}: yorumlar alınamadı {e}'); continue
+            for c in cs:
+                if n >= PER_ACCOUNT:
+                    break
+                if c['id'] in done or c.get('username') == acc['username']:
+                    continue
+                if any(r.get('username') == acc['username'] for r in (c.get('replies') or {}).get('data', [])):
+                    done[c['id']] = 'zaten'; continue
+                msg = pick(slug, c.get('text', ''), last)
+                print(f"{slug}: @{c.get('username')}: {c.get('text', '')[:60]!r} → {msg}")
+                if dry:
+                    continue
+                try:
+                    ig._ok(requests.post(f"{G}/{ig.VER}/{c['id']}/replies", timeout=30, data={'message': msg, 'access_token': tok}))
+                    done[c['id']] = msg; last = msg; n += 1
+                except Exception as e:  # noqa: BLE001
+                    print(f'{slug}: cevap yazılamadı {e}')
+    if len(done) > 5000:   # dosya şişmesin
+        state['replied'] = dict(list(done.items())[-3000:])
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

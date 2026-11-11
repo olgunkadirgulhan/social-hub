@@ -47,6 +47,13 @@ jobs:
           FORCE: ${{ inputs.force && '1' || '' }}
           DRY: ${{ inputs.dry && '1' || '' }}
         run: python publish.py
+      - name: Yorumlara cevap
+        if: always()
+        env:
+          SOCIAL_KEY: ${{ secrets.SOCIAL_KEY }}
+          ONLY: ${{ inputs.only }}
+          DRY: ${{ inputs.dry && '1' || '' }}
+        run: python replies.py
       - name: Kaydet
         if: always()
         run: |

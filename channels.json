@@ -1,13 +1,123 @@
 {
- "_": "hours: UTC saatleri (her saat bir gönderi yuvası, 3 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma).",
- "bloop":   {"name": "Bloop Bonkers",     "repo": "olgunkadirgulhan/bloop-bonkers",   "hours": [15, 23], "comment": "Which one are YOU? 1 or 2? 👇"},
- "dex":     {"name": "Dex & Friends",     "repo": "olgunkadirgulhan/dex-and-friends", "hours": [16, 0],  "comment": "Tag the friend who does this 😂👇"},
- "fruit":   {"name": "Fruit Drama Club",  "repo": "olgunkadirgulhan/konusan-meyveler", "workflow": "videos-en.yml", "hours": [17, 1], "comment": "Which fruit are you? 🍋🍉👇"},
- "meyve":   {"name": "Konuşan Fruits",    "repo": "olgunkadirgulhan/konusan-meyveler", "workflow": "videos.yml", "hours": [10, 17], "comment": "Sen hangi meyvesin? 🍋🍉👇"},
- "paw":     {"name": "Paw Rivals",        "repo": "olgunkadirgulhan/paw-rivals",      "hours": [14, 22], "comment": "Team cat 🐱 or team dog 🐶? 👇"},
- "country": {"name": "Countryball Chaos", "repo": "olgunkadirgulhan/countries-when",  "hours": [18, 2],  "comment": "Which country should be next? 🌍👇"},
- "orbit":   {"name": "Orbit Squad",       "repo": "olgunkadirgulhan/orbit-squad",     "hours": [19, 3],  "comment": "Which planet are you? 🪐👇"},
- "fenek":   {"name": "Fenek TR",          "repo": "olgunkadirgulhan/fenek-shorts",    "hours": [9, 16],  "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊"},
- "german":  {"name": "German with Fenek", "repo": "olgunkadirgulhan/fenek-de-en",     "hours": [13, 20], "comment": "Write your answer in German 👇 🦊"},
- "marble":  {"name": "Marble Rush Arena", "repo": "olgunkadirgulhan/marble-race",     "hours": [15, 21], "comment": "Which flag did you pick? 🏁👇"}
+ "_": "hours: UTC saatleri (her saat bir gönderi yuvası, 3 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
+ "bloop": {
+  "name": "Bloop Bonkers",
+  "repo": "olgunkadirgulhan/bloop-bonkers",
+  "hours": [
+   15,
+   23
+  ],
+  "comment": "Which one are YOU? 1 or 2? 👇",
+  "tags": [
+   "#animation",
+   "#funnyvideos",
+   "#cartoon",
+   "#comedy",
+   "#reels"
+  ]
+ },
+ "dex": {
+  "name": "Dex & Friends",
+  "repo": "olgunkadirgulhan/dex-and-friends",
+  "hours": [
+   16,
+   0
+  ],
+  "comment": "Tag the friend who does this 😂👇",
+  "tags": [
+   "#funny",
+   "#friends",
+   "#comedy",
+   "#animation",
+   "#memes"
+  ]
+ },
+ "fruit": {
+  "name": "Fruit Drama Club",
+  "repo": "olgunkadirgulhan/konusan-meyveler",
+  "workflow": "videos-en.yml",
+  "hours": [
+   17,
+   1
+  ],
+  "comment": "Which fruit are you? 🍋🍉👇"
+ },
+ "meyve": {
+  "name": "Konuşan Fruits",
+  "repo": "olgunkadirgulhan/konusan-meyveler",
+  "workflow": "videos.yml",
+  "hours": [
+   10,
+   17
+  ],
+  "comment": "Sen hangi meyvesin? 🍋🍉👇"
+ },
+ "paw": {
+  "name": "Paw Rivals",
+  "repo": "olgunkadirgulhan/paw-rivals",
+  "hours": [
+   14,
+   22
+  ],
+  "comment": "Team cat 🐱 or team dog 🐶? 👇",
+  "tags": [
+   "#cats",
+   "#dogs",
+   "#catsofinstagram",
+   "#dogsofinstagram",
+   "#funnyanimals"
+  ]
+ },
+ "country": {
+  "name": "Countryball Chaos",
+  "repo": "olgunkadirgulhan/countries-when",
+  "hours": [
+   18,
+   2
+  ],
+  "comment": "Which country should be next? 🌍👇"
+ },
+ "orbit": {
+  "name": "Orbit Squad",
+  "repo": "olgunkadirgulhan/orbit-squad",
+  "hours": [
+   19,
+   3
+  ],
+  "comment": "Which planet are you? 🪐👇"
+ },
+ "fenek": {
+  "name": "Fenek TR",
+  "repo": "olgunkadirgulhan/fenek-shorts",
+  "hours": [
+   9,
+   16
+  ],
+  "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
+  "tags": [
+   "#almanca",
+   "#almancaöğreniyorum",
+   "#almanya",
+   "#almancakelimeler",
+   "#dilöğren"
+  ]
+ },
+ "german": {
+  "name": "German with Fenek",
+  "repo": "olgunkadirgulhan/fenek-de-en",
+  "hours": [
+   13,
+   20
+  ],
+  "comment": "Write your answer in German 👇 🦊"
+ },
+ "marble": {
+  "name": "Marble Rush Arena",
+  "repo": "olgunkadirgulhan/marble-race",
+  "hours": [
+   15,
+   21
+  ],
+  "comment": "Which flag did you pick? 🏁👇"
+ }
 }

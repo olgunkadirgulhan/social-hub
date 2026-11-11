@@ -57,10 +57,10 @@ def wait_code(url, state, browser=None):
     return got['code'].split('#')[0]
 
 
-def git_push(msg):
-    subprocess.run(['git', 'pull', '-q', '--rebase'], cwd=ROOT, check=True)
+def git_push(msg):   # önce kaydet, sonra çek: kaydedilmemiş tokens.enc varken rebase çalışmaz
     subprocess.run(['git', 'add', 'tokens.enc'], cwd=ROOT, check=True)
     subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT, check=True)
+    subprocess.run(['git', 'pull', '-q', '--rebase'], cwd=ROOT, check=True)
     subprocess.run(['git', 'push', '-q'], cwd=ROOT, check=True)
 
 

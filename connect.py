@@ -115,9 +115,9 @@ def main():
                 pg = requests.get(f'{G}/{V}/{pid}', timeout=30, params={'fields': 'name,access_token,instagram_business_account{id,username}', 'access_token': long}).json()
                 if 'name' in pg: pages.append(pg)
         want = sys.argv[3].lstrip('@') if len(sys.argv) > 3 else None
-        pick = [p for p in pages if p.get('instagram_business_account') and (not want or p['instagram_business_account'].get('username') == want)]
+        pick = [p for p in pages if p.get('instagram_business_account') and (not want or want in (p['instagram_business_account'].get('username'), p['name']))]
         if not pick:
-            sys.exit('Instagram hesabı bağlı sayfa bulunamadı: ' + ', '.join(p['name'] for p in pages))
+            sys.exit('Instagram hesabı bağlı sayfa bulunamadı: ' + ', '.join(f"{p['name']} (@{(p.get('instagram_business_account') or {}).get('username', '—')})" for p in pages))
         p = pick[0]; acct = p['instagram_business_account']
         old = data['ig'].get(slug, {})
         data['ig'][slug] = {'api': 'fb', 'token': p['access_token'], 'user_id': acct['id'], 'username': acct['username'], 'page': p['name'],

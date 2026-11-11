@@ -27,6 +27,7 @@ GH = 'https://api.github.com'
 HDR = {'Authorization': f"Bearer {os.environ.get('GITHUB_TOKEN', '')}", 'Accept': 'application/vnd.github+json'}
 NOW = datetime.now(timezone.utc)
 DRY = os.environ.get('DRY') == '1'
+FORCE = os.environ.get('FORCE') == '1'   # elle deneme: yuva saatini beklemeden ONLY kanallarına şimdi gönder
 
 
 def tg(text):
@@ -129,7 +130,7 @@ def main():
         if only and slug not in only:
             continue
         accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p]}
-        due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state))}
+        due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state) or (FORCE and only and NOW))}
         if not due:
             continue
         try:
@@ -174,7 +175,7 @@ def main():
                         tg(f"❌ {ch['name']} {plat.upper()}: 3 denemede gönderilemedi, atlandı.\n{e}")
                     break
                 state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}
-                state['last'][f'{plat}:{slug}'] = NOW.isoformat()
+                state['last'][f'{plat}:{slug}'] = (NOW.replace(hour=23, minute=59) if FORCE else NOW).isoformat()   # elle gönderim o günün yuvalarını doldurur (yeni hesapta günde 1 kuralı bozulmasın)
                 print(f'✓ {key} → {ref}')
                 break
     cutoff = (NOW - timedelta(days=10)).isoformat()

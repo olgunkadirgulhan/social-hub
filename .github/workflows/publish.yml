@@ -8,6 +8,10 @@ on:
       only:
         description: Sadece bu kanallar (virgüllü slug, örn. bloop,paw)
         default: ""
+      force:
+        description: Yuva saatini bekleme, sadece 'only' kanallarına şimdi gönder
+        type: boolean
+        default: false
       dry:
         description: Deneme (göndermeden ne gideceğini yaz)
         type: boolean
@@ -40,6 +44,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TT_MODE: ${{ vars.TT_MODE }}
           ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force && '1' || '' }}
           DRY: ${{ inputs.dry && '1' || '' }}
         run: python publish.py
       - name: Kaydet

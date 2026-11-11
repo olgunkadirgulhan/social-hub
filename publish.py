@@ -131,7 +131,7 @@ def main():
     for slug, ch in chans.items():
         if only and slug not in only:
             continue
-        accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p]}
+        accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p] and (not os.environ.get('PLAT') or p == os.environ['PLAT'])}
         due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state) or (FORCE and only and NOW))}
         if not due:
             continue

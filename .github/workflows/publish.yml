@@ -12,6 +12,9 @@ on:
         description: Yuva saatini bekleme, sadece 'only' kanallarına şimdi gönder
         type: boolean
         default: false
+      plat:
+        description: Sadece bu platform (ig ya da tt; boş = ikisi)
+        default: ""
       dry:
         description: Deneme (göndermeden ne gideceğini yaz)
         type: boolean
@@ -44,6 +47,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TT_MODE: ${{ vars.TT_MODE }}
           ONLY: ${{ inputs.only }}
+          PLAT: ${{ inputs.plat }}
           FORCE: ${{ inputs.force && '1' || '' }}
           DRY: ${{ inputs.dry && '1' || '' }}
         run: python publish.py

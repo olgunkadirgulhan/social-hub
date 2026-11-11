@@ -8,6 +8,7 @@
 Uygulama bilgileri: ~/Documents/Fenek-Gizli/social/apps.json (ig_app_id, ig_app_secret, tt_client_key, tt_client_secret).
 Yönlendirme: https://olgunkadirgulhan.github.io/oauth/ → http://localhost:8787/cb (sayfa kodu buraya iletir).
 """
+import hashlib
 import http.server
 import json
 import secrets as rnd
@@ -30,6 +31,7 @@ REDIRECT = 'https://olgunkadirgulhan.github.io/oauth/'
 PORT = 8787
 IG_SCOPES = 'instagram_business_basic,instagram_business_content_publish,instagram_business_manage_comments'
 TT_SCOPES = 'user.info.basic,video.upload,video.publish'
+TT_REDIRECT = f'http://localhost:{PORT}/cb'   # TikTok Login Kit for Desktop: localhost + PKCE (hex SHA256)
 
 
 def wait_code(url, state, browser=None):
@@ -142,11 +144,13 @@ def main():
                             'refreshed': now, 'since': old.get('since', now)}
         print(f"✓ Instagram @{me['username']} ({me.get('account_type')}) → {slug}")
     elif plat == 'tt':
+        verifier = rnd.token_urlsafe(48)
         url = 'https://www.tiktok.com/v2/auth/authorize/?' + urllib.parse.urlencode({
-            'client_key': app['tt_client_key'], 'scope': TT_SCOPES, 'response_type': 'code', 'redirect_uri': REDIRECT,
-            'state': state, 'disable_auto_auth': '1'})
-        code = wait_code(url, state)
-        acc = tt.token(app, code=code, grant_type='authorization_code', redirect_uri=REDIRECT)
+            'client_key': app['tt_client_key'], 'scope': TT_SCOPES, 'response_type': 'code', 'redirect_uri': TT_REDIRECT,
+            'state': state, 'disable_auto_auth': '1', 'code_challenge': hashlib.sha256(verifier.encode()).hexdigest(),
+            'code_challenge_method': 'S256'})
+        code = wait_code(url, state, 'Google Chrome')
+        acc = tt.token(app, code=code, grant_type='authorization_code', redirect_uri=TT_REDIRECT, code_verifier=verifier)
         info = requests.get('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name', timeout=30,
                             headers={'Authorization': f"Bearer {acc['access']}"}).json().get('data', {}).get('user', {})
         acc['username'] = info.get('username') or info.get('display_name') or slug

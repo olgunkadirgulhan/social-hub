@@ -178,7 +178,7 @@ function consent(){const b=$('c_disclose').checked&&$('c_branded').checked;
 $('consent').innerHTML='By posting, you agree to TikTok\\'s '+(b?'<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and ':'')+'<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.';}
 function check(){const p=$('privacy').value,d=$('c_disclose').checked,own=$('c_own').checked,br=$('c_branded').checked;
 const so=[...$('privacy').options].find(o=>o.value==='SELF_ONLY');if(so){so.disabled=d&&br;so.textContent=LABEL.SELF_ONLY+(d&&br?' (branded content cannot be private)':'');}
-$('c_branded').disabled=p==='SELF_ONLY';$('privnote').textContent=p==='SELF_ONLY'?'Branded content visibility cannot be set to private.':'';
+$('c_branded').disabled=p==='SELF_ONLY';$('privnote').textContent=p==='SELF_ONLY'&&d?'Branded content visibility cannot be set to private.':'';
 $('disclmsg').textContent=d&&!own&&!br?'You need to indicate if your content promotes yourself, a third party, or both.':'';
 const durOk=!maxDur||!dur||dur<=maxDur;
 $('post').disabled=busy||!C||!p||(d&&!own&&!br)||!durOk||(p==='SELF_ONLY'&&d&&br);consent();}

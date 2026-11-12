@@ -178,6 +178,9 @@ def main():
                     break
                 if plat == 'ig':
                     tg(f"✅ Instagram'da paylaşıldı — {ch['name']} (@{accs['ig'].get('username', slug)})\n{post.get('title', '')}\n{ig.permalink(accs['ig'], ref)}")
+                elif tt_mode != 'inbox' and tt.LAST_LEVEL != 'PUBLIC_TO_EVERYONE':
+                    tg(f"🔒 TikTok'a gizli yüklendi — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}\n"
+                       "Profilde videoyu aç → ⋯ → Gizlilik ayarları → Herkes")
                 elif tt_mode != 'inbox':
                     tg(f"✅ TikTok'ta paylaşıldı — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}")
                 state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}

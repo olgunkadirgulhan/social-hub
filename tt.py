@@ -5,6 +5,7 @@ import time
 import requests
 
 API = 'https://open.tiktokapis.com/v2'
+LAST_LEVEL = ''   # son doğrudan gönderinin gizlilik düzeyi (denetim öncesi SELF_ONLY)
 
 
 def _post(path, tok, body):
@@ -43,6 +44,8 @@ def post(acc, mp4, caption, mode='inbox'):
         info = _post('/post/publish/creator_info/query/', tok, {})
         levels = info.get('privacy_level_options') or ['SELF_ONLY']
         level = 'PUBLIC_TO_EVERYONE' if 'PUBLIC_TO_EVERYONE' in levels else levels[0]
+        global LAST_LEVEL
+        LAST_LEVEL = level
         d = _post('/post/publish/video/init/', tok, {'source_info': src, 'post_info': {
             'title': caption[:2200], 'privacy_level': level, 'disable_comment': False, 'disable_duet': False,
             'disable_stitch': False, 'is_aigc': True}})

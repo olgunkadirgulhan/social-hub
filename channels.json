@@ -1,5 +1,5 @@
 {
- "_": "hours: UTC saatleri (her saat bir gönderi yuvası, 3 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
+ "_": "hours: UTC saatleri (her saat bir gönderi yuvası, 6 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
  "bloop": {
   "name": "Bloop Bonkers",
   "repo": "olgunkadirgulhan/bloop-bonkers",

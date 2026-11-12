@@ -98,14 +98,14 @@ def fetch(a):
 
 
 def slot_open(ch, acc, plat, slug, state):
-    """Şu an açık yuvanın başlangıcı (yoksa None). Yuva saati + 3 saat içinde, o yuvadan sonra gönderi yoksa açık."""
+    """Şu an açık yuvanın başlangıcı (yoksa None). Yuva saati + 6 saat içinde (GitHub cron saatlik değil, seyrek çalışıyor), o yuvadan sonra gönderi yoksa açık."""
     since = datetime.fromisoformat(acc['since'])
     hours = ch['hours'][:1] if NOW - since < timedelta(days=7) else ch['hours']
     last = state['last'].get(f'{plat}:{slug}')
     for h in hours:
         for day in (0, 1):
             start = (NOW - timedelta(days=day)).replace(hour=h, minute=0, second=0, microsecond=0)
-            if start <= NOW < start + timedelta(hours=3) and (not last or datetime.fromisoformat(last) < start):
+            if start <= NOW < start + timedelta(hours=6) and (not last or datetime.fromisoformat(last) < start):
                 return start
     return None
 

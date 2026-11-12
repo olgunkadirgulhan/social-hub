@@ -40,6 +40,19 @@ def tg(text):
             pass
 
 
+PANEL = os.environ.get('SOCIAL_PANEL_URL') or 'https://social.getfenek.com'
+PANEL_SECRET = os.environ.get('SOCIAL_PANEL_SECRET')
+
+
+def queue_tt(ch, slug, post, mp4):
+    """TikTok: videoyu onay paneline koyar (TikTok kuralı: her gönderi kullanıcı onayıyla). Döner: {id, url}."""
+    r = requests.post(f'{PANEL}/api/queue', headers={'Authorization': f'Bearer {PANEL_SECRET}'}, timeout=300,
+                      data={'slug': slug, 'channel': ch['name'], 'title': post.get('title', ''), 'caption': post['tiktok']},
+                      files={'video': ('video.mp4', mp4, 'video/mp4')})
+    r.raise_for_status()
+    return r.json()
+
+
 def five_tags(caption, tags=None):
     """Instagram: en fazla 5 etiket (fazlası silinir, metin korunur). Kanalın 'tags' listesi varsa açıklamadaki etiketlerin yerine o konur."""
     if tags:
@@ -165,6 +178,10 @@ def main():
                             except Exception as e:  # noqa: BLE001
                                 print(f'ilk yorum yazılamadı: {e}')
                         ref = mid
+                    elif PANEL_SECRET:
+                        q = queue_tt(ch, slug, post, mp4)
+                        ref = q['id']
+                        tg(f"🎵 TikTok — {ch['name']}: yeni video hazır\n{post.get('title', '')}\n👉 Paylaş: {q['url']}")
                     else:
                         ref = tt.post(accs['tt'], mp4, post['tiktok'], tt_mode)
                         if tt_mode == 'inbox':
@@ -178,6 +195,8 @@ def main():
                     break
                 if plat == 'ig':
                     tg(f"✅ Instagram'da paylaşıldı — {ch['name']} (@{accs['ig'].get('username', slug)})\n{post.get('title', '')}\n{ig.permalink(accs['ig'], ref)}")
+                elif PANEL_SECRET:
+                    pass                                      # panel: link Telegram'a yukarıda gitti
                 elif tt_mode != 'inbox' and tt.LAST_LEVEL != 'PUBLIC_TO_EVERYONE':
                     tg(f"🔒 TikTok'a gizli yüklendi — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}\n"
                        "Profilde videoyu aç → ⋯ → Gizlilik ayarları → Herkes")

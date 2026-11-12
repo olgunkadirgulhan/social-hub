@@ -1,0 +1,19 @@
+# Fenek Social panel: kanal videolarını TikTok'a kullanıcı onayıyla (Direct Post API) gönderir.
+# Yayın: bash panel/deploy.sh (kullanıcı çalıştırır)
+name = "fenek-social"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "social.getfenek.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fenek-social"
+database_id = "REPLACE_D1_ID"
+
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "fenek-social-videos"
+
+[vars]
+ORIGIN = "https://social.getfenek.com"

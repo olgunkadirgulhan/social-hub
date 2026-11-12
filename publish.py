@@ -30,12 +30,18 @@ DRY = os.environ.get('DRY') == '1'
 FORCE = os.environ.get('FORCE') == '1'   # elle deneme: yuva saatini beklemeden ONLY kanallarına şimdi gönder
 
 
+def _quiet():   # kullanıcı isteği (2026-11-12): TR 21:00–09:00 arası Telegram bildirimi sessiz gelsin
+    from datetime import datetime, timedelta, timezone
+    h = (datetime.now(timezone.utc) + timedelta(hours=3)).hour
+    return {'disable_notification': 'true'} if (h >= 21 or h < 9) else {}
+
+
 def tg(text):
     t, c = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
     if t and c:
         try:
             requests.post(f'https://api.telegram.org/bot{t}/sendMessage', timeout=20,
-                          data={'chat_id': c, 'text': text[:4000], 'disable_web_page_preview': 'true'})
+                          data={'chat_id': c, 'text': text[:4000], 'disable_web_page_preview': 'true', **_quiet()})
         except requests.RequestException:
             pass
 

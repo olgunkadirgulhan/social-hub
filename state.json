@@ -28,7 +28,9 @@
   "tt:fenek": "2026-11-11T23:59:48.163764+00:00"
  },
  "runs": {},
- "fails": {},
+ "fails": {
+  "tt:olgunkadirgulhan/paw-rivals#13862764736": 1
+ },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma."
  }

@@ -1,11 +1,11 @@
 {
- "_": "hours: UTC saatleri (her saat bir gönderi yuvası, 6 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
+ "_": "hours: UTC saatleri (2026-11-12 kullanıcı: tüm kanallar TR 09:00 ve 21:00 = UTC 6 ve 18) (her saat bir gönderi yuvası, 6 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
  "bloop": {
   "name": "Bloop Bonkers",
   "repo": "olgunkadirgulhan/bloop-bonkers",
   "hours": [
-   15,
-   23
+   6,
+   18
   ],
   "comment": "Which one are YOU? 1 or 2? 👇",
   "tags": [
@@ -20,8 +20,8 @@
   "name": "Dex & Friends",
   "repo": "olgunkadirgulhan/dex-and-friends",
   "hours": [
-   16,
-   0
+   6,
+   18
   ],
   "comment": "Tag the friend who does this 😂👇",
   "tags": [
@@ -37,8 +37,8 @@
   "repo": "olgunkadirgulhan/konusan-meyveler",
   "workflow": "videos-en.yml",
   "hours": [
-   17,
-   1
+   6,
+   18
   ],
   "comment": "Which fruit are you? 🍋🍉👇"
  },
@@ -47,8 +47,8 @@
   "repo": "olgunkadirgulhan/konusan-meyveler",
   "workflow": "videos.yml",
   "hours": [
-   10,
-   17
+   6,
+   18
   ],
   "comment": "Sen hangi meyvesin? 🍋🍉👇"
  },
@@ -56,8 +56,8 @@
   "name": "Paw Rivals",
   "repo": "olgunkadirgulhan/paw-rivals",
   "hours": [
-   14,
-   22
+   6,
+   18
   ],
   "comment": "Team cat 🐱 or team dog 🐶? 👇",
   "tags": [
@@ -72,8 +72,8 @@
   "name": "Countryball Chaos",
   "repo": "olgunkadirgulhan/countries-when",
   "hours": [
-   18,
-   2
+   6,
+   18
   ],
   "comment": "Which country should be next? 🌍👇"
  },
@@ -81,8 +81,8 @@
   "name": "Orbit Squad",
   "repo": "olgunkadirgulhan/orbit-squad",
   "hours": [
-   19,
-   3
+   6,
+   18
   ],
   "comment": "Which planet are you? 🪐👇"
  },
@@ -90,8 +90,8 @@
   "name": "Fenek TR",
   "repo": "olgunkadirgulhan/fenek-shorts",
   "hours": [
-   9,
-   16
+   6,
+   18
   ],
   "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
   "tags": [
@@ -106,8 +106,8 @@
   "name": "German with Fenek",
   "repo": "olgunkadirgulhan/fenek-de-en",
   "hours": [
-   13,
-   20
+   6,
+   18
   ],
   "comment": "Write your answer in German 👇 🦊"
  },
@@ -115,8 +115,8 @@
   "name": "Marble Rush Arena",
   "repo": "olgunkadirgulhan/marble-race",
   "hours": [
-   15,
-   21
+   6,
+   18
   ],
   "comment": "Which flag did you pick? 🏁👇"
  }

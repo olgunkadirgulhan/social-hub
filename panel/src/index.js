@@ -45,7 +45,7 @@ const cookie = (name, val, maxAge) => `${name}=${val}; Path=/; Max-Age=${maxAge}
 function html(body, nonce, status = 200, headers = {}) {
   return new Response(body, { status, headers: {
     'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY',
-    'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff',
+    'referrer-policy': 'same-origin', 'x-content-type-options': 'nosniff',
     'content-security-policy': `default-src 'none'; img-src 'self' https: data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'self' https://www.tiktok.com; base-uri 'none'; frame-ancestors 'none'`,
     ...headers } });
 }
@@ -66,6 +66,9 @@ async function canSee(req, env, id, url) {
   return !!t && same(t, await linkToken(env, id));
 }
 function sameOrigin(req, env) {
+  // no-referrer altında tarayıcı form POST'unda "Origin: null" gönderir; önce Sec-Fetch-Site'a bak
+  const sfs = req.headers.get('sec-fetch-site');
+  if (sfs) return sfs === 'same-origin' || sfs === 'none';
   const o = req.headers.get('origin');
   return !o || o === env.ORIGIN || o === new URL(req.url).origin;
 }

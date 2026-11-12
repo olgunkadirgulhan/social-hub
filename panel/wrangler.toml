@@ -9,7 +9,7 @@ routes = [{ pattern = "social.getfenek.com", custom_domain = true }]
 [[d1_databases]]
 binding = "DB"
 database_name = "fenek-social"
-database_id = "REPLACE_D1_ID"
+database_id = "7f2ec5b2-b75b-43d5-8312-fd023603a62c"
 
 [[r2_buckets]]
 binding = "VIDEOS"

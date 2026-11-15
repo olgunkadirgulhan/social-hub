@@ -131,7 +131,7 @@ async function dashboard(env, nonce, url) {
   const done = (await env.DB.prepare("SELECT * FROM queue WHERE status IN ('posted','skipped') ORDER BY created DESC LIMIT 10").all()).results;
   const conn = url.searchParams.get('connected');
   const li = async it => `<div class="card"><div class="row"><b>${esc(it.channel || it.slug)}</b><span class="pill">${esc(it.status)}</span></div>
-<div>${esc(it.title)}</div><p><a class="btn" href="/p/${it.id}">Review &amp; post</a></p></div>`;
+<div>${esc(it.title)}</div><p><a class="btn" href="/p/${it.id}">Review &amp; post</a> <a class="btn sec" href="/d/${it.id}" download>⬇ Download</a></p></div>`;
   return html(page('Dashboard', `<h1>Fenek Social</h1>
 ${conn ? `<p class="ok">✓ TikTok account connected for “${esc(conn)}”.</p>` : ''}
 <h2>Videos waiting for review (${items.length})</h2>${items.length ? (await Promise.all(items.map(li))).join('') : '<p class="muted">Nothing waiting. New videos appear here when a channel publishes one.</p>'}
@@ -149,6 +149,10 @@ function composer(item, t, nonce) {
 <div class="card" id="who"><span class="muted">Loading account…</span></div>
 <div class="card"><video id="vid" src="/v/${item.id}${q}#t=0.1" controls playsinline preload="metadata"></video>
 <p class="note" id="dur"></p></div>
+<div class="card"><h2 style="margin-top:0">Manual posting (until the app is approved)</h2>
+<p class="note">1) Download the video. 2) Copy the caption. 3) In the TikTok app: + → Upload → pick the video, paste the caption, post. 4) Tap “I posted it”.</p>
+<p><a class="btn" id="dl" href="/d/${item.id}${q}" download>⬇ Download video</a> <button class="btn sec" id="copycap" type="button">Copy caption</button></p>
+<p><button class="btn sec" id="manual" type="button">✓ I posted it manually</button></p></div>
 <div class="card">
 <h2 style="margin-top:0">Caption</h2><textarea id="title" maxlength="2200">${esc(item.caption || item.title)}</textarea>
 <h2>Who can view this video</h2>
@@ -202,6 +206,8 @@ aigc:$('c_aigc').checked,own:$('c_disclose').checked&&$('c_own').checked,branded
 const r=await fetch('/api/post/'+ID,{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
 if(j.error){busy=false;check();$('msg').innerHTML='<span class="err"></span>';$('msg').firstChild.textContent=j.error;return;}
 $('msg').textContent='Your video is being processed. It can take a few minutes to appear on your TikTok profile.';setTimeout(poll,3000);});
+$('copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('title').value);$('copycap').textContent='Copied ✓';}catch(e){$('title').select();}});
+$('manual').addEventListener('click',async()=>{if(!confirm('Mark as posted manually?'))return;await fetch('/api/manual/'+ID,{method:'POST',headers:H});location.href='/';});
 $('skip').addEventListener('click',async()=>{if(!confirm('Skip this video? It will not be posted to TikTok.'))return;
 await fetch('/api/skip/'+ID,{method:'POST',headers:H});location.href='/';});
 consent();`;
@@ -289,7 +295,7 @@ export default {
       }
       if (p === '/logout') return redirect('/', { 'set-cookie': cookie('fs', '', 0) });
 
-      const m = p.match(/^\/(p|v|api\/creator|api\/post|api\/status|api\/skip)\/([A-Za-z0-9_-]{8,20})$/);
+      const m = p.match(/^\/(p|v|d|api\/creator|api\/post|api\/status|api\/skip|api\/manual)\/([A-Za-z0-9_-]{8,20})$/);
       if (m) {
         const [, kind, id] = m;
         if (!(await canSee(req, env, id, url))) return kind === 'p' ? loginPage(nonce) : json({ error: 'unauthorized' }, 401);
@@ -297,6 +303,12 @@ export default {
         const item = await env.DB.prepare('SELECT * FROM queue WHERE id = ?').bind(id).first();
         if (!item) return kind === 'p' ? html(page('Not found', '<h1>Not found</h1><p><a href="/">Dashboard</a></p>', nonce), nonce, 404) : json({ error: 'not found' }, 404);
         if (kind === 'p') return composer(item, url.searchParams.get('t'), nonce);
+        if (kind === 'd') {   // manual posting: save the video to the phone, post it from the TikTok app
+          const obj = await env.VIDEOS.get(id);
+          if (!obj) return new Response('expired', { status: 404 });
+          const name = (String(item.channel || item.slug).replace(/[^A-Za-z0-9]+/g, '-') + '-' + id).slice(0, 60) + '.mp4';
+          return new Response(obj.body, { headers: { 'content-type': 'video/mp4', 'content-length': String(obj.size), 'content-disposition': `attachment; filename="${name}"`, 'cache-control': 'private, max-age=3600' } });
+        }
         if (kind === 'v') {
           const range = req.headers.get('range');
           const mt = range && range.match(/bytes=(\d+)-(\d*)/);
@@ -326,6 +338,10 @@ export default {
         }
         if (kind === 'api/status') {
           try { return json(await apiStatus(env, item)); } catch (e) { return json({ status: 'processing', note: String(e.message || e) }); }
+        }
+        if (kind === 'api/manual' && req.method === 'POST') {
+          await env.DB.prepare("UPDATE queue SET status='posted', privacy='manual' WHERE id=? AND status IN ('pending','failed')").bind(id).run();
+          return json({ ok: true });
         }
         if (kind === 'api/skip' && req.method === 'POST') {
           await env.DB.prepare("UPDATE queue SET status='skipped' WHERE id=? AND status IN ('pending','failed')").bind(id).run();

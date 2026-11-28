@@ -1,25 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/bloop-bonkers#14432798037": {
-   "at": "2026-11-18T18:01+00:00",
-   "ref": "18114394009926115",
-   "title": "Ziggy: Level 1 vs Level 100 (Nap & Strawberry) 🔥"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#14435737895": {
-   "at": "2026-11-18T18:01+00:00",
-   "ref": "17958521355299219",
-   "title": "Cats vs Dogs: Mail & Umbrella Edition 😹"
-  },
-  "ig:olgunkadirgulhan/fenek-shorts#14450066866": {
-   "at": "2026-11-18T18:01+00:00",
-   "ref": "18115535867626925",
-   "title": "Bu Almanca konuşmayı anlıyor musun? Okulun ilk günü 🏫 #almanca"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#14450066866": {
-   "at": "2026-11-18T18:01+00:00",
-   "ref": "DGx3TwSH2saM",
-   "title": "Bu Almanca konuşmayı anlıyor musun? Okulun ilk günü 🏫 #almanca"
-  },
   "tt:olgunkadirgulhan/paw-rivals#14435737895": {
    "at": "2026-11-19T06:01+00:00",
    "ref": "9G2887G1Hj5k",
@@ -249,14 +229,34 @@
    "at": "2026-11-27T19:01+00:00",
    "ref": "18048031970836693",
    "title": "Me at 8 AM vs Me at 3 AM 😂 Papaya & Hacky Sack"
+  },
+  "ig:olgunkadirgulhan/bloop-bonkers#15265878008": {
+   "at": "2026-11-28T18:01+00:00",
+   "ref": "18144728350723254",
+   "title": "LEVEL 1 vs LEVEL 100: Selfie & Yoga Ball Edition 💀"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#15267236047": {
+   "at": "2026-11-28T18:01+00:00",
+   "ref": "1kfNSHiHWE1K",
+   "title": "Cat Logic vs Dog Logic: Mirror & Bird Feeder 🤣"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#15271374046": {
+   "at": "2026-11-28T18:01+00:00",
+   "ref": "18154518421564615",
+   "title": "Almanca yazılıdan önce izle ✍️ Zaman (9. sınıf, A1)"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#15271374046": {
+   "at": "2026-11-28T18:01+00:00",
+   "ref": "MgcADXB6tEKE",
+   "title": "Almanca yazılıdan önce izle ✍️ Zaman (9. sınıf, A1)"
   }
  },
  "last": {
-  "ig:fenek": "2026-11-27T18:01:18.830566+00:00",
+  "ig:fenek": "2026-11-28T18:01:25.543961+00:00",
   "ig:paw": "2026-11-27T18:01:18.830566+00:00",
-  "ig:bloop": "2026-11-27T19:01:31.821617+00:00",
-  "tt:fenek": "2026-11-27T18:01:18.830566+00:00",
-  "tt:paw": "2026-11-27T18:01:18.830566+00:00"
+  "ig:bloop": "2026-11-28T18:01:25.543961+00:00",
+  "tt:fenek": "2026-11-28T18:01:25.543961+00:00",
+  "tt:paw": "2026-11-28T18:01:25.543961+00:00"
  },
  "runs": {},
  "fails": {
@@ -266,7 +266,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#14170124928": 2,
   "ig:olgunkadirgulhan/paw-rivals#14758591091": 1,
   "ig:olgunkadirgulhan/paw-rivals#15125548613": 1,
-  "ig:olgunkadirgulhan/bloop-bonkers#15204191390": 1
+  "ig:olgunkadirgulhan/bloop-bonkers#15204191390": 1,
+  "ig:olgunkadirgulhan/paw-rivals#15267236047": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

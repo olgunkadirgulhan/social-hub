@@ -104,7 +104,10 @@
    "#dilöğren"
   ],
   "slot_wf": {
-   "17": "videos.yml"
+   "17": [
+    "ig-tr.yml",
+    "videos.yml"
+   ]
   }
  },
  "german": {

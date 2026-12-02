@@ -157,8 +157,8 @@ def main():
         for plat in due:
             # yuvaya özel kaynak (12-02 fenek: 09 UTC İngilizce ig-en, 17 UTC Türkçe Almanca videos.yml)
             wf = (ch.get('slot_wf') or {}).get(str(due[plat].hour), ch.get('workflow')) if isinstance(due[plat], datetime) else ch.get('workflow')
-            try:
-                arts = artifacts(ch['repo'], wf, state)
+            try:   # liste = tercih sırası (fenek 17 UTC: önce ig-tr karakter/cümle, o gün yoksa eski videos.yml)
+                arts = [x for w in (wf if isinstance(wf, list) else [wf]) for x in artifacts(ch['repo'], w, state)]
             except Exception as e:  # noqa: BLE001
                 print(f'{slug}: artifact listesi alınamadı: {e}'); continue
             for a in arts:

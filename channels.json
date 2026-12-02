@@ -86,10 +86,15 @@
   ],
   "comment": "Which planet are you? 🪐👇"
  },
- "fenek": {"story": true, "workflow": "ig-en.yml", 
+ "fenek": {
+  "story": true,
+  "workflow": "ig-en.yml",
   "name": "Fenek TR",
   "repo": "olgunkadirgulhan/fenek-shorts",
-  "hours": [9, 15],
+  "hours": [
+   9,
+   17
+  ],
   "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
   "tags": [
    "#almanca",
@@ -97,7 +102,10 @@
    "#almanya",
    "#almancakelimeler",
    "#dilöğren"
-  ]
+  ],
+  "slot_wf": {
+   "17": "videos.yml"
+  }
  },
  "german": {
   "name": "German with Fenek",

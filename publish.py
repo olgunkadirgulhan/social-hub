@@ -154,11 +154,13 @@ def main():
         due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state) or (FORCE and only and NOW))}
         if not due:
             continue
-        try:
-            arts = artifacts(ch['repo'], ch.get('workflow'), state)
-        except Exception as e:  # noqa: BLE001
-            print(f'{slug}: artifact listesi alınamadı: {e}'); continue
         for plat in due:
+            # yuvaya özel kaynak (12-02 fenek: 09 UTC İngilizce ig-en, 17 UTC Türkçe Almanca videos.yml)
+            wf = (ch.get('slot_wf') or {}).get(str(due[plat].hour), ch.get('workflow')) if isinstance(due[plat], datetime) else ch.get('workflow')
+            try:
+                arts = artifacts(ch['repo'], wf, state)
+            except Exception as e:  # noqa: BLE001
+                print(f'{slug}: artifact listesi alınamadı: {e}'); continue
             for a in arts:
                 key = f"{plat}:{ch['repo']}#{a['id']}"
                 if key in state['posted'] or state['fails'].get(key, 0) >= 3:

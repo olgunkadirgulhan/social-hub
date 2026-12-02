@@ -49,6 +49,33 @@ def post_reel(acc, mp4, caption):
                              timeout=60))['id']
 
 
+def _wait(G, cid, tok, tries=60):
+    for _ in range(tries):
+        st = _ok(requests.get(f'{G}/{VER}/{cid}', params={'fields': 'status_code,status', 'access_token': tok}, timeout=30))
+        if st.get('status_code') == 'FINISHED':
+            return
+        if st.get('status_code') in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f"IG işleme hatası: {st.get('status')}")
+        time.sleep(5)
+    raise RuntimeError('IG işleme bitmedi')
+
+
+def post_carousel(acc, image_urls, caption):
+    """Kaydırmalı gönderi (2–10 JPEG). Görseller herkese açık URL olmalı (IG sunucusu indirir)."""
+    tok, uid, G = acc['token'], acc['user_id'], base(acc)
+    kids = []
+    for u in image_urls[:10]:
+        cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data={
+            'image_url': u, 'is_carousel_item': 'true', 'access_token': tok}))['id']
+        _wait(G, cid, tok)
+        kids.append(cid)
+    pid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data={
+        'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': caption, 'access_token': tok}))['id']
+    _wait(G, pid, tok)
+    return _ok(requests.post(f'{G}/{VER}/{uid}/media_publish', data={'creation_id': pid, 'access_token': tok},
+                             timeout=60))['id']
+
+
 def comment(acc, media_id, text):
     return _ok(requests.post(f'{base(acc)}/{VER}/{media_id}/comments', data={'message': text, 'access_token': acc['token']},
                              timeout=30))

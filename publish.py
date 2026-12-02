@@ -171,13 +171,17 @@ def main():
                 nb = post.get('not_before')
                 if nb and datetime.fromisoformat(nb.replace('Z', '+00:00')) > NOW:
                     continue                                  # YouTube'da henüz yayında değil (Marble)
-                mp4 = files['video.mp4']
+                if post.get('carousel') and plat != 'ig':
+                    continue                                  # kaydırmalı gönderi yalnız Instagram (fenek ig-en)
+                mp4 = files.get('video.mp4', b'')
                 print(f"→ {plat} {slug}: {post.get('title')} ({len(mp4) / 1e6:.1f} MB)")
                 if DRY:
                     break
                 try:
                     if plat == 'ig':
-                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram'], post.get('tags') or ch.get('tags')))
+                        cap = five_tags(post['instagram'], post.get('tags') or ch.get('tags'))
+                        mid = (ig.post_carousel(accs['ig'], post['carousel'], cap) if post.get('carousel')
+                               else ig.post_reel(accs['ig'], mp4, cap))
                         if post.get('comment') or ch.get('comment'):      # post.json kendi yorumunu getirebilir (fenek ig-en İngilizce)
                             try:
                                 ig.comment(accs['ig'], mid, post.get('comment') or ch['comment'])

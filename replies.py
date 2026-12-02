@@ -19,10 +19,10 @@ R = {
             'dog': ['Team dog 🐶 noted! Who wins next round?', 'Dog squad 🐶 holding strong!', 'One more vote for the dogs 🐶'],
             'q': ['Good question! 🐾 Stay tuned for the next battle.', 'Great one! 🐾 More rivals coming every day.'],
             'any': ['Thanks for watching! 🐾 Team cat or team dog?', 'Love it! 🐾 Who should battle next?', 'Thanks! 🐾 New battle every day.']},
-    'fenek': {'q': ['Güzel soru! 🦊 Bu konuyu yakında bir videoda anlatacağız.', 'Harika soru! 🦊 Takipte kal, yeni videolarda bakacağız.'],
-              'any': ['Teşekkürler! 🦊 Her gün yeni Almanca kelime geliyor.', 'Çok güzel! 🦊 Yarın tekrar etmeyi unutma.', 'Süpersin! 🦊 Almancaya devam!']},
-    'fenek_en': {'q': ['Great question! 🦊 We will cover it in a video soon.', 'Good one! 🦊 Stay tuned, new words every day.'],
-                 'any': ['Thank you! 🦊 New words every day.', 'Love it! 🦊 Say them out loud once more.', 'Great job! 🦊 Keep going!']},
+    'fenek': {'q': ['Güzel soru! 🦊 Profildeki linkten Fenek ile her gün ücretsiz pratik yapabilirsin.', 'Harika soru! 🦊 Fenek uygulamasında bu konuyu her gün çalışabilirsin, link profilde.'],
+              'any': ['Teşekkürler! 🦊 Her gün düzenli çalışmak için Fenek uygulaması profildeki linkte.', 'Çok güzel! 🦊 Profildeki linkten Fenek ile günlük pratiğe devam edebilirsin.', 'Süpersin! 🦊 Fenek uygulamasıyla her gün birkaç dakika çalışabilirsin, link profilde.']},
+    'fenek_en': {'q': ['Great question! 🦊 You can practise this daily for free in the Fenek app, link in bio.', 'Good one! 🦊 Practise a few minutes every day with Fenek, link in bio.'],
+                 'any': ['Thank you! 🦊 You can keep practising daily with the free Fenek app, link in bio.', 'Love it! 🦊 Say them out loud once more, and practise daily with Fenek (link in bio).', 'Great job! 🦊 Keep going with daily lessons in the Fenek app, link in bio.']},
     '_': {'q': ['Good question! Stay tuned 🙌'], 'any': ['Thanks for watching! 🙌', 'Thank you! 🙌 New video every day.']},
 }
 
@@ -30,7 +30,7 @@ R = {
 AI_RULES = {
     'paw': 'Cat vs dog battle Shorts channel. Reply in English.',
     'fenek': ('Fenek: free language-learning app (English + German lessons), app name Fenek. Account posts every day: morning English practice '
-              'videos, evening (20:00 Turkey time) Turkish-language German lessons. Reply in the SAME language as the comment (Turkish comment → Turkish).'),
+              'videos, evening (20:00 Turkey time) Turkish-language German lessons. ALWAYS end with one short, natural, professional line (in the comment language, wording varied each time) that they can practise every day with the free Fenek app via the link in our bio, e.g. Turkish: \"Profildeki linkten Fenek ile her gün ücretsiz pratik yapabilirsin.\" English: \"You can practise daily for free with the Fenek app, link in bio.\" Max 3 short sentences total. Reply in the SAME language as the comment (Turkish comment → Turkish).'),
 }
 
 
@@ -41,7 +41,7 @@ def ai_reply(slug, caption, text):
         return None
     p = ('You reply to Instagram comments for a small brand account. ' + AI_RULES.get(slug, 'Reply in the comment language.') +
          ' Read what the person actually says: answer questions honestly, acknowledge complaints/feedback (e.g. "too hard" -> '
-         'empathise + give one tiny tip), thank compliments. Max 2 short sentences, max 1 emoji (🦊 for Fenek). '
+         'empathise + give one tiny tip), thank compliments. Max 2 short sentences (plus the app line if asked above), max 1 emoji (🦊 for Fenek). '
          'No links, no hashtags, no prices, never invent facts or promises. If the comment is spam, rude or meaningless, the reply is SKIP. '
          'Write ONLY the final reply between <r> and </r>.\n\n'
          f'Post caption: {caption[:300]}\nComment: {text[:500]}')

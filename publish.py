@@ -182,6 +182,11 @@ def main():
                         cap = five_tags(post['instagram'], post.get('tags') or ch.get('tags'))
                         mid = (ig.post_carousel(accs['ig'], post['carousel'], cap) if post.get('carousel')
                                else ig.post_reel(accs['ig'], mp4, cap))
+                        if ch.get('story') and mp4:                   # Reel'i Story olarak da paylaş (takipçiye hatırlatma)
+                            try:
+                                ig.post_reel(accs['ig'], mp4, '', story=True)
+                            except Exception as e:  # noqa: BLE001
+                                print(f'story paylaşılamadı: {e}')
                         if post.get('comment') or ch.get('comment'):      # post.json kendi yorumunu getirebilir (fenek ig-en İngilizce)
                             try:
                                 ig.comment(accs['ig'], mid, post.get('comment') or ch['comment'])

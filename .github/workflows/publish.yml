@@ -23,7 +23,6 @@ on:
 permissions:
   contents: write
   actions: read
-  models: read
 
 concurrency:
   group: publish
@@ -57,7 +56,7 @@ jobs:
         if: always()
         env:
           SOCIAL_KEY: ${{ secrets.SOCIAL_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
+          STUDIO_AI_KEY: ${{ secrets.STUDIO_AI_KEY }}
           ONLY: ${{ inputs.only }}
           DRY: ${{ inputs.dry && '1' || '' }}
         run: python replies.py

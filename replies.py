@@ -29,29 +29,31 @@ R = {
 
 AI_RULES = {
     'paw': 'Cat vs dog battle Shorts channel. Reply in English.',
-    'fenek': ('Fenek: free language-learning app (English + German lessons). Account posts every day: 09 UTC English practice '
-              'videos, 17 UTC Turkish-language German lessons. Reply in the SAME language as the comment (Turkish comment → Turkish).'),
+    'fenek': ('Fenek: free language-learning app (English + German lessons), app name Fenek. Account posts every day: morning English practice '
+              'videos, evening (20:00 Turkey time) Turkish-language German lessons. Reply in the SAME language as the comment (Turkish comment → Turkish).'),
 }
 
 
 def ai_reply(slug, caption, text):
-    """Ücretsiz GitHub Models (Actions GITHUB_TOKEN, models: read). Yorumu anlayıp cevap; olmazsa None → şablon."""
-    tok = os.environ.get('GITHUB_TOKEN')
-    if not tok or not text.strip():
+    """Ücretsiz Cloudflare Workers AI (studio-ai.getfenek.com/llm, STUDIO_AI_KEY). Yorumu anlayıp cevap; olmazsa None → şablon."""
+    key = os.environ.get('STUDIO_AI_KEY')
+    if not key or not text.strip():
         return None
-    sys_p = ('You reply to Instagram comments for a small brand account. ' + AI_RULES.get(slug, 'Reply in the comment language.') +
-             ' Read what the person actually says: answer questions honestly, acknowledge complaints/feedback (e.g. "too hard" → '
-             'empathise + give one tiny tip), thank compliments. Max 2 short sentences, 1 emoji max (🦊 for Fenek). '
-             'No links, no hashtags, no prices, never invent facts or promises. If the comment is spam, rude or meaningless, output exactly SKIP.')
+    p = ('You reply to Instagram comments for a small brand account. ' + AI_RULES.get(slug, 'Reply in the comment language.') +
+         ' Read what the person actually says: answer questions honestly, acknowledge complaints/feedback (e.g. "too hard" -> '
+         'empathise + give one tiny tip), thank compliments. Max 2 short sentences, max 1 emoji (🦊 for Fenek). '
+         'No links, no hashtags, no prices, never invent facts or promises. If the comment is spam, rude or meaningless, the reply is SKIP. '
+         'Write ONLY the final reply between <r> and </r>.\n\n'
+         f'Post caption: {caption[:300]}\nComment: {text[:500]}')
     try:
-        r = requests.post('https://models.github.ai/inference/chat/completions', timeout=40,
-                          headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'},
-                          json={'model': 'openai/gpt-4o-mini', 'temperature': 0.5, 'max_tokens': 120, 'messages': [
-                              {'role': 'system', 'content': sys_p},
-                              {'role': 'user', 'content': f'Post caption: {caption[:300]}\nComment: {text[:500]}'}]})
+        r = requests.post('https://studio-ai.getfenek.com/llm', timeout=90, headers={'X-Studio-Key': key},
+                          json={'prompt': p, 'max_tokens': 200})
         r.raise_for_status()
-        out = r.json()['choices'][0]['message']['content'].strip().strip('"')
-        return out if out and 'http' not in out and len(out) < 300 else None
+        found = re.findall(r'<r>(.*?)</r>', r.json().get('text', ''), re.S)
+        out = found[-1].strip().strip('"') if found else ''
+        if 'SKIP' in (out or r.json().get('text', '')[-40:]):
+            return 'SKIP'                                  # spam/anlamsız → cevap yok
+        return out if out and 'http' not in out and '<' not in out and len(out) < 300 else None
     except Exception as e:  # noqa: BLE001
         print(f'ai cevap yok ({e}) → şablon')
         return None

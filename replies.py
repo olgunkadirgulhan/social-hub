@@ -57,6 +57,11 @@ def main():
         if only and slug not in only:
             continue
         G, tok, n, last = ig.base(acc), acc['token'], 0, None
+        try:   # kullanıcı adı değişebiliyor (deutschlandwegs→getfenek 12-02): canlı al, kendi yorumumuza cevap verme
+            acc['username'] = ig._ok(requests.get(f"{G}/{ig.VER}/{acc['user_id']}", timeout=30,
+                                                  params={'fields': 'username', 'access_token': tok}))['username']
+        except Exception as e:  # noqa: BLE001
+            print(f'{slug}: kullanıcı adı alınamadı {e}'); continue
         try:
             media = ig._ok(requests.get(f"{G}/{ig.VER}/{acc['user_id']}/media", timeout=30,
                                         params={'fields': 'id', 'limit': 12, 'access_token': tok}))['data']

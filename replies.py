@@ -21,12 +21,17 @@ R = {
             'any': ['Thanks for watching! 🐾 Team cat or team dog?', 'Love it! 🐾 Who should battle next?', 'Thanks! 🐾 New battle every day.']},
     'fenek': {'q': ['Güzel soru! 🦊 Bu konuyu yakında bir videoda anlatacağız.', 'Harika soru! 🦊 Takipte kal, yeni videolarda bakacağız.'],
               'any': ['Teşekkürler! 🦊 Her gün yeni Almanca kelime geliyor.', 'Çok güzel! 🦊 Yarın tekrar etmeyi unutma.', 'Süpersin! 🦊 Almancaya devam!']},
+    'fenek_en': {'q': ['Great question! 🦊 We will cover it in a video soon.', 'Good one! 🦊 Stay tuned, new words every day.'],
+                 'any': ['Thank you! 🦊 New words every day.', 'Love it! 🦊 Say them out loud once more.', 'Great job! 🦊 Keep going!']},
     '_': {'q': ['Good question! Stay tuned 🙌'], 'any': ['Thanks for watching! 🙌', 'Thank you! 🙌 New video every day.']},
 }
 
 
 def pick(slug, text, last):
     t = text.lower()
+    # fenek hesabı global (12-02): Türkçe yorum → Türkçe, diğerleri İngilizce
+    if slug == 'fenek' and not (re.search(r'[çğıöşüÇĞİÖŞÜ]', text) or any(w in t.split() for w in ('almanca', 'teşekkür', 'tesekkur', 'merhaba', 've', 'bir', 'çok', 'cok'))):
+        slug = 'fenek_en'
     bank = R.get(slug, R['_'])
     kind = 'any'
     if slug == 'paw' and (re.search(r'\b1\b', t) or any(w in t for w in ('cat', 'kedi', '🐱', '🐈'))):

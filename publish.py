@@ -177,10 +177,10 @@ def main():
                     break
                 try:
                     if plat == 'ig':
-                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram'], ch.get('tags')))
-                        if ch.get('comment'):
+                        mid = ig.post_reel(accs['ig'], mp4, five_tags(post['instagram'], post.get('tags') or ch.get('tags')))
+                        if post.get('comment') or ch.get('comment'):      # post.json kendi yorumunu getirebilir (fenek ig-en İngilizce)
                             try:
-                                ig.comment(accs['ig'], mid, ch['comment'])
+                                ig.comment(accs['ig'], mid, post.get('comment') or ch['comment'])
                             except Exception as e:  # noqa: BLE001
                                 print(f'ilk yorum yazılamadı: {e}')
                         ref = mid

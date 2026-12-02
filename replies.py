@@ -104,25 +104,32 @@ def main():
                 break
             try:
                 cs = ig._ok(requests.get(f"{G}/{ig.VER}/{m['id']}/comments", timeout=30, params={
-                    'fields': 'id,text,username,replies{username}', 'limit': 50, 'access_token': tok}))['data']
+                    'fields': 'id,text,username,replies{id,username,text}', 'limit': 50, 'access_token': tok}))['data']
             except Exception as e:  # noqa: BLE001
                 print(f'{slug}: yorumlar alınamadı {e}'); continue
             for c in cs:
                 if n >= PER_ACCOUNT:
                     break
-                if c['id'] in done or c.get('username') == acc['username']:
+                if c.get('username') == acc['username']:
                     continue
-                if any(r.get('username') == acc['username'] for r in (c.get('replies') or {}).get('data', [])):
-                    done[c['id']] = 'zaten'; continue
-                msg = ai_reply(slug, m.get('caption') or '', c.get('text', '')) or pick(slug, c.get('text', ''), last)
+                rs = (c.get('replies') or {}).get('data', [])
+                target, mention = c, ''
+                if c['id'] in done or any(r.get('username') == acc['username'] for r in rs):
+                    done.setdefault(c['id'], 'zaten')
+                    # konuşma devam ediyor mu? Son cevap bizden değilse ve cevaplanmadıysa ona cevap ver (12-02)
+                    lr = rs[-1] if rs else None
+                    if not lr or lr.get('username') == acc['username'] or lr['id'] in done:
+                        continue
+                    target, mention = lr, f"@{lr.get('username')} "
+                msg = ai_reply(slug, m.get('caption') or '', target.get('text', '')) or pick(slug, target.get('text', ''), last)
                 if msg == 'SKIP':
-                    done[c['id']] = 'atla'; continue
-                print(f"{slug}: @{c.get('username')}: {c.get('text', '')[:60]!r} → {msg}")
+                    done[target['id']] = 'atla'; continue
+                print(f"{slug}: @{target.get('username')}: {target.get('text', '')[:60]!r} → {msg}")
                 if dry:
                     continue
-                try:
-                    ig._ok(requests.post(f"{G}/{ig.VER}/{c['id']}/replies", timeout=30, data={'message': msg, 'access_token': tok}))
-                    done[c['id']] = msg; last = msg; n += 1
+                try:   # IG'de cevaplar tek seviye: hep ana yoruma yazılır, takip cevabında @kullanıcı eklenir
+                    ig._ok(requests.post(f"{G}/{ig.VER}/{c['id']}/replies", timeout=30, data={'message': mention + msg, 'access_token': tok}))
+                    done[target['id']] = msg; last = msg; n += 1
                 except Exception as e:  # noqa: BLE001
                     print(f'{slug}: cevap yazılamadı {e}')
     if len(done) > 5000:   # dosya şişmesin

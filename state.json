@@ -279,19 +279,26 @@
    "at": "2026-12-02T16:01+00:00",
    "ref": "18214672942368806",
    "title": "Practice your English: Meeting someone new"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#15634002286": {
+   "at": "2026-12-02T17:01+00:00",
+   "ref": "Iokxcwkkfkrv",
+   "title": "Almanca pratik: Tanışma"
   }
  },
  "last": {
   "ig:fenek": "2026-12-02T16:01:23.062396+00:00",
   "ig:paw": "2026-12-01T18:01:25.875852+00:00",
   "ig:bloop": "2026-12-01T18:01:25.875852+00:00",
-  "tt:fenek": "2026-12-02T15:01:24.507373+00:00",
+  "tt:fenek": "2026-12-02T17:01:26.243582+00:00",
   "tt:paw": "2026-12-01T18:01:25.875852+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
   "46845968004": "ig-en.yml",
-  "46695399287": "videos.yml"
+  "46695399287": "videos.yml",
+  "46928969293": "ig-tr.yml",
+  "46928627445": "videos.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -302,7 +309,8 @@
   "ig:olgunkadirgulhan/paw-rivals#15125548613": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#15204191390": 1,
   "ig:olgunkadirgulhan/paw-rivals#15267236047": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#15587863619": 1
+  "ig:olgunkadirgulhan/fenek-shorts#15587863619": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#15634002286": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -331,6 +339,7 @@
   "18082240748596365": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
   "18505136056101160": "Teşekkürler! 🦊 Her gün yeni Almanca kelime geliyor.",
   "18000911066834250": "Great question! 🦊 We will cover it in a video soon.",
-  "18123573592764200": "Good one! 🦊 Stay tuned, new words every day."
+  "18123573592764200": "Good one! 🦊 Stay tuned, new words every day.",
+  "18446349616197008": "zaten"
  }
 }

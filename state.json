@@ -1,10 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/paw-rivals#14758591091": {
-   "at": "2026-11-22T18:05+00:00",
-   "ref": "18141284629645921",
-   "title": "Cat vs Dog Reaction: Box & Lemon 😳"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#14823718554": {
    "at": "2026-11-23T18:01+00:00",
    "ref": "17979918117145392",
@@ -274,14 +269,24 @@
    "at": "2026-12-02T18:01+00:00",
    "ref": "18108036275017253",
    "title": "Almanca pratik: Tanışma"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#15637820756": {
+   "at": "2026-12-02T19:01+00:00",
+   "ref": "18177141088394776",
+   "title": "Which Pet Wins? Mail & Compass 🏆"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#15637820756": {
+   "at": "2026-12-02T19:01+00:00",
+   "ref": "4iANUyXOt7YI",
+   "title": "Which Pet Wins? Mail & Compass 🏆"
   }
  },
  "last": {
   "ig:fenek": "2026-12-02T18:01:20.194670+00:00",
-  "ig:paw": "2026-12-01T18:01:25.875852+00:00",
+  "ig:paw": "2026-12-02T19:01:30.385375+00:00",
   "ig:bloop": "2026-12-02T18:01:20.194670+00:00",
   "tt:fenek": "2026-12-02T17:01:26.243582+00:00",
-  "tt:paw": "2026-12-01T18:01:25.875852+00:00"
+  "tt:paw": "2026-12-02T19:01:30.385375+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",

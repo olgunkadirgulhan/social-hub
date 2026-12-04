@@ -1,30 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/bloop-bonkers#14927025542": {
-   "at": "2026-11-24T18:01+00:00",
-   "ref": "18097216226670891",
-   "title": "NORMAL vs PSYCHO: Tape & Party Hat Edition 🤪"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#14929182104": {
-   "at": "2026-11-24T18:01+00:00",
-   "ref": "18136231493496972",
-   "title": "Cat Logic vs Dog Logic: Mail & Tissue Box 🤣"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#14929182104": {
-   "at": "2026-11-24T18:01+00:00",
-   "ref": "BnFTVaxuCisy",
-   "title": "Cat Logic vs Dog Logic: Mail & Tissue Box 🤣"
-  },
-  "ig:olgunkadirgulhan/fenek-shorts#14943074188": {
-   "at": "2026-11-24T18:01+00:00",
-   "ref": "18098669687145564",
-   "title": "Bu Almanca konuşmayı anlıyor musun? Mağazada beden 👕 #almanca"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#14943074188": {
-   "at": "2026-11-24T18:01+00:00",
-   "ref": "vnuyuDlPErUN",
-   "title": "Bu Almanca konuşmayı anlıyor musun? Mağazada beden 👕 #almanca"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#15029366388": {
    "at": "2026-11-25T18:01+00:00",
    "ref": "17899529439617131",
@@ -289,14 +264,24 @@
    "at": "2026-12-04T17:01+00:00",
    "ref": "CF-9hupFCyCg",
    "title": "6 Almanca cümle: Tanışma"
+  },
+  "ig:olgunkadirgulhan/bloop-bonkers#15870363011": {
+   "at": "2026-12-04T18:01+00:00",
+   "ref": "18002284698022907",
+   "title": "Part 2: Normal vs Psychopath 😂 Ketchup & Popcorn"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#15868260795": {
+   "at": "2026-12-04T18:01+00:00",
+   "ref": "Q8J1FI06Y9G2",
+   "title": "Cat Logic vs Dog Logic: Box & Cookie Jar 🤣"
   }
  },
  "last": {
   "ig:fenek": "2026-12-04T09:01:20.725008+00:00",
   "ig:paw": "2026-12-03T18:01:23.099870+00:00",
-  "ig:bloop": "2026-12-03T18:01:23.099870+00:00",
+  "ig:bloop": "2026-12-04T18:01:19.689578+00:00",
   "tt:fenek": "2026-12-04T17:01:19.384659+00:00",
-  "tt:paw": "2026-12-03T18:01:23.099870+00:00"
+  "tt:paw": "2026-12-04T18:01:19.689578+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -320,7 +305,8 @@
   "ig:olgunkadirgulhan/paw-rivals#15267236047": 1,
   "ig:olgunkadirgulhan/fenek-shorts#15587863619": 1,
   "ig:olgunkadirgulhan/fenek-shorts#15634002286": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#15820568527": 1
+  "ig:olgunkadirgulhan/fenek-shorts#15820568527": 2,
+  "ig:olgunkadirgulhan/paw-rivals#15868260795": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

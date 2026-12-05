@@ -284,13 +284,23 @@
    "at": "2026-12-04T19:01+00:00",
    "ref": "18091844846699926",
    "title": "6 Almanca cümle: Tanışma"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#15889937699": {
+   "at": "2026-12-05T09:01+00:00",
+   "ref": "18151256749572481",
+   "title": "6 Almanca cümle: Kafede"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#15889937699": {
+   "at": "2026-12-05T09:01+00:00",
+   "ref": "Bjk3C5RdFCWB",
+   "title": "6 Almanca cümle: Kafede"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-04T19:01:29.560847+00:00",
+  "ig:fenek": "2026-12-05T09:01:14.932925+00:00",
   "ig:paw": "2026-12-04T19:01:29.560847+00:00",
   "ig:bloop": "2026-12-04T18:01:19.689578+00:00",
-  "tt:fenek": "2026-12-04T17:01:19.384659+00:00",
+  "tt:fenek": "2026-12-05T09:01:14.932925+00:00",
   "tt:paw": "2026-12-04T18:01:19.689578+00:00"
  },
  "runs": {
@@ -302,7 +312,9 @@
   "47154729144": "videos.yml",
   "47294368987": "ig-tr.yml",
   "47273270237": "ig-en.yml",
-  "47379855985": "videos.yml"
+  "47379855985": "videos.yml",
+  "47485958442": "ig-tr.yml",
+  "47424485653": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,

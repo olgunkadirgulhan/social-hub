@@ -1,0 +1,16 @@
+name: stats
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: Hesap slug, default: fenek, type: string}
+jobs:
+  stats:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python stats.py ${{ inputs.slug }}
+        env:
+          SOCIAL_KEY: ${{ secrets.SOCIAL_KEY }}

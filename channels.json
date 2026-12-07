@@ -93,6 +93,7 @@
   "repo": "olgunkadirgulhan/fenek-shorts",
   "hours": [
    9,
+   13,
    17
   ],
   "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
@@ -105,6 +106,11 @@
   ],
   "slot_wf": {
    "9": [
+    "ig-games.yml",
+    "ig-tr.yml",
+    "videos.yml"
+   ],
+   "13": [
     "ig-tr.yml",
     "videos.yml"
    ],

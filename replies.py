@@ -34,6 +34,29 @@ AI_RULES = {
 }
 
 
+# Yorumda anahtar kelime → DM'den tıklanabilir link (Meta private reply; instagram_manage_messages izni gerekir).
+# İzin yoksa ya da DM gitmezse normal herkese açık cevap yazılır. Yorum başına tek DM.
+DM = {
+    'fenek': {'key': re.compile(r'\bba[şs]la\b', re.I),
+              'text': 'Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\nFenek ile her gün birkaç dakika ücretsiz pratik yapabilirsin. Kolay gelsin!',
+              'public': ['Linki DM\'den gönderdim 🦊 Görünmüyorsa mesaj isteklerine bak.', 'Gönderdim! 🦊 DM kutuna ya da mesaj isteklerine bakabilirsin.']},
+}
+
+
+def send_dm(G, tok, slug, c):
+    """Anahtar kelime varsa DM yollar; gittiyse yoruma yazılacak kısa cevabı, yoksa None döner."""
+    d = DM.get(slug)
+    if not d or not d['key'].search(c.get('text', '')):
+        return None
+    try:
+        ig._ok(requests.post(f'{G}/{ig.VER}/me/messages', timeout=30, params={'access_token': tok},
+                             json={'recipient': {'comment_id': c['id']}, 'message': {'text': d['text']}}))
+        return random.choice(d['public'])
+    except Exception as e:  # noqa: BLE001
+        print(f'{slug}: DM gitmedi {e}')
+        return None
+
+
 def ai_reply(slug, caption, text):
     """Ücretsiz Cloudflare Workers AI (studio-ai.getfenek.com/llm, STUDIO_AI_KEY). Yorumu anlayıp cevap; olmazsa None → şablon."""
     key = os.environ.get('STUDIO_AI_KEY')
@@ -121,7 +144,7 @@ def main():
                     if not lr or lr.get('username') == acc['username'] or lr['id'] in done:
                         continue
                     target, mention = lr, f"@{lr.get('username')} "
-                msg = ai_reply(slug, m.get('caption') or '', target.get('text', '')) or pick(slug, target.get('text', ''), last)
+                msg = (None if dry else send_dm(G, tok, slug, target)) or ai_reply(slug, m.get('caption') or '', target.get('text', '')) or pick(slug, target.get('text', ''), last)
                 if msg == 'SKIP':
                     done[target['id']] = 'atla'; continue
                 print(f"{slug}: @{target.get('username')}: {target.get('text', '')[:60]!r} → {msg}")

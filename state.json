@@ -344,13 +344,18 @@
    "at": "2026-12-08T13:01+00:00",
    "ref": "taCvMFQP1Qf4",
    "title": "Ev işleri Almancada nasıl söylenir? 🧹 | A2"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16183948425": {
+   "at": "2026-12-08T17:01+00:00",
+   "ref": "au_7tkH_hY47",
+   "title": "6 Almanca cümle: Şehirde"
   }
  },
  "last": {
   "ig:fenek": "2026-12-08T13:01:18.686340+00:00",
   "ig:paw": "2026-12-07T18:01:27.426901+00:00",
   "ig:bloop": "2026-12-07T18:01:27.426901+00:00",
-  "tt:fenek": "2026-12-08T13:01:18.686340+00:00",
+  "tt:fenek": "2026-12-08T17:01:21.540544+00:00",
   "tt:paw": "2026-12-07T18:01:27.426901+00:00"
  },
  "runs": {
@@ -371,7 +376,8 @@
   "47813098277": "ig-games.yml",
   "47870742355": "videos.yml",
   "47857139881": "ig-tr.yml",
-  "48004967772": "ig-games.yml"
+  "48004967772": "ig-games.yml",
+  "48096357356": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -387,7 +393,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#15820568527": 2,
   "ig:olgunkadirgulhan/paw-rivals#15868260795": 1,
   "ig:olgunkadirgulhan/fenek-shorts#15917828233": 2,
-  "ig:olgunkadirgulhan/fenek-shorts#16077066225": 1
+  "ig:olgunkadirgulhan/fenek-shorts#16077066225": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#16183948425": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

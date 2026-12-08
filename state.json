@@ -324,13 +324,23 @@
    "at": "2026-12-07T18:01+00:00",
    "ref": "18279204184310013",
    "title": "Almanca pratik: Yol sorma"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16142777246": {
+   "at": "2026-12-08T09:01+00:00",
+   "ref": "18397020625225027",
+   "title": "Bu Almanca bulmacayı çözebilir misin?"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16142777246": {
+   "at": "2026-12-08T09:01+00:00",
+   "ref": "GfK9CHJX24zn",
+   "title": "Bu Almanca bulmacayı çözebilir misin?"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-07T18:01:27.426901+00:00",
+  "ig:fenek": "2026-12-08T09:01:18.035058+00:00",
   "ig:paw": "2026-12-07T18:01:27.426901+00:00",
   "ig:bloop": "2026-12-07T18:01:27.426901+00:00",
-  "tt:fenek": "2026-12-07T17:01:24.142154+00:00",
+  "tt:fenek": "2026-12-08T09:01:18.035058+00:00",
   "tt:paw": "2026-12-07T18:01:27.426901+00:00"
  },
  "runs": {
@@ -350,7 +360,8 @@
   "47675147632": "videos.yml",
   "47813098277": "ig-games.yml",
   "47870742355": "videos.yml",
-  "47857139881": "ig-tr.yml"
+  "47857139881": "ig-tr.yml",
+  "48004967772": "ig-games.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,

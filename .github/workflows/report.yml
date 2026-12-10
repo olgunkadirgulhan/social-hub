@@ -1,0 +1,29 @@
+name: report
+# 12-10: her sabah reklam OKUMA raporu (ads.py), Pazartesi ayrıca haftalık IG format raporu (insights.py) → Telegram. Para harcamaz.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      what: {description: "ads | insights | ikisi", default: ikisi}
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Rapor
+        env:
+          SOCIAL_KEY: ${{ secrets.SOCIAL_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WHAT: ${{ inputs.what || 'auto' }}
+        run: |
+          python - <<'P'
+          import vault
+          for s in vault.secrets(vault.load()): print(f'::add-mask::{s}')
+          P
+          if [ "$WHAT" != insights ]; then python ads.py; fi
+          if [ "$WHAT" = insights ] || [ "$WHAT" = ikisi ] || [ "$(date -u +%u)" = 1 ]; then python insights.py; fi

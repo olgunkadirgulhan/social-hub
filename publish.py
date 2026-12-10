@@ -220,6 +220,9 @@ def main():
                 elif tt_mode != 'inbox':
                     tg(f"✅ TikTok'ta paylaşıldı — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}")
                 state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}
+                if plat == 'ig':   # insights.py formatları karşılaştırır (12-10)
+                    fm = state.setdefault('fmt', {}); fm[str(ref)] = post.get('format') or state['runs'].get(str(a['workflow_run']['id']), '').replace('.yml', '')
+                    state['fmt'] = dict(list(fm.items())[-500:])
                 state['last'][f'{plat}:{slug}'] = (NOW.replace(hour=23, minute=59) if FORCE else NOW).isoformat()   # elle gönderim o günün yuvalarını doldurur (yeni hesapta günde 1 kuralı bozulmasın)
                 print(f'✓ {key} → {ref}')
                 break

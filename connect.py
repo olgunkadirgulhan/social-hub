@@ -123,7 +123,8 @@ def main():
         p = pick[0]; acct = p['instagram_business_account']
         old = data['ig'].get(slug, {})
         data['ig'][slug] = {'api': 'fb', 'token': p['access_token'], 'user_id': acct['id'], 'username': acct['username'], 'page': p['name'],
-                            'refreshed': now, 'since': old.get('since', now)}
+                            'refreshed': now, 'since': old.get('since', now),
+                            'user_token': long, 'user_token_at': now}   # 12-10: reklam OKUMA (ads.py, ads_read); ~60 gün geçerli
         print(f"✓ Instagram @{acct['username']} (sayfa: {p['name']}) → {slug}")
     elif plat == 'ig':
         url = 'https://www.instagram.com/oauth/authorize?' + urllib.parse.urlencode({

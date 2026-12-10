@@ -57,12 +57,54 @@ def send_dm(G, tok, slug, c):
         return None
 
 
-def ai_reply(slug, caption, text):
+DM_RULES = {
+    'fenek': ('You answer Instagram DIRECT MESSAGES for Fenek, a free language-learning app (German + English lessons, Turkish UI available, '
+              'Android+iPhone). Download link: https://getfenek.com/get . Be warm and short (max 3 sentences), reply in the message language. '
+              'Answer what they ask; if they want to learn or ask where/how, give the link once. Never invent prices, features or promises; '
+              'if unsure say a team member will reply. Spam/rude/meaningless → SKIP.'),
+}
+
+
+def dm_replies(slug, acc, done, dry):
+    """Gelen DM'lere kısa cevap (12-10). Son mesaj karşı taraftansa ve 24 saatten yeniyse; her mesaja bir kez."""
+    if slug not in DM_RULES:
+        return
+    G, tok = ig.base(acc), acc['token']
+    try:
+        cs = ig._ok(requests.get(f'{G}/{ig.VER}/me/conversations', timeout=30, params={
+            'platform': 'instagram', 'limit': 20, 'access_token': tok,
+            'fields': 'participants,messages.limit(1){id,from,message,created_time}'}))['data']
+    except Exception as e:  # noqa: BLE001
+        print(f'{slug}: DM listesi alınamadı {e}'); return
+    from datetime import datetime, timedelta, timezone
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=23)
+    for c in cs:
+        m = ((c.get('messages') or {}).get('data') or [None])[0]
+        if not m or m['id'] in done or (m.get('from') or {}).get('username') == acc['username'] or not m.get('message'):
+            continue
+        if datetime.fromisoformat(m['created_time'].replace('+0000', '+00:00')) < cutoff:
+            done[m['id']] = 'eski'; continue
+        msg = ai_reply(slug, '', m['message'], rules=DM_RULES[slug], links=True)
+        if not msg or msg == 'SKIP':
+            done[m['id']] = 'atla'; continue   # cevap üretilemedi → insan bakar
+        print(f"{slug} DM @{m['from'].get('username')}: {m['message'][:60]!r} → {msg}")
+        if dry:
+            continue
+        try:
+            ig._ok(requests.post(f'{G}/{ig.VER}/me/messages', timeout=30, params={'access_token': tok},
+                                 json={'recipient': {'id': m['from']['id']}, 'message': {'text': msg}}))
+            done[m['id']] = msg
+        except Exception as e:  # noqa: BLE001
+            print(f'{slug}: DM cevabı gitmedi {e}')
+
+
+def ai_reply(slug, caption, text, rules=None, links=False):
     """Ücretsiz Cloudflare Workers AI (studio-ai.getfenek.com/llm, STUDIO_AI_KEY). Yorumu anlayıp cevap; olmazsa None → şablon."""
     key = os.environ.get('STUDIO_AI_KEY')
     if not key or not text.strip():
         return None
-    p = ('You reply to Instagram comments for a small brand account. ' + AI_RULES.get(slug, 'Reply in the comment language.') +
+    p = (rules + ' Write ONLY the final reply between <r> and </r>.\n\nMessage: ' + text[:600]) if rules else (
+         'You reply to Instagram comments for a small brand account. ' + AI_RULES.get(slug, 'Reply in the comment language.') +
          ' Read what the person actually says: answer questions honestly, acknowledge complaints/feedback (e.g. "too hard" -> '
          'empathise + give one tiny tip), thank compliments. Max 2 short sentences (plus the app line if asked above), max 1 emoji (🦊 for Fenek). '
          'No links, no hashtags, no prices, never invent facts or promises. If the comment is spam, rude or meaningless, the reply is SKIP. '
@@ -76,7 +118,7 @@ def ai_reply(slug, caption, text):
         out = found[-1].strip().strip('"') if found else ''
         if 'SKIP' in (out or r.json().get('text', '')[-40:]):
             return 'SKIP'                                  # spam/anlamsız → cevap yok
-        return out if out and 'http' not in out and '<' not in out and len(out) < 300 else None
+        return out if out and (links or 'http' not in out) and '<' not in out and len(out) < 300 else None
     except Exception as e:  # noqa: BLE001
         print(f'ai cevap yok ({e}) → şablon')
         return None
@@ -155,6 +197,7 @@ def main():
                     done[target['id']] = msg; last = msg; n += 1
                 except Exception as e:  # noqa: BLE001
                     print(f'{slug}: cevap yazılamadı {e}')
+        dm_replies(slug, acc, done, dry)
     if len(done) > 5000:   # dosya şişmesin
         state['replied'] = dict(list(done.items())[-3000:])
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')

@@ -33,7 +33,7 @@ def secrets(data):
     """Log'da maskelenecek değerler."""
     out = [v for k, v in data.get('app', {}).items() if 'secret' in k]
     for acc in data.get('ig', {}).values():
-        out.append(acc.get('token'))
+        out += [acc.get('token'), acc.get('user_token')]
     for acc in data.get('tt', {}).values():
         out += [acc.get('access'), acc.get('refresh')]
     return [s for s in out if s]

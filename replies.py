@@ -41,6 +41,9 @@ AI_RULES = {
 # Yorumda anahtar kelime → DM'den tıklanabilir link (Meta private reply; instagram_manage_messages izni gerekir).
 # İzin yoksa ya da DM gitmezse normal herkese açık cevap yazılır. Yorum başına tek DM.
 DM = {
+    'english': {'key': re.compile(r'\b(start|link)\b', re.I),
+                'text': 'Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\nPractise English a few minutes every day with Fenek, it\'s free. Have fun!',
+                'public': ['Sent you the link in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
     'fenek': {'key': re.compile(r'\bba[şs]la\b', re.I),
               'text': 'Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\nFenek ile her gün birkaç dakika ücretsiz pratik yapabilirsin. Kolay gelsin!',
               'public': ['Linki DM\'den gönderdim 🦊 Görünmüyorsa mesaj isteklerine bak.', 'Gönderdim! 🦊 DM kutuna ya da mesaj isteklerine bakabilirsin.']},

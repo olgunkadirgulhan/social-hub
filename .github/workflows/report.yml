@@ -20,10 +20,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WHAT: ${{ inputs.what || 'auto' }}
+          IG_ONLY: fenek,english
         run: |
           python - <<'P'
           import vault
           for s in vault.secrets(vault.load()): print(f'::add-mask::{s}')
           P
           if [ "$WHAT" != insights ]; then python ads.py; fi
-          if [ "$WHAT" = insights ] || [ "$WHAT" = ikisi ] || [ "$(date -u +%u)" = 1 ]; then python insights.py; fi
+          if [ "$WHAT" = insights ] || [ "$WHAT" = ikisi ] || [ "$(date -u +%u)" = 1 ]; then ONLY=$IG_ONLY python insights.py; fi

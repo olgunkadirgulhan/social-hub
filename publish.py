@@ -143,8 +143,9 @@ def main():
     for k in ('posted', 'last', 'runs', 'fails'):
         state.setdefault(k, {})
     data = vault.load()
-    for s in vault.secrets(data):
-        print(f'::add-mask::{s}')
+    if os.environ.get('GITHUB_ACTIONS'):   # yerelde token ekrana basılmasın (12-10)
+        for s in vault.secrets(data):
+            print(f'::add-mask::{s}')
     dirty = refresh_all(data)
     tt_mode = os.environ.get('TT_MODE') or 'inbox'
     for slug, ch in chans.items():

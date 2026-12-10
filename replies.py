@@ -44,7 +44,8 @@ DM = {
     'english': {'key': re.compile(r'\b(start|link)\b', re.I),
                 'text': 'Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\nPractise English a few minutes every day with Fenek, it\'s free. Have fun!',
                 'public': ['Sent you the link in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
-    'fenek': {'key': re.compile(r'\bba[şs]la\b', re.I),
+    # ş/s, Ş/S, harf uzatma (başlaaa), 'başlat', 'b a ş l a', büyük/küçük harf fark etmez. 'başta' gibi başka kelimeler tetiklemez.
+    'fenek': {'key': re.compile(r'(?<![a-zçğıöşü])b\W?a+\W?[şsŞS]+\W?l+\W?a+t?(?![a-zçğıöşü])', re.I),
               'text': 'Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\nFenek ile her gün birkaç dakika ücretsiz pratik yapabilirsin. Kolay gelsin!',
               'public': ['Linki DM\'den gönderdim 🦊 Görünmüyorsa mesaj isteklerine bak.', 'Gönderdim! 🦊 DM kutuna ya da mesaj isteklerine bakabilirsin.']},
 }

@@ -354,13 +354,23 @@
    "at": "2026-12-09T18:01+00:00",
    "ref": "18129267811909943",
    "title": "Almanca mini sahne: Çorbamda sinek var 😂"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16384158445": {
+   "at": "2026-12-10T09:01+00:00",
+   "ref": "18082647590420675",
+   "title": "Cevabı benden önce söyle!"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16384158445": {
+   "at": "2026-12-10T09:01+00:00",
+   "ref": "RQ6dZrMH_5ab",
+   "title": "Cevabı benden önce söyle!"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-09T18:01:21.063440+00:00",
+  "ig:fenek": "2026-12-10T09:01:18.847288+00:00",
   "ig:paw": "2026-12-09T18:01:21.063440+00:00",
   "ig:bloop": "2026-12-09T18:01:21.063440+00:00",
-  "tt:fenek": "2026-12-09T17:01:25.554714+00:00",
+  "tt:fenek": "2026-12-10T09:01:18.847288+00:00",
   "tt:paw": "2026-12-09T18:01:21.063440+00:00"
  },
  "runs": {
@@ -387,7 +397,9 @@
   "48231374770": "ig-games.yml",
   "48188651430": "ig-tr.yml",
   "48353449265": "videos.yml",
-  "48368573071": "ig-tr.yml"
+  "48368573071": "ig-tr.yml",
+  "48508670025": "ig-games.yml",
+  "48464008582": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -447,5 +459,8 @@
   "17902721556397647": "atla",
   "18105132098540885": "Thanks for joining the paw‑rty! 🦊",
   "17915749749377896": "Glad you love cats! We’ll keep the fun coming 🦊"
+ },
+ "fmt": {
+  "18082647590420675": "bulmaca"
  }
 }

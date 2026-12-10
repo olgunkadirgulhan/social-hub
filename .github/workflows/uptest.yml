@@ -1,0 +1,14 @@
+name: uptest
+on: {workflow_dispatch: {inputs: {slug: {default: english}, run: {description: fenek-shorts ig-en run id}}}}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: gh run download ${{ inputs.run }} -R olgunkadirgulhan/fenek-shorts -D art
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - run: MP4=$(find art -name '*.mp4' | head -1) python uptest.py
+        env: {SOCIAL_KEY: "${{ secrets.SOCIAL_KEY }}", SLUG: "${{ inputs.slug }}"}

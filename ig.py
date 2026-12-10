@@ -32,12 +32,19 @@ def base(acc):
 def post_reel(acc, mp4, caption, story=False):
     """story=True: aynı video Story olarak (açıklama/sticker yok — API izin vermiyor)."""
     tok, uid, G = acc['token'], acc['user_id'], base(acc)
-    cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data=(
-        {'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': tok} if story else
-        {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true',
-         'access_token': tok})))['id']
-    _ok(requests.post(f'https://rupload.facebook.com/ig-api-upload/{VER}/{cid}', data=mp4, timeout=900,
-                      headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(len(mp4))}))
+    for k in range(3):   # 12-10: yeni hesapta rupload geçici 'ProcessingFailedError' verdi → yeni container ile 3 deneme
+        cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data=(
+            {'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': tok} if story else
+            {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true',
+             'access_token': tok})))['id']
+        try:
+            _ok(requests.post(f'https://rupload.facebook.com/ig-api-upload/{VER}/{cid}', data=mp4, timeout=900,
+                              headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(len(mp4))}))
+            break
+        except RuntimeError as e:
+            if k == 2 or 'ProcessingFailed' not in str(e):
+                raise
+            print(f'yükleme tekrar deneniyor ({k + 1}/3): {e}'); time.sleep(30)
     for _ in range(90):                                      # işleme genelde 30-120 sn
         time.sleep(10)
         st = _ok(requests.get(f'{G}/{VER}/{cid}', params={'fields': 'status_code,status', 'access_token': tok}, timeout=30))

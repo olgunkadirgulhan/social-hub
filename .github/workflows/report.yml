@@ -20,7 +20,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WHAT: ${{ inputs.what || 'auto' }}
-          IG_ONLY: fenek,english
+          IG_ONLY: fenek,english,arabic,brasil
         run: |
           python - <<'P'
           import vault

@@ -27,7 +27,11 @@ R = {
 }
 
 
+R['english'] = R['fenek_en']
 AI_RULES = {
+    'english': ('Fenek English: account posting daily English practice videos (words, "I say / you say" speaking games, sentences) for learners worldwide; '
+                'free Fenek app via link in bio. ALWAYS end with one short natural line that they can practise daily for free with the Fenek app, link in bio. '
+                'Reply in the SAME language as the comment. Max 3 short sentences.'),
     'paw': 'Cat vs dog battle Shorts channel. Reply in English.',
     'fenek': ('Fenek: free language-learning app (English + German lessons), app name Fenek. Account posts every day: morning English practice '
               'videos, evening (20:00 Turkey time) Turkish-language German lessons. ALWAYS end with one short, natural, professional line (in the comment language, wording varied each time) that they can practise every day with the free Fenek app via the link in our bio, e.g. Turkish: \"Profildeki linkten Fenek ile her gün ücretsiz pratik yapabilirsin.\" English: \"You can practise daily for free with the Fenek app, link in bio.\" Max 3 short sentences total. Reply in the SAME language as the comment (Turkish comment → Turkish).'),
@@ -58,6 +62,9 @@ def send_dm(G, tok, slug, c):
 
 
 DM_RULES = {
+    'english': ('You answer Instagram DIRECT MESSAGES for Fenek English (free app to learn English, Android+iPhone). Download link: '
+                'https://getfenek.com/get?src=ig_en_dm . Warm, max 3 sentences, reply in the message language; give the link once if they want to learn. '
+                'Never invent prices, features or promises; if unsure say a team member will reply. Spam/rude/meaningless → SKIP.'),
     'fenek': ('You answer Instagram DIRECT MESSAGES for Fenek, a free language-learning app (German + English lessons, Turkish UI available, '
               'Android+iPhone). Download link: https://getfenek.com/get . Be warm and short (max 3 sentences), reply in the message language. '
               'Answer what they ask; if they want to learn or ask where/how, give the link once. Never invent prices, features or promises; '

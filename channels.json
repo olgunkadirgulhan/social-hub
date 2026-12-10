@@ -138,5 +138,22 @@
    18
   ],
   "comment": "Which flag did you pick? 🏁👇"
+ },
+ "english": {
+  "workflow": "ig-en.yml",
+  "name": "Fenek English",
+  "repo": "olgunkadirgulhan/fenek-shorts",
+  "hours": [
+   9,
+   17
+  ],
+  "comment": "Say it out loud and write your answer below 👇 Follow for daily English 🦊",
+  "tags": [
+   "#learnenglish",
+   "#englishvocabulary",
+   "#englishspeaking",
+   "#englishlearning",
+   "#esl"
+  ]
  }
 }

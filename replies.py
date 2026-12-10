@@ -28,7 +28,12 @@ R = {
 
 
 R['english'] = R['fenek_en']
+R['arabic'] = {'q': ['سؤال رائع! 🦊 يمكنك التدرّب يوميًا مجانًا مع تطبيق Fenek، الرابط في البايو.'],
+               'any': ['شكرًا لك! 🦊 تابع التدرّب كل يوم مع تطبيق Fenek المجاني، الرابط في البايو.', 'رائع! 🦊 كرّر الكلمات بصوت عالٍ، والرابط في البايو للتطبيق المجاني.']}
 AI_RULES = {
+    'arabic': ('Fenek Arabic: account posting daily English vocabulary videos for Arabic speakers (English word + Arabic meaning); '
+               'free Fenek app via link in bio. Reply in the SAME language as the comment (Arabic comment → Arabic, Egyptian-friendly MSA). '
+               'ALWAYS end with one short natural line that they can practise daily for free with the Fenek app, link in bio. Max 3 short sentences.'),
     'english': ('Fenek English: account posting daily English practice videos (words, "I say / you say" speaking games, sentences) for learners worldwide; '
                 'free Fenek app via link in bio. ALWAYS end with one short natural line that they can practise daily for free with the Fenek app, link in bio. '
                 'Reply in the SAME language as the comment. Max 3 short sentences.'),
@@ -41,6 +46,9 @@ AI_RULES = {
 # Yorumda anahtar kelime → DM'den tıklanabilir link (Meta private reply; instagram_manage_messages izni gerekir).
 # İzin yoksa ya da DM gitmezse normal herkese açık cevap yazılır. Yorum başına tek DM.
 DM = {
+    'arabic': {'key': re.compile(r'(?<![\u0600-\u06FF])[اأإآ]?ب[دذ]+[أاء]?(?![\u0600-\u06FF])|\b(start|link)\b', re.I),
+               'text': 'أهلًا! 🦊 هذا هو الرابط: https://getfenek.com/get?src=ig_ar_dm\nتعلّم الإنجليزية بضع دقائق كل يوم مع Fenek، مجانًا. بالتوفيق!',
+               'public': ['أرسلت لك الرابط في الرسائل 🦊 إذا لم تجده، تحقق من طلبات الرسائل.', 'تم! 🦊 تحقق من رسائلك (أو طلبات الرسائل).']},
     'english': {'key': re.compile(r'\b(start|link)\b', re.I),
                 'text': 'Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\nPractise English a few minutes every day with Fenek, it\'s free. Have fun!',
                 'public': ['Sent you the link in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
@@ -66,6 +74,9 @@ def send_dm(G, tok, slug, c):
 
 
 DM_RULES = {
+    'arabic': ('You answer Instagram DIRECT MESSAGES for Fenek Arabic (free app to learn English for Arabic speakers, Android+iPhone). '
+               'Download link: https://getfenek.com/get?src=ig_ar_dm . Warm, max 3 sentences, reply in the message language (Arabic → Arabic). '
+               'Give the link once if they want to learn. Never invent prices, features or promises; if unsure say a team member will reply. Spam/rude/meaningless → SKIP.'),
     'english': ('You answer Instagram DIRECT MESSAGES for Fenek English (free app to learn English, Android+iPhone). Download link: '
                 'https://getfenek.com/get?src=ig_en_dm . Warm, max 3 sentences, reply in the message language; give the link once if they want to learn. '
                 'Never invent prices, features or promises; if unsure say a team member will reply. Spam/rude/meaningless → SKIP.'),

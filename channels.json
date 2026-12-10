@@ -172,5 +172,22 @@
    "#تعلم_اللغات",
    "#كلمات_انجليزية"
   ]
+ },
+ "brasil": {
+  "workflow": "ig-pt.yml",
+  "name": "Fenek Brasil",
+  "repo": "olgunkadirgulhan/fenek-shorts",
+  "hours": [
+   9,
+   17
+  ],
+  "comment": "Qual palavra era nova pra você? Escreva aqui 👇 Siga para novas palavras todo dia 🦊",
+  "tags": [
+   "#aprenderingles",
+   "#ingles",
+   "#inglesonline",
+   "#dicasdeingles",
+   "#vocabularioingles"
+  ]
  }
 }

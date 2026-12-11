@@ -389,15 +389,30 @@
    "at": "2026-12-10T18:01+00:00",
    "ref": "bcKxqPTBcule",
    "title": "Part 2: Which Pet Wins? Thunder & Hat 🏆"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16428653971": {
+   "at": "2026-12-11T09:01+00:00",
+   "ref": "18088758200354792",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ İnsanlar ve aile | A1"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16428653971": {
+   "at": "2026-12-11T09:01+00:00",
+   "ref": "9d67oN0vQb7k",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ İnsanlar ve aile | A1"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16492247303": {
+   "at": "2026-12-11T09:01+00:00",
+   "ref": "18003562373826309",
+   "title": "8 English words: Family"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-10T17:01:23.760190+00:00",
+  "ig:fenek": "2026-12-11T09:01:19.941859+00:00",
   "ig:paw": "2026-12-10T18:01:20.603930+00:00",
   "ig:bloop": "2026-12-10T18:01:20.603930+00:00",
-  "tt:fenek": "2026-12-10T17:01:23.760190+00:00",
+  "tt:fenek": "2026-12-11T09:01:19.941859+00:00",
   "tt:paw": "2026-12-10T18:01:20.603930+00:00",
-  "ig:english": "2026-12-10T23:59:19.513560+00:00",
+  "ig:english": "2026-12-11T09:01:19.941859+00:00",
   "ig:arabic": "2026-12-10T23:59:23.107651+00:00",
   "ig:brasil": "2026-12-10T23:59:13.174808+00:00"
  },
@@ -431,7 +446,8 @@
   "48523190973": "ig-en.yml",
   "48547249792": "ig-ar.yml",
   "48565925950": "ig-pt.yml",
-  "48597099589": "videos.yml"
+  "48597099589": "videos.yml",
+  "48724541894": "ig-en.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -506,6 +522,8 @@
   "18149009659611383": "kelime",
   "18109927219999009": "videos",
   "17971839117234357": "",
-  "18005726409013081": ""
+  "18005726409013081": "",
+  "18088758200354792": "videos",
+  "18003562373826309": "carousel"
  }
 }

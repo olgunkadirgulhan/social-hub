@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#15586294095": {
-   "at": "2026-12-02T09:01+00:00",
-   "ref": "18359123968271378",
-   "title": "6 English words: Meeting people"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#15586294095": {
-   "at": "2026-12-02T09:01+00:00",
-   "ref": "W8LtuM27ln8x",
-   "title": "6 English words: Meeting people"
-  },
   "tt:olgunkadirgulhan/fenek-shorts#15587863619": {
    "at": "2026-12-02T15:01+00:00",
    "ref": "RkjKyBkNrZGa",
@@ -414,17 +404,42 @@
    "at": "2026-12-11T18:01+00:00",
    "ref": "28sGQeca2il4",
    "title": "Cat vs Dog Reaction: Fireworks & Cushion 😳"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16569942353": {
+   "at": "2026-12-12T09:01+00:00",
+   "ref": "18293984293289696",
+   "title": "Almanca pratik: Doktorda"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16569942353": {
+   "at": "2026-12-12T09:01+00:00",
+   "ref": "I5fdzRdm2o9b",
+   "title": "Almanca pratik: Doktorda"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16568249201": {
+   "at": "2026-12-12T09:01+00:00",
+   "ref": "17945809155382386",
+   "title": "German mini scene: A fly in my soup 😂"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16569174101": {
+   "at": "2026-12-12T09:01+00:00",
+   "ref": "18141251635561390",
+   "title": "6 كلمات إنجليزية: العائلة"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16569833247": {
+   "at": "2026-12-12T09:01+00:00",
+   "ref": "18185998723426985",
+   "title": "6 palavras em inglês: A família"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-11T17:01:20.296350+00:00",
+  "ig:fenek": "2026-12-12T09:01:16.611456+00:00",
   "ig:paw": "2026-12-11T18:01:23.637622+00:00",
   "ig:bloop": "2026-12-11T18:01:23.637622+00:00",
-  "tt:fenek": "2026-12-11T17:01:20.296350+00:00",
+  "tt:fenek": "2026-12-12T09:01:16.611456+00:00",
   "tt:paw": "2026-12-11T18:01:23.637622+00:00",
-  "ig:english": "2026-12-11T09:01:19.941859+00:00",
-  "ig:arabic": "2026-12-10T23:59:23.107651+00:00",
-  "ig:brasil": "2026-12-10T23:59:13.174808+00:00"
+  "ig:english": "2026-12-12T09:01:16.611456+00:00",
+  "ig:arabic": "2026-12-12T09:01:16.611456+00:00",
+  "ig:brasil": "2026-12-12T09:01:16.611456+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -459,7 +474,14 @@
   "48597099589": "videos.yml",
   "48724541894": "ig-en.yml",
   "48762244606": "ig-games.yml",
-  "48828893924": "videos.yml"
+  "48828893924": "videos.yml",
+  "48939017077": "ig-pt.yml",
+  "48939064957": "ig-ar.yml",
+  "48938897562": "ig-en.yml",
+  "48875004310": "ig-tr.yml",
+  "48875520750": "ig-pt.yml",
+  "48875378263": "ig-ar.yml",
+  "48875769268": "ig-en.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -541,6 +563,10 @@
   "17909608716353435": "bulmaca",
   "17999184771075322": "videos",
   "18134006785842221": "",
-  "17999071500111388": ""
+  "17999071500111388": "",
+  "18293984293289696": "oyun",
+  "17945809155382386": "skit",
+  "18141251635561390": "kelime",
+  "18185998723426985": "kelime"
  }
 }

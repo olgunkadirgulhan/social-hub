@@ -464,13 +464,18 @@
    "at": "2026-12-13T14:01+00:00",
    "ref": "18155005126480683",
    "title": "6 Almanca cümle: Restoranda"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16656452561": {
+   "at": "2026-12-13T17:01+00:00",
+   "ref": "ZslbSeAzE6ns",
+   "title": "6 Almanca cümle: Yolculuk"
   }
  },
  "last": {
   "ig:fenek": "2026-12-13T14:01:13.875455+00:00",
   "ig:paw": "2026-12-12T18:01:21.615503+00:00",
   "ig:bloop": "2026-12-12T19:01:13.823610+00:00",
-  "tt:fenek": "2026-12-13T13:01:14.153927+00:00",
+  "tt:fenek": "2026-12-13T17:01:20.607999+00:00",
   "tt:paw": "2026-12-12T18:01:21.615503+00:00",
   "ig:english": "2026-12-13T09:01:14.937797+00:00",
   "ig:arabic": "2026-12-13T09:01:14.937797+00:00",
@@ -527,7 +532,8 @@
   "49018622732": "ig-ar.yml",
   "49018794835": "ig-en.yml",
   "49018775982": "ig-pt.yml",
-  "49018427323": "ig-tr.yml"
+  "49018427323": "ig-tr.yml",
+  "49136257462": "videos.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -549,7 +555,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#16249338983": 1,
   "ig:olgunkadirgulhan/fenek-shorts#16309857762": 1,
   "ig:olgunkadirgulhan/fenek-shorts#16392362860": 2,
-  "ig:olgunkadirgulhan/fenek-shorts#16635258747": 1
+  "ig:olgunkadirgulhan/fenek-shorts#16635258747": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#16656452561": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -600,7 +607,8 @@
   "18150539833570143": "Danke! Freut uns, dass dir das gefällt. Du kannst täglich kostenlos mit der Fenek-App üben, Link in Bio. 🦊",
   "17892292395622595": "atla",
   "18111926083969549": "atla",
-  "17927546376461900": "Thanks for voting! 🦊"
+  "17927546376461900": "Thanks for voting! 🦊",
+  "18039973829913909": "Nice choice! 🦊"
  },
  "fmt": {
   "18082647590420675": "bulmaca",

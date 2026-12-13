@@ -1,30 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#15633546183": {
-   "at": "2026-12-03T17:02+00:00",
-   "ref": "18107856524566212",
-   "title": "5 Almanca kelime: Dijital dünya 📱 | B1 #almanca"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#15633546183": {
-   "at": "2026-12-03T17:02+00:00",
-   "ref": "S3t_3yN68uC0",
-   "title": "5 Almanca kelime: Dijital dünya 📱 | B1 #almanca"
-  },
-  "ig:olgunkadirgulhan/bloop-bonkers#15755628106": {
-   "at": "2026-12-03T18:01+00:00",
-   "ref": "18346763761278831",
-   "title": "Normal vs Psychopath 😂 Nap & Popsicle"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#15754881112": {
-   "at": "2026-12-03T18:01+00:00",
-   "ref": "18019076315960641",
-   "title": "Cats Do This, Dogs Do That: Bath & Fan 😂"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#15754881112": {
-   "at": "2026-12-03T18:01+00:00",
-   "ref": "2nwQd4JQ-E2G",
-   "title": "Cats Do This, Dogs Do That: Bath & Fan 😂"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#15812571348": {
    "at": "2026-12-04T09:01+00:00",
    "ref": "17882063217567929",
@@ -469,14 +444,29 @@
    "at": "2026-12-13T17:01+00:00",
    "ref": "ZslbSeAzE6ns",
    "title": "6 Almanca cümle: Yolculuk"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#16678823116": {
+   "at": "2026-12-13T18:01+00:00",
+   "ref": "17919976731490143",
+   "title": "Part 2: Mochi vs Koda: Who Handled Thunder & Sunflower Better? 🐾"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#16678823116": {
+   "at": "2026-12-13T18:01+00:00",
+   "ref": "_Gtt249FTcoC",
+   "title": "Part 2: Mochi vs Koda: Who Handled Thunder & Sunflower Better? 🐾"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16656452561": {
+   "at": "2026-12-13T18:01+00:00",
+   "ref": "17935375416426158",
+   "title": "6 Almanca cümle: Yolculuk"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-13T14:01:13.875455+00:00",
-  "ig:paw": "2026-12-12T18:01:21.615503+00:00",
+  "ig:fenek": "2026-12-13T18:01:15.146618+00:00",
+  "ig:paw": "2026-12-13T18:01:15.146618+00:00",
   "ig:bloop": "2026-12-12T19:01:13.823610+00:00",
   "tt:fenek": "2026-12-13T17:01:20.607999+00:00",
-  "tt:paw": "2026-12-12T18:01:21.615503+00:00",
+  "tt:paw": "2026-12-13T18:01:15.146618+00:00",
   "ig:english": "2026-12-13T09:01:14.937797+00:00",
   "ig:arabic": "2026-12-13T09:01:14.937797+00:00",
   "ig:brasil": "2026-12-13T09:01:14.937797+00:00"
@@ -637,6 +627,8 @@
   "18105060593541750": "kelime",
   "18033620438692180": "kelime",
   "18126778090958548": "kelime",
-  "18155005126480683": "cumle"
+  "18155005126480683": "cumle",
+  "17919976731490143": "",
+  "17935375416426158": "cumle"
  }
 }

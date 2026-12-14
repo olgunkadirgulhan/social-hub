@@ -1,10 +1,5 @@
 {
  "posted": {
-  "tt:olgunkadirgulhan/fenek-shorts#15820568527": {
-   "at": "2026-12-04T17:01+00:00",
-   "ref": "CF-9hupFCyCg",
-   "title": "6 Almanca cümle: Tanışma"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#15870363011": {
    "at": "2026-12-04T18:01+00:00",
    "ref": "18002284698022907",
@@ -494,13 +489,23 @@
    "at": "2026-12-14T13:01+00:00",
    "ref": "xRy2HqK9Gn9b",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Ev | A1"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16784230622": {
+   "at": "2026-12-14T17:01+00:00",
+   "ref": "18005689949810709",
+   "title": "İlişkiler Almancada nasıl söylenir? 💞 | B1"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16784230622": {
+   "at": "2026-12-14T17:01+00:00",
+   "ref": "AgYTagls5iVg",
+   "title": "İlişkiler Almancada nasıl söylenir? 💞 | B1"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-14T13:01:17.472708+00:00",
+  "ig:fenek": "2026-12-14T17:01:21.773727+00:00",
   "ig:paw": "2026-12-13T18:01:15.146618+00:00",
   "ig:bloop": "2026-12-13T19:01:16.075663+00:00",
-  "tt:fenek": "2026-12-14T13:01:17.472708+00:00",
+  "tt:fenek": "2026-12-14T17:01:21.773727+00:00",
   "tt:paw": "2026-12-13T18:01:15.146618+00:00",
   "ig:english": "2026-12-14T09:01:14.551417+00:00",
   "ig:arabic": "2026-12-14T09:01:14.551417+00:00",
@@ -565,7 +570,8 @@
   "49208127532": "ig-en.yml",
   "49152155599": "ig-pt.yml",
   "49152063196": "ig-ar.yml",
-  "49152272751": "ig-en.yml"
+  "49152272751": "ig-en.yml",
+  "49339296331": "videos.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -678,6 +684,7 @@
   "18381518839209407": "cumle",
   "17917334790561674": "kelime",
   "18135314455837971": "kelime",
-  "18384579256242326": "videos"
+  "18384579256242326": "videos",
+  "18005689949810709": "videos"
  }
 }

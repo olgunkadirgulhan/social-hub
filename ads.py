@@ -15,7 +15,8 @@ INSTALL = ('mobile_app_install', 'omni_app_install', 'app_install')
 
 
 def act(rows, names):
-    return sum(float(a['value']) for a in rows or [] if a.get('action_type') in names)
+    # Meta aynı yüklemeyi mobile_app_install + omni_app_install olarak iki kez verir → topla DEĞİL, en büyüğünü al (12-15 düzeltme)
+    return max([float(a['value']) for a in rows or [] if a.get('action_type') in names] or [0])
 
 
 def report(slug, preset):

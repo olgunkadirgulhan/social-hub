@@ -585,7 +585,10 @@
   "49393746666": "ig-ar.yml",
   "49393342470": "ig-tr.yml",
   "49394651560": "ig-en.yml",
-  "49394226493": "ig-pt.yml"
+  "49394226493": "ig-pt.yml",
+  "49515740207": "ig-ar.yml",
+  "49515641785": "ig-pt.yml",
+  "49515318257": "ig-en.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,

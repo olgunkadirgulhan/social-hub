@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#15952139804": {
-   "at": "2026-12-06T09:01+00:00",
-   "ref": "18086101622735892",
-   "title": "Ücretsiz Almanca kelime listesi A1–B2 (PDF)"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#15952139804": {
-   "at": "2026-12-06T09:01+00:00",
-   "ref": "tbsNwncJjQxf",
-   "title": "Ücretsiz Almanca kelime listesi A1–B2 (PDF)"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#15943245402": {
    "at": "2026-12-06T17:01+00:00",
    "ref": "17965897832999154",
@@ -519,17 +509,42 @@
    "at": "2026-12-15T19:01+00:00",
    "ref": "18027568568722970",
    "title": "Pip: Before vs After Payday 💸 (Birthday Cake & Goggles)"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16946658912": {
+   "at": "2026-12-16T09:01+00:00",
+   "ref": "18134737801802367",
+   "title": "Almanca pratik: Alışveriş"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#16946658912": {
+   "at": "2026-12-16T09:01+00:00",
+   "ref": "ilsqtMmkNfA9",
+   "title": "Almanca pratik: Alışveriş"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16865228545": {
+   "at": "2026-12-16T09:01+00:00",
+   "ref": "17926790322529942",
+   "title": "6 English sentences: At the restaurant"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16866907992": {
+   "at": "2026-12-16T09:01+00:00",
+   "ref": "18112020847954508",
+   "title": "6 كلمات إنجليزية: الأيام والشهور"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16865238744": {
+   "at": "2026-12-16T09:01+00:00",
+   "ref": "18023152370967677",
+   "title": "6 palavras em inglês: Dias e meses"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-15T17:01:27.841361+00:00",
+  "ig:fenek": "2026-12-16T09:01:14.726868+00:00",
   "ig:paw": "2026-12-15T18:01:23.416596+00:00",
   "ig:bloop": "2026-12-15T19:01:25.440167+00:00",
-  "tt:fenek": "2026-12-15T17:01:27.841361+00:00",
+  "tt:fenek": "2026-12-16T09:01:14.726868+00:00",
   "tt:paw": "2026-12-15T18:01:23.416596+00:00",
-  "ig:english": "2026-12-15T09:01:15.884479+00:00",
-  "ig:arabic": "2026-12-15T09:01:15.884479+00:00",
-  "ig:brasil": "2026-12-15T09:01:15.884479+00:00"
+  "ig:english": "2026-12-16T09:01:14.726868+00:00",
+  "ig:arabic": "2026-12-16T09:01:14.726868+00:00",
+  "ig:brasil": "2026-12-16T09:01:14.726868+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -600,7 +615,13 @@
   "49515641785": "ig-pt.yml",
   "49515318257": "ig-en.yml",
   "49569723540": "ig-games.yml",
-  "49593782659": "videos.yml"
+  "49593782659": "videos.yml",
+  "49731196588": "ig-ar.yml",
+  "49731094257": "ig-tr.yml",
+  "49730922756": "ig-en.yml",
+  "49684569952": "ig-en.yml",
+  "49684423129": "ig-pt.yml",
+  "49684157745": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -727,6 +748,10 @@
   "18101847266134424": "bulmaca",
   "17930246328202232": "videos",
   "18021775418966838": "",
-  "18027568568722970": ""
+  "18027568568722970": "",
+  "18134737801802367": "oyun",
+  "17926790322529942": "cumle",
+  "18112020847954508": "kelime",
+  "18023152370967677": "kelime"
  }
 }

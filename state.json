@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#15999001993": {
-   "at": "2026-12-07T09:01+00:00",
-   "ref": "18143510446732354",
-   "title": "Gerçek hayattan Almanca: Taksiyle 🚕 A2"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#15999001993": {
-   "at": "2026-12-07T09:01+00:00",
-   "ref": "9tA6aknuM-1o",
-   "title": "Gerçek hayattan Almanca: Taksiyle 🚕 A2"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#16056312020": {
    "at": "2026-12-07T13:01+00:00",
    "ref": "18087848849378029",
@@ -544,17 +534,37 @@
    "at": "2026-12-16T19:01+00:00",
    "ref": "18159726766465373",
    "title": "My Evil Twin Moved In 😈 | My Evil Twin Ep 1"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#17016262041": {
+   "at": "2026-12-17T09:01+00:00",
+   "ref": "p6CIEyJpEU_Z",
+   "title": "6 Almanca cümle: İşte"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16967981998": {
+   "at": "2026-12-17T09:01+00:00",
+   "ref": "18117254162171756",
+   "title": "6 English words: Clothes shopping"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#16968900454": {
+   "at": "2026-12-17T09:01+00:00",
+   "ref": "18005981133046503",
+   "title": "6 كلمات إنجليزية: الوقت"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17006327200": {
+   "at": "2026-12-17T09:01+00:00",
+   "ref": "18420183592088413",
+   "title": "6 palavras em inglês: Pessoas e família"
   }
  },
  "last": {
   "ig:fenek": "2026-12-16T17:01:29.071192+00:00",
   "ig:paw": "2026-12-16T18:01:18.890878+00:00",
   "ig:bloop": "2026-12-16T19:01:15.483059+00:00",
-  "tt:fenek": "2026-12-16T17:01:29.071192+00:00",
+  "tt:fenek": "2026-12-17T09:01:14.291701+00:00",
   "tt:paw": "2026-12-16T18:01:18.890878+00:00",
-  "ig:english": "2026-12-16T09:01:14.726868+00:00",
-  "ig:arabic": "2026-12-16T09:01:14.726868+00:00",
-  "ig:brasil": "2026-12-16T09:01:14.726868+00:00"
+  "ig:english": "2026-12-17T09:01:14.291701+00:00",
+  "ig:arabic": "2026-12-17T09:01:14.291701+00:00",
+  "ig:brasil": "2026-12-17T09:01:14.291701+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -636,7 +646,11 @@
   "49850562319": "videos.yml",
   "49833347407": "ig-en.yml",
   "49833106572": "ig-tr.yml",
-  "49810212805": "ig-pt.yml"
+  "49810212805": "ig-pt.yml",
+  "49905967168": "ig-en.yml",
+  "49906906058": "ig-ar.yml",
+  "49906573616": "ig-pt.yml",
+  "49906902068": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -659,7 +673,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#16309857762": 1,
   "ig:olgunkadirgulhan/fenek-shorts#16392362860": 2,
   "ig:olgunkadirgulhan/fenek-shorts#16635258747": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#16656452561": 1
+  "ig:olgunkadirgulhan/fenek-shorts#16656452561": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17016262041": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -771,6 +786,9 @@
   "18123525554076492": "bulmaca",
   "18039968237887821": "oyun",
   "17961761334332563": "",
-  "18159726766465373": ""
+  "18159726766465373": "",
+  "18117254162171756": "kelime",
+  "18005981133046503": "kelime",
+  "18420183592088413": "kelime"
  }
 }

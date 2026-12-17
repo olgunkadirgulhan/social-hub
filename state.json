@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#16056312020": {
-   "at": "2026-12-07T13:01+00:00",
-   "ref": "18087848849378029",
-   "title": "5 Almanca kelime. Kaçını bilirsin?"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#16056312020": {
-   "at": "2026-12-07T13:01+00:00",
-   "ref": "gE7WJ4VY9Zdf",
-   "title": "5 Almanca kelime. Kaçını bilirsin?"
-  },
   "tt:olgunkadirgulhan/fenek-shorts#16077066225": {
    "at": "2026-12-07T17:01+00:00",
    "ref": "TLynFE7_gLFO",
@@ -559,13 +549,18 @@
    "at": "2026-12-17T10:01+00:00",
    "ref": "18660158302023374",
    "title": "6 Almanca cümle: İşte"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#17048169287": {
+   "at": "2026-12-17T13:01+00:00",
+   "ref": "RKezaWgiijAD",
+   "title": "6 Almanca cümle: Günlük rutin"
   }
  },
  "last": {
   "ig:fenek": "2026-12-17T10:01:12.279025+00:00",
   "ig:paw": "2026-12-16T18:01:18.890878+00:00",
   "ig:bloop": "2026-12-16T19:01:15.483059+00:00",
-  "tt:fenek": "2026-12-17T09:01:14.291701+00:00",
+  "tt:fenek": "2026-12-17T13:01:16.609259+00:00",
   "tt:paw": "2026-12-16T18:01:18.890878+00:00",
   "ig:english": "2026-12-17T09:01:14.291701+00:00",
   "ig:arabic": "2026-12-17T09:01:14.291701+00:00",
@@ -655,7 +650,9 @@
   "49905967168": "ig-en.yml",
   "49906906058": "ig-ar.yml",
   "49906573616": "ig-pt.yml",
-  "49906902068": "ig-tr.yml"
+  "49906902068": "ig-tr.yml",
+  "50038043387": "ig-ar.yml",
+  "50038325681": "ig-en.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -679,7 +676,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#16392362860": 2,
   "ig:olgunkadirgulhan/fenek-shorts#16635258747": 1,
   "ig:olgunkadirgulhan/fenek-shorts#16656452561": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17016262041": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17016262041": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17048169287": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

@@ -1,10 +1,5 @@
 {
  "posted": {
-  "tt:olgunkadirgulhan/fenek-shorts#16183948425": {
-   "at": "2026-12-08T17:01+00:00",
-   "ref": "au_7tkH_hY47",
-   "title": "6 Almanca cümle: Şehirde"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#16196046421": {
    "at": "2026-12-08T18:01+00:00",
    "ref": "17888054952522819",
@@ -589,17 +584,32 @@
    "at": "2026-12-18T13:01+00:00",
    "ref": "qVElAj774zJB",
    "title": "Almanca pratik: Havalimanında"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#17247571627": {
+   "at": "2026-12-18T17:01+00:00",
+   "ref": "ToPaqo0P4ZS1",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Okul | Ders 2"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17146838361": {
+   "at": "2026-12-18T17:01+00:00",
+   "ref": "18119011559152395",
+   "title": "6 German words: Daily routine"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17217632666": {
+   "at": "2026-12-18T17:01+00:00",
+   "ref": "18195795979441795",
+   "title": "6 palavras em inglês: Bebidas e cozinha"
   }
  },
  "last": {
   "ig:fenek": "2026-12-18T13:01:11.162995+00:00",
   "ig:paw": "2026-12-17T19:01:11.384893+00:00",
   "ig:bloop": "2026-12-17T19:01:11.384893+00:00",
-  "tt:fenek": "2026-12-18T13:01:11.162995+00:00",
+  "tt:fenek": "2026-12-18T17:01:15.704504+00:00",
   "tt:paw": "2026-12-17T18:01:11.410595+00:00",
-  "ig:english": "2026-12-18T09:01:11.237589+00:00",
+  "ig:english": "2026-12-18T17:01:15.704504+00:00",
   "ig:arabic": "2026-12-18T09:01:11.237589+00:00",
-  "ig:brasil": "2026-12-18T09:01:11.237589+00:00"
+  "ig:brasil": "2026-12-18T17:01:15.704504+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -694,7 +704,8 @@
   "50119947052": "ig-en.yml",
   "50278118177": "ig-en.yml",
   "50277879091": "ig-tr.yml",
-  "50278013496": "ig-pt.yml"
+  "50278013496": "ig-pt.yml",
+  "50341829164": "videos.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -721,7 +732,9 @@
   "ig:olgunkadirgulhan/fenek-shorts#17016262041": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17048169287": 2,
   "ig:olgunkadirgulhan/fenek-shorts#17025176859": 1,
-  "ig:olgunkadirgulhan/paw-rivals#17125013610": 1
+  "ig:olgunkadirgulhan/paw-rivals#17125013610": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17247571627": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17148270207": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -851,6 +864,8 @@
   "17959457262299517": "skit",
   "18166870645501355": "kelime",
   "18111714932200319": "kelime",
-  "18229782481342549": "oyun"
+  "18229782481342549": "oyun",
+  "18119011559152395": "kelime",
+  "18195795979441795": "kelime"
  }
 }

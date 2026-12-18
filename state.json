@@ -1,20 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/bloop-bonkers#16196046421": {
-   "at": "2026-12-08T18:01+00:00",
-   "ref": "17888054952522819",
-   "title": "Part 2: Ziggy: Normal vs Psycho (Lime & Popcorn) 😂"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#16193501731": {
-   "at": "2026-12-08T18:01+00:00",
-   "ref": "18137451008508511",
-   "title": "CAT vs DOG (Mirror & Jump Rope) 🐱🐶"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#16193501731": {
-   "at": "2026-12-08T18:01+00:00",
-   "ref": "SOug6MMAD54N",
-   "title": "CAT vs DOG (Mirror & Jump Rope) 🐱🐶"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#16194360433": {
    "at": "2026-12-08T20:56+00:00",
    "ref": "18071835758792136",
@@ -599,16 +584,31 @@
    "at": "2026-12-18T17:01+00:00",
    "ref": "18195795979441795",
    "title": "6 palavras em inglês: Bebidas e cozinha"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#17234566532": {
+   "at": "2026-12-18T18:01+00:00",
+   "ref": "18164064709503261",
+   "title": "The Dog's Revenge Plan 🥒 | One Bed Ep 3"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#17234566532": {
+   "at": "2026-12-18T18:01+00:00",
+   "ref": "6s9bqr0DBXaK",
+   "title": "The Dog's Revenge Plan 🥒 | One Bed Ep 3"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17148270207": {
+   "at": "2026-12-18T18:01+00:00",
+   "ref": "17960843349282514",
+   "title": "6 كلمات إنجليزية: الطعام"
   }
  },
  "last": {
   "ig:fenek": "2026-12-18T13:01:11.162995+00:00",
-  "ig:paw": "2026-12-17T19:01:11.384893+00:00",
+  "ig:paw": "2026-12-18T18:01:08.698085+00:00",
   "ig:bloop": "2026-12-17T19:01:11.384893+00:00",
   "tt:fenek": "2026-12-18T17:01:15.704504+00:00",
-  "tt:paw": "2026-12-17T18:01:11.410595+00:00",
+  "tt:paw": "2026-12-18T18:01:08.698085+00:00",
   "ig:english": "2026-12-18T17:01:15.704504+00:00",
-  "ig:arabic": "2026-12-18T09:01:11.237589+00:00",
+  "ig:arabic": "2026-12-18T18:01:08.698085+00:00",
   "ig:brasil": "2026-12-18T17:01:15.704504+00:00"
  },
  "runs": {
@@ -705,7 +705,9 @@
   "50278118177": "ig-en.yml",
   "50277879091": "ig-tr.yml",
   "50278013496": "ig-pt.yml",
-  "50341829164": "videos.yml"
+  "50341829164": "videos.yml",
+  "50352728396": "ig-en.yml",
+  "50352946383": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -734,7 +736,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17025176859": 1,
   "ig:olgunkadirgulhan/paw-rivals#17125013610": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17247571627": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17148270207": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17148270207": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17249989803": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -866,6 +869,8 @@
   "18111714932200319": "kelime",
   "18229782481342549": "oyun",
   "18119011559152395": "kelime",
-  "18195795979441795": "kelime"
+  "18195795979441795": "kelime",
+  "18164064709503261": "",
+  "17960843349282514": "kelime"
  }
 }

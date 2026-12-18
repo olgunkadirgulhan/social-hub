@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#16081944022": {
-   "at": "2026-12-08T13:01+00:00",
-   "ref": "18198815239400205",
-   "title": "Ev işleri Almancada nasıl söylenir? 🧹 | A2"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#16081944022": {
-   "at": "2026-12-08T13:01+00:00",
-   "ref": "taCvMFQP1Qf4",
-   "title": "Ev işleri Almancada nasıl söylenir? 🧹 | A2"
-  },
   "tt:olgunkadirgulhan/fenek-shorts#16183948425": {
    "at": "2026-12-08T17:01+00:00",
    "ref": "au_7tkH_hY47",
@@ -589,13 +579,23 @@
    "at": "2026-12-18T09:01+00:00",
    "ref": "18111714932200319",
    "title": "6 palavras em inglês: Comida"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17218650437": {
+   "at": "2026-12-18T13:01+00:00",
+   "ref": "18229782481342549",
+   "title": "Almanca pratik: Havalimanında"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#17218650437": {
+   "at": "2026-12-18T13:01+00:00",
+   "ref": "qVElAj774zJB",
+   "title": "Almanca pratik: Havalimanında"
   }
  },
  "last": {
-  "ig:fenek": "2026-12-18T09:01:11.237589+00:00",
+  "ig:fenek": "2026-12-18T13:01:11.162995+00:00",
   "ig:paw": "2026-12-17T19:01:11.384893+00:00",
   "ig:bloop": "2026-12-17T19:01:11.384893+00:00",
-  "tt:fenek": "2026-12-18T09:01:11.237589+00:00",
+  "tt:fenek": "2026-12-18T13:01:11.162995+00:00",
   "tt:paw": "2026-12-17T18:01:11.410595+00:00",
   "ig:english": "2026-12-18T09:01:11.237589+00:00",
   "ig:arabic": "2026-12-18T09:01:11.237589+00:00",
@@ -691,7 +691,10 @@
   "50105334452": "videos.yml",
   "50120179828": "ig-ar.yml",
   "50120063210": "ig-pt.yml",
-  "50119947052": "ig-en.yml"
+  "50119947052": "ig-en.yml",
+  "50278118177": "ig-en.yml",
+  "50277879091": "ig-tr.yml",
+  "50278013496": "ig-pt.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -847,6 +850,7 @@
   "18219792871317872": "videos",
   "17959457262299517": "skit",
   "18166870645501355": "kelime",
-  "18111714932200319": "kelime"
+  "18111714932200319": "kelime",
+  "18229782481342549": "oyun"
  }
 }

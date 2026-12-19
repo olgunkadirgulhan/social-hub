@@ -1,25 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/bloop-bonkers#16314193752": {
-   "at": "2026-12-09T18:01+00:00",
-   "ref": "18143968360625163",
-   "title": "Fizz: Normal vs Psycho (Marshmallow & Ornament) 😂"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#16311944461": {
-   "at": "2026-12-09T18:01+00:00",
-   "ref": "18228119416347270",
-   "title": "Rate the Cat and the Dog 1-10: Birthday Cake & Raincoat ⭐"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#16311944461": {
-   "at": "2026-12-09T18:01+00:00",
-   "ref": "hcEM0j9kYjuc",
-   "title": "Rate the Cat and the Dog 1-10: Birthday Cake & Raincoat ⭐"
-  },
-  "ig:olgunkadirgulhan/fenek-shorts#16315558977": {
-   "at": "2026-12-09T18:01+00:00",
-   "ref": "18129267811909943",
-   "title": "Almanca mini sahne: Çorbamda sinek var 😂"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#16384158445": {
    "at": "2026-12-10T09:01+00:00",
    "ref": "18082647590420675",
@@ -629,17 +609,32 @@
    "at": "2026-12-19T17:01+00:00",
    "ref": "18352210909287160",
    "title": "6 English sentences: Shopping for clothes"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#17314040686": {
+   "at": "2026-12-19T18:01+00:00",
+   "ref": "18003797235022240",
+   "title": "Cat vs Dog Reaction: Box & Glitter 😳"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#17314040686": {
+   "at": "2026-12-19T18:01+00:00",
+   "ref": "9t2OG90c_AWe",
+   "title": "Cat vs Dog Reaction: Box & Glitter 😳"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17320298366": {
+   "at": "2026-12-19T18:01+00:00",
+   "ref": "18481012972191533",
+   "title": "6 palavras em inglês: Frutas e legumes"
   }
  },
  "last": {
   "ig:fenek": "2026-12-19T17:01:12.568991+00:00",
-  "ig:paw": "2026-12-18T18:01:08.698085+00:00",
+  "ig:paw": "2026-12-19T18:01:09.452060+00:00",
   "ig:bloop": "2026-12-18T19:01:12.449863+00:00",
   "tt:fenek": "2026-12-19T17:01:12.568991+00:00",
-  "tt:paw": "2026-12-18T18:01:08.698085+00:00",
+  "tt:paw": "2026-12-19T18:01:09.452060+00:00",
   "ig:english": "2026-12-19T17:01:12.568991+00:00",
   "ig:arabic": "2026-12-19T11:01:14.499864+00:00",
-  "ig:brasil": "2026-12-18T17:01:15.704504+00:00",
+  "ig:brasil": "2026-12-19T18:01:09.452060+00:00",
   "ig:studio": "2026-12-19T23:59:24.770935+00:00"
  },
  "runs": {
@@ -744,7 +739,10 @@
   "50474549721": "ig-tr.yml",
   "50474595568": "ig-ar.yml",
   "50501215086": "ig-studio.yml",
-  "50513092265": "videos.yml"
+  "50513092265": "videos.yml",
+  "50515756804": "ig-ar.yml",
+  "50515478613": "ig-en.yml",
+  "50515682811": "ig-pt.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -774,7 +772,8 @@
   "ig:olgunkadirgulhan/paw-rivals#17125013610": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17247571627": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17148270207": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17249989803": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17249989803": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17321171509": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -917,6 +916,8 @@
   "18124305692100758": "cumle",
   "18132925195848414": "ig-studio",
   "18204053287385858": "videos",
-  "18352210909287160": "cumle"
+  "18352210909287160": "cumle",
+  "18003797235022240": "",
+  "18481012972191533": "kelime"
  }
 }

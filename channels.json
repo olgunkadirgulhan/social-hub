@@ -193,9 +193,11 @@
  "studio": {
   "workflow": "ig-studio.yml",
   "name": "Fennec Studio",
-  "repo": "olgunkadirgulhan/fennec-studio",
+  "repo": "olgunkadirgulhan/social-hub",
   "hours": [
-   15
+   13,
+   17,
+   22
   ],
   "comment": "Made in 2 minutes with Fennec Studio 🦊 Want this for your channel? Link in bio 👆 fennecvideo.com",
   "tags": [
@@ -204,6 +206,7 @@
    "#aivideogenerator",
    "#youtubeshorts",
    "#contentcreator"
-  ]
+  ],
+  "warm": 2
  }
 }

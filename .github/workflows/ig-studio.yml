@@ -1,0 +1,29 @@
+name: ig-studio
+# @fennecvideo (slug studio): Studio örnek videosu → social-* artifact → publish.yml paylaşır. Hafta 1 günde 2, sonra 3 (studio/pick.py).
+on:
+  schedule:
+    - cron: "20 12,16,21 * * *"
+  workflow_dispatch:
+    inputs:
+      slot: {description: "Yuva 0/1/2 (elle)", default: "0"}
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio}
+      - id: pick
+        run: python3 studio/pick.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ inputs.slot }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        continue-on-error: true
+      - if: steps.pick.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-${{ github.run_id }}
+          path: out/
+          retention-days: 3

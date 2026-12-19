@@ -23,6 +23,18 @@ lng = '' if lang == 'en' else f' — in {LANG.get(lang, lang)}'
 cap = (f"{hook}\n\nI typed one sentence and Fennec Studio made {what}{lng} in about 2 minutes. No editing, no camera, no voice recording.\n\n"
        f"Faceless channel? Small business? Make yours 👉 fennecvideo.com (link in bio)\n\nFollow for a new AI video every day 🦊")
 os.makedirs('out', exist_ok=True)
-subprocess.run(['gh', 'release', 'download', 'studio-bank', '-p', name, '-O', 'out/video.mp4', '--clobber'], check=True)
+subprocess.run(['gh', 'release', 'download', 'studio-bank', '-p', name, '-O', 'out/raw.mp4', '--clobber'], check=True)
+# 12-19: videoya marka — üstte sürekli 'fennecvideo.com', son 3 sn büyük 'Takip et' kartı
+dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'out/raw.mp4'], capture_output=True, text=True).stdout.strip() or 30)
+F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; t0 = max(dur - 3.5, 0)
+vf = (f"scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
+      f"drawtext=fontfile={F}:text='Made with fennecvideo.com':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-tw)/2:y=150,"
+      f"drawbox=enable='gte(t,{t0})':x=0:y=ih*0.36:w=iw:h=ih*0.28:color=black@0.78:t=fill,"
+      f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='FOLLOW @fennecvideo':fontsize=82:fontcolor=0xFF8A3D:x=(w-tw)/2:y=h*0.40,"
+      f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='Make your own AI video':fontsize=54:fontcolor=white:x=(w-tw)/2:y=h*0.48,"
+      f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='fennecvideo.com':fontsize=70:fontcolor=white:x=(w-tw)/2:y=h*0.55")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/raw.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'out/video.mp4'], check=True)
+os.remove('out/raw.mp4')
 json.dump({'title': f'Studio #{idx + 1}: {name}', 'instagram': cap}, open('out/post.json', 'w'), ensure_ascii=False)
 print(idx, name)

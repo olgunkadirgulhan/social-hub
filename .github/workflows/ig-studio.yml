@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio}
+      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null || true
       - id: pick
         run: python3 studio/pick.py
         env:

@@ -189,5 +189,21 @@
    "#dicasdeingles",
    "#vocabularioingles"
   ]
+ },
+ "studio": {
+  "workflow": "ig-studio.yml",
+  "name": "Fennec Studio",
+  "repo": "olgunkadirgulhan/fennec-studio",
+  "hours": [
+   15
+  ],
+  "comment": "Made in minutes with Fennec Studio 🦊 Try it: link in bio",
+  "tags": [
+   "#aivideo",
+   "#facelesschannel",
+   "#youtubeshorts",
+   "#contentcreator",
+   "#aitools"
+  ]
  }
 }

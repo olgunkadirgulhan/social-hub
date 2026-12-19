@@ -624,6 +624,11 @@
    "at": "2026-12-19T18:01+00:00",
    "ref": "18481012972191533",
    "title": "6 palavras em inglês: Frutas e legumes"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17321171509": {
+   "at": "2026-12-19T18:54+00:00",
+   "ref": "18140711938645473",
+   "title": "6 كلمات إنجليزية: الفواكه والخضار"
   }
  },
  "last": {
@@ -633,7 +638,7 @@
   "tt:fenek": "2026-12-19T17:01:12.568991+00:00",
   "tt:paw": "2026-12-19T18:01:09.452060+00:00",
   "ig:english": "2026-12-19T17:01:12.568991+00:00",
-  "ig:arabic": "2026-12-19T11:01:14.499864+00:00",
+  "ig:arabic": "2026-12-19T18:54:45.603184+00:00",
   "ig:brasil": "2026-12-19T18:01:09.452060+00:00",
   "ig:studio": "2026-12-19T23:59:24.770935+00:00"
  },
@@ -773,7 +778,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17247571627": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17148270207": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17249989803": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17321171509": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17321171509": 1,
+  "ig:olgunkadirgulhan/bloop-bonkers#17324599107": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -918,6 +924,7 @@
   "18204053287385858": "videos",
   "18352210909287160": "cumle",
   "18003797235022240": "",
-  "18481012972191533": "kelime"
+  "18481012972191533": "kelime",
+  "18140711938645473": "kelime"
  }
 }

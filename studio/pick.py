@@ -2,7 +2,7 @@
 Hafta 1 günde 2 (yuva 0,1), sonra günde 3. Sıra: önce İngilizce, sonra diğer diller ("her dilde" vurgusu). Banka biterse başa döner."""
 import json, os, sys, subprocess
 from datetime import datetime, timezone
-START = datetime(2026, 12, 20, tzinfo=timezone.utc)
+START = datetime(2026, 12, 19, tzinfo=timezone.utc)
 FMT = {'versus': ('an X vs Y showdown', 'Who wins? 🥊'), 'thennow': ('a "Then vs Now" price video', 'Prices then vs now 😳'),
        'realcost': ('a "Real Cost" money video', 'The real cost will shock you 💸'), 'pastyou': ('a "what if you lived in year X" story', 'Would you survive this year? ⏳'),
        'howlong': ('a "How long would it take?" video', 'How long would it take? 🤔'), 'dialogue': ('a two-character cartoon dialogue', 'Cartoon dialogue, zero animation skills 🎭'),
@@ -30,7 +30,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; t0 = max(dur - 3.5, 
 vf = (f"scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
       f"drawtext=fontfile={F}:text='Made with fennecvideo.com':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-tw)/2:y=150,"
       f"drawbox=enable='gte(t,{t0})':x=0:y=ih*0.36:w=iw:h=ih*0.28:color=black@0.78:t=fill,"
-      f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='FOLLOW @fennecvideo':fontsize=82:fontcolor=0xFF8A3D:x=(w-tw)/2:y=h*0.40,"
+      f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='FOLLOW @fennecvideo':fontsize=72:fontcolor=0xFF8A3D:x=(w-tw)/2:y=h*0.40,"
       f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='Make your own AI video':fontsize=54:fontcolor=white:x=(w-tw)/2:y=h*0.48,"
       f"drawtext=enable='gte(t,{t0})':fontfile={F}:text='fennecvideo.com':fontsize=70:fontcolor=white:x=(w-tw)/2:y=h*0.55")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/raw.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',

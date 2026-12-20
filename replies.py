@@ -52,16 +52,41 @@ AI_RULES = {
 # İzin yoksa ya da DM gitmezse normal herkese açık cevap yazılır. Yorum başına tek DM.
 DM = {
     'brasil': {'key': re.compile(r'(?<![a-zà-ú])come+[çc]+a+r+(?![a-zà-ú])|\b(start|link)\b', re.I),
-               'text': 'Oi! 🦊 Aqui está o seu link: https://getfenek.com/get?src=ig_pt_dm\nPratique inglês alguns minutos por dia com o Fenek, é grátis. Bons estudos!',
+               'text': ('Oi! 🦊 Aqui está o seu link: https://getfenek.com/get?src=ig_pt_dm\n\nBônus, prompts para praticar inglês no ChatGPT:\n1) "Converse comigo em inglês nível básico e corrija meus erros em português."\n2) "Me dê 10 palavras em inglês sobre [tema] com uma frase curta cada."\n3) "Simule uma entrevista de emprego em inglês comigo."\n\nQuer criar seus próprios vídeos? O Fennec Studio transforma um texto em vídeo com voz em ~2 minutos 👉 https://fennecvideo.com/?src=ig_pt_dm'),
                'public': ['Te mandei o link por DM 🦊 Se não aparecer, veja as solicitações de mensagem.', 'Pronto! 🦊 Confira sua DM (ou as solicitações de mensagem).']},
     'arabic': {'key': re.compile(r'(?<![\u0600-\u06FF])[اأإآ]?ب[دذ]+[أاء]?(?![\u0600-\u06FF])|\b(start|link)\b', re.I),
-               'text': 'أهلًا! 🦊 هذا هو الرابط: https://getfenek.com/get?src=ig_ar_dm\nتعلّم الإنجليزية بضع دقائق كل يوم مع Fenek، مجانًا. بالتوفيق!',
+               'text': ('أهلًا! 🦊 هذا هو الرابط: https://getfenek.com/get?src=ig_ar_dm\n\nهدية: أوامر لممارسة الإنجليزية مع ChatGPT:\n1) "تحدث معي بالإنجليزية بمستوى مبتدئ وصحّح أخطائي بالعربية."\n2) "أعطني 10 كلمات إنجليزية عن [موضوع] مع جملة قصيرة لكل كلمة."\n3) "قم بمحاكاة مقابلة عمل بالإنجليزية معي."\n\nتريد صنع فيديوهاتك الخاصة؟ Fennec Studio يحوّل النص إلى فيديو بصوت في دقيقتين تقريبًا 👉 https://fennecvideo.com/?src=ig_ar_dm'),
                'public': ['أرسلت لك الرابط في الرسائل 🦊 إذا لم تجده، تحقق من طلبات الرسائل.', 'تم! 🦊 تحقق من رسائلك (أو طلبات الرسائل).']},
     'english': {'key': re.compile(r'\b(start|link)\b', re.I),
-                'text': 'Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\nPractise English a few minutes every day with Fenek, it\'s free. Have fun!',
+                'text': ('Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\n\nBonus, ChatGPT prompts to practise English:\n1) "Chat with me in simple English and correct my mistakes gently."\n2) "Give me 10 words about [topic] with one short sentence each."\n3) "Role-play a job interview in English with me."\n\nWant to make your own videos? Fennec Studio turns any text into a voiced video in ~2 minutes 👉 https://fennecvideo.com/?src=ig_en_dm'),
                 'public': ['Sent you the link in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
+    # 12-20 kullanıcı: TÜM IG hesaplarında yorum→DM; hesaba özel prompt paketi + Fennec Studio ön planda
+    'bloop': {'key': re.compile(r'\b(studio|prompts?)\b', re.I),
+              'text': ("Hey! 🦊 Want to make funny cartoon Shorts like these? Here's the prompt pack:\n\n"
+                       "1) Ideas: \"Give me 10 'normal person vs chaotic person' situations everyone relates to.\"\n"
+                       "2) Script: \"Write a 30-sec cartoon skit: 2 characters, setup, escalation, twist ending, max 8 lines.\"\n"
+                       "3) Characters: \"Give each character a one-line personality and a funny way of talking.\"\n"
+                       "4) Hook: \"Rewrite the first line so nobody can scroll away.\"\n\n"
+                       "Then paste the script into Fennec Studio: characters, voices and captions in ~2 minutes 👉 https://fennecvideo.com/?src=ig_bloop_dm") ,
+              'public': ['Sent you the prompt pack in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
+    'paw': {'key': re.compile(r'\b(studio|prompts?)\b', re.I),
+            'text': ("Hey! 🦊 Want to make cat vs dog battle Shorts like these? Here's the prompt pack:\n\n"
+                     "1) Ideas: \"Give me 15 funny cat vs dog challenges (speed, sneaking, stealing food...).\"\n"
+                     "2) Script: \"Write a 30-sec battle: 3 rounds, a narrator line per round, surprise winner.\"\n"
+                     "3) Hook: \"Write 5 opening questions that make viewers pick a team.\"\n"
+                     "4) Ending: \"End with a question that makes people comment.\"\n\n"
+                     "Then paste it into Fennec Studio: visuals, voice and captions in ~2 minutes 👉 https://fennecvideo.com/?src=ig_paw_dm"),
+            'public': ['Sent you the prompt pack in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
+    'abc': {'key': re.compile(r'\b(story|stories|abc|link)\b', re.I),
+            'text': ("Hi! 🦊 Free letter games for your little one: https://getfenek.com/abc?src=ig_dm\n\n"
+                     "Bonus: bedtime story prompts for ChatGPT:\n"
+                     "1) \"Write a 1-minute bedtime story for a 4-year-old named [name] who loves [thing]. Calm, happy ending.\"\n"
+                     "2) \"Use 5 words that start with the letter [B] and repeat them gently.\"\n"
+                     "3) \"Add a funny animal friend and a small lesson about sharing.\"\n\n"
+                     "Want it as a real cartoon video with a voice? Paste the story into Fennec Studio 👉 https://fennecvideo.com/?src=ig_abc_dm"),
+            'public': ['Sent it to your DMs 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
     # 12-20 @fennecvideo kaydırmalı gönderiler: 'PROMPTS yaz' → prompt paketi DM'den (≤1000 karakter)
-    'studio': {'key': re.compile(r'\b(prompts?|guide|link|send)\b', re.I),
+    'studio': {'key': re.compile(r'\b(prompts?|guide|link|send|studio)\b', re.I),
                'text': ("Here's your faceless YouTube prompt pack 🦊\n\n"
                         "1) Niche: \"List 15 faceless niches with high ad rates + 3 title examples each.\"\n"
                         "2) Ideas: \"Give me 20 [niche] questions people search that big channels haven't covered.\"\n"
@@ -73,7 +98,7 @@ DM = {
                'public': ['Sent it to your DMs 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
     # ş/s, Ş/S, harf uzatma (başlaaa), 'başlat', 'b a ş l a', büyük/küçük harf fark etmez. 'başta' gibi başka kelimeler tetiklemez.
     'fenek': {'key': re.compile(r'(?<![a-zçğıöşü])b\W?a+\W?[şsŞS]+\W?l+\W?a+t?(?![a-zçğıöşü])', re.I),
-              'text': 'Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\nFenek ile her gün birkaç dakika ücretsiz pratik yapabilirsin. Kolay gelsin!',
+              'text': ('Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\n\nBonus, ChatGPT ile Almanca pratik promptları:\n1) "Benimle A1 seviyesinde Almanca sohbet et, hatalarımı Türkçe açıkla."\n2) "Bana [konu] hakkında 10 Almanca kelime ver, her biriyle kısa bir cümle kur."\n3) "Benimle Almanca iş görüşmesi provası yap."\n\nKendi videolarını yapmak ister misin? Fennec Studio yazdığın metni ~2 dakikada sesli videoya çevirir 👉 https://fennecvideo.com/?src=ig_fenek_dm'),
               'public': ['Linki DM\'den gönderdim 🦊 Görünmüyorsa mesaj isteklerine bak.', 'Gönderdim! 🦊 DM kutuna ya da mesaj isteklerine bakabilirsin.']},
 }
 

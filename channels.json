@@ -1,230 +1,230 @@
 {
- "_": "hours: UTC saatleri (2026-11-12 kullanıcı: tüm kanallar TR 09:00 ve 21:00 = UTC 6 ve 18) (her saat bir gönderi yuvası, 6 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
- "bloop": {
-  "name": "Bloop Bonkers",
-  "repo": "olgunkadirgulhan/bloop-bonkers",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Which one are YOU? 1 or 2? 👇",
-  "tags": [
-   "#animation",
-   "#funnyvideos",
-   "#cartoon",
-   "#comedy",
-   "#reels"
-  ]
- },
- "dex": {
-  "name": "Dex & Friends",
-  "repo": "olgunkadirgulhan/dex-and-friends",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Tag the friend who does this 😂👇",
-  "tags": [
-   "#funny",
-   "#friends",
-   "#comedy",
-   "#animation",
-   "#memes"
-  ]
- },
- "fruit": {
-  "name": "Fruit Drama Club",
-  "repo": "olgunkadirgulhan/konusan-meyveler",
-  "workflow": "videos-en.yml",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Which fruit are you? 🍋🍉👇"
- },
- "meyve": {
-  "name": "Konuşan Fruits",
-  "repo": "olgunkadirgulhan/konusan-meyveler",
-  "workflow": "videos.yml",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Sen hangi meyvesin? 🍋🍉👇"
- },
- "paw": {
-  "name": "Paw Rivals",
-  "repo": "olgunkadirgulhan/paw-rivals",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Team cat 🐱 or team dog 🐶? 👇",
-  "tags": [
-   "#cats",
-   "#dogs",
-   "#catsofinstagram",
-   "#dogsofinstagram",
-   "#funnyanimals"
-  ]
- },
- "country": {
-  "name": "Countryball Chaos",
-  "repo": "olgunkadirgulhan/countries-when",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Which country should be next? 🌍👇"
- },
- "orbit": {
-  "name": "Orbit Squad",
-  "repo": "olgunkadirgulhan/orbit-squad",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Which planet are you? 🪐👇"
- },
- "fenek": {
-  "story": true,
-  "workflow": "ig-tr.yml",
-  "name": "Fenek TR",
-  "repo": "olgunkadirgulhan/fenek-shorts",
-  "hours": [
-   9,
-   13,
-   17
-  ],
-  "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
-  "tags": [
-   "#almanca",
-   "#almancaöğreniyorum",
-   "#almanya",
-   "#almancakelimeler",
-   "#dilöğren"
-  ],
-  "slot_wf": {
-   "9": [
-    "ig-games.yml",
-    "ig-tr.yml",
-    "videos.yml"
-   ],
-   "13": [
-    "ig-games.yml",
-    "ig-tr.yml",
-    "videos.yml"
-   ],
-   "17": [
-    "ig-tr.yml",
-    "videos.yml"
-   ]
+  "_": "hours: UTC saatleri (2026-11-12 kullanıcı: tüm kanallar TR 09:00 ve 21:00 = UTC 6 ve 18) (her saat bir gönderi yuvası, 6 saat içinde yakalanır). İlk 7 gün yalnız ilk yuva (ısınma). tags: Instagram açıklamasındaki etiketlerin yerine geçer (en fazla 5, popüler ve konuyla ilgili).",
+  "bloop": {
+    "name": "Bloop Bonkers",
+    "repo": "olgunkadirgulhan/bloop-bonkers",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Which one are YOU? 1 or 2? 👇\n🎬 Want to make cartoons like this? Comment STUDIO and I'll DM you the prompt pack 🦊",
+    "tags": [
+      "#animation",
+      "#funnyvideos",
+      "#cartoon",
+      "#comedy",
+      "#reels"
+    ]
+  },
+  "dex": {
+    "name": "Dex & Friends",
+    "repo": "olgunkadirgulhan/dex-and-friends",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Tag the friend who does this 😂👇",
+    "tags": [
+      "#funny",
+      "#friends",
+      "#comedy",
+      "#animation",
+      "#memes"
+    ]
+  },
+  "fruit": {
+    "name": "Fruit Drama Club",
+    "repo": "olgunkadirgulhan/konusan-meyveler",
+    "workflow": "videos-en.yml",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Which fruit are you? 🍋🍉👇"
+  },
+  "meyve": {
+    "name": "Konuşan Fruits",
+    "repo": "olgunkadirgulhan/konusan-meyveler",
+    "workflow": "videos.yml",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Sen hangi meyvesin? 🍋🍉👇"
+  },
+  "paw": {
+    "name": "Paw Rivals",
+    "repo": "olgunkadirgulhan/paw-rivals",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Team cat 🐱 or team dog 🐶? 👇\n🎬 Want to make videos like this? Comment STUDIO and I'll DM you the prompt pack 🦊",
+    "tags": [
+      "#cats",
+      "#dogs",
+      "#catsofinstagram",
+      "#dogsofinstagram",
+      "#funnyanimals"
+    ]
+  },
+  "country": {
+    "name": "Countryball Chaos",
+    "repo": "olgunkadirgulhan/countries-when",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Which country should be next? 🌍👇"
+  },
+  "orbit": {
+    "name": "Orbit Squad",
+    "repo": "olgunkadirgulhan/orbit-squad",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Which planet are you? 🪐👇"
+  },
+  "fenek": {
+    "story": true,
+    "workflow": "ig-tr.yml",
+    "name": "Fenek TR",
+    "repo": "olgunkadirgulhan/fenek-shorts",
+    "hours": [
+      9,
+      13,
+      17
+    ],
+    "comment": "Cevabını yorumlara yaz 👇 Her gün yeni Almanca kelime için takip et 🦊",
+    "tags": [
+      "#almanca",
+      "#almancaöğreniyorum",
+      "#almanya",
+      "#almancakelimeler",
+      "#dilöğren"
+    ],
+    "slot_wf": {
+      "9": [
+        "ig-games.yml",
+        "ig-tr.yml",
+        "videos.yml"
+      ],
+      "13": [
+        "ig-games.yml",
+        "ig-tr.yml",
+        "videos.yml"
+      ],
+      "17": [
+        "ig-tr.yml",
+        "videos.yml"
+      ]
+    }
+  },
+  "german": {
+    "name": "German with Fenek",
+    "repo": "olgunkadirgulhan/fenek-de-en",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Write your answer in German 👇 🦊"
+  },
+  "marble": {
+    "name": "Marble Rush Arena",
+    "repo": "olgunkadirgulhan/marble-race",
+    "hours": [
+      6,
+      18
+    ],
+    "comment": "Which flag did you pick? 🏁👇"
+  },
+  "english": {
+    "workflow": "ig-en.yml",
+    "name": "Fenek English",
+    "repo": "olgunkadirgulhan/fenek-shorts",
+    "hours": [
+      9,
+      17
+    ],
+    "comment": "Say it out loud and write your answer below 👇 Follow for daily English 🦊",
+    "tags": [
+      "#learnenglish",
+      "#englishvocabulary",
+      "#englishspeaking",
+      "#englishlearning",
+      "#esl"
+    ]
+  },
+  "arabic": {
+    "workflow": "ig-ar.yml",
+    "name": "Fenek Arabic",
+    "repo": "olgunkadirgulhan/fenek-shorts",
+    "hours": [
+      9,
+      17
+    ],
+    "comment": "أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊",
+    "tags": [
+      "#تعلم_الانجليزية",
+      "#انجليزي",
+      "#اللغة_الانجليزية",
+      "#تعلم_اللغات",
+      "#كلمات_انجليزية"
+    ]
+  },
+  "brasil": {
+    "workflow": "ig-pt.yml",
+    "name": "Fenek Brasil",
+    "repo": "olgunkadirgulhan/fenek-shorts",
+    "hours": [
+      9,
+      17
+    ],
+    "comment": "Qual palavra era nova pra você? Escreva aqui 👇 Siga para novas palavras todo dia 🦊",
+    "tags": [
+      "#aprenderingles",
+      "#ingles",
+      "#inglesonline",
+      "#dicasdeingles",
+      "#vocabularioingles"
+    ]
+  },
+  "studio": {
+    "workflow": "ig-studio.yml",
+    "name": "Fennec Studio",
+    "repo": "olgunkadirgulhan/social-hub",
+    "hours": [
+      13,
+      17,
+      22
+    ],
+    "comment": "Made in 2 minutes with Fennec Studio 🦊 Comment PROMPTS and I'll DM you my free prompt pack 👇 fennecvideo.com",
+    "tags": [
+      "#youtubeautomation",
+      "#facelessyoutube",
+      "#aivideogenerator",
+      "#youtubeshorts",
+      "#contentcreator"
+    ],
+    "warm": 2
+  },
+  "abc": {
+    "workflow": "ig-abc.yml",
+    "name": "Fenek ABC",
+    "repo": "olgunkadirgulhan/social-hub",
+    "hours": [
+      15,
+      23
+    ],
+    "comment": "Which game would your little one try first? 👇\n📖 Comment STORY and I'll DM you free letter games + bedtime story prompts 🦊",
+    "tags": [
+      "#kidslearning",
+      "#preschool",
+      "#abc",
+      "#toddleractivities",
+      "#homeschool"
+    ],
+    "warm": 2
   }
- },
- "german": {
-  "name": "German with Fenek",
-  "repo": "olgunkadirgulhan/fenek-de-en",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Write your answer in German 👇 🦊"
- },
- "marble": {
-  "name": "Marble Rush Arena",
-  "repo": "olgunkadirgulhan/marble-race",
-  "hours": [
-   6,
-   18
-  ],
-  "comment": "Which flag did you pick? 🏁👇"
- },
- "english": {
-  "workflow": "ig-en.yml",
-  "name": "Fenek English",
-  "repo": "olgunkadirgulhan/fenek-shorts",
-  "hours": [
-   9,
-   17
-  ],
-  "comment": "Say it out loud and write your answer below 👇 Follow for daily English 🦊",
-  "tags": [
-   "#learnenglish",
-   "#englishvocabulary",
-   "#englishspeaking",
-   "#englishlearning",
-   "#esl"
-  ]
- },
- "arabic": {
-  "workflow": "ig-ar.yml",
-  "name": "Fenek Arabic",
-  "repo": "olgunkadirgulhan/fenek-shorts",
-  "hours": [
-   9,
-   17
-  ],
-  "comment": "أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊",
-  "tags": [
-   "#تعلم_الانجليزية",
-   "#انجليزي",
-   "#اللغة_الانجليزية",
-   "#تعلم_اللغات",
-   "#كلمات_انجليزية"
-  ]
- },
- "brasil": {
-  "workflow": "ig-pt.yml",
-  "name": "Fenek Brasil",
-  "repo": "olgunkadirgulhan/fenek-shorts",
-  "hours": [
-   9,
-   17
-  ],
-  "comment": "Qual palavra era nova pra você? Escreva aqui 👇 Siga para novas palavras todo dia 🦊",
-  "tags": [
-   "#aprenderingles",
-   "#ingles",
-   "#inglesonline",
-   "#dicasdeingles",
-   "#vocabularioingles"
-  ]
- },
- "studio": {
-  "workflow": "ig-studio.yml",
-  "name": "Fennec Studio",
-  "repo": "olgunkadirgulhan/social-hub",
-  "hours": [
-   13,
-   17,
-   22
-  ],
-  "comment": "Made in 2 minutes with Fennec Studio 🦊 Want this for your channel? Link in bio 👆 fennecvideo.com",
-  "tags": [
-   "#youtubeautomation",
-   "#facelessyoutube",
-   "#aivideogenerator",
-   "#youtubeshorts",
-   "#contentcreator"
-  ],
-  "warm": 2
- },
- "abc": {
-  "workflow": "ig-abc.yml",
-  "name": "Fenek ABC",
-  "repo": "olgunkadirgulhan/social-hub",
-  "hours": [
-   15,
-   23
-  ],
-  "comment": "Which game would your little one try first? 👇 Follow for daily learning fun 🦊",
-  "tags": [
-   "#kidslearning",
-   "#preschool",
-   "#abc",
-   "#toddleractivities",
-   "#homeschool"
-  ],
-  "warm": 2
- }
 }

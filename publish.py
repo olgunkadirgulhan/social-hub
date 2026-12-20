@@ -87,6 +87,7 @@ def artifacts(repo, workflow, state):
                 wf = state['runs'][run] = Path(rr.json().get('path', '')).name if rr.ok else ''
             if wf != workflow:
                 continue
+        a['_repo'] = repo
         out.append(a)
     return sorted(out, key=lambda a: a['created_at'])
 
@@ -159,11 +160,17 @@ def main():
             # yuvaya özel kaynak (12-02 fenek: 09 UTC İngilizce ig-en, 17 UTC Türkçe Almanca videos.yml)
             wf = (ch.get('slot_wf') or {}).get(str(due[plat].hour), ch.get('workflow')) if isinstance(due[plat], datetime) else ch.get('workflow')
             try:   # liste = tercih sırası (fenek 17 UTC: önce ig-tr karakter/cümle, o gün yoksa eski videos.yml)
-                arts = [x for w in (wf if isinstance(wf, list) else [wf]) for x in artifacts(ch['repo'], w, state)]
+                # 'sahip/repo:workflow' = başka repodan kaynak (12-20 studio 22 UTC: faceless-lab Short'u, yoksa ig-studio)
+                arts = []
+                for w in (wf if isinstance(wf, list) else [wf]):
+                    try:   # bir kaynak okunamazsa (özel repo vb.) diğerine geç
+                        arts += artifacts(*(w.rsplit(':', 1) if w and ':' in w else (ch['repo'], w)), state)
+                    except Exception as e:  # noqa: BLE001
+                        print(f'{slug}: {w} okunamadı: {e}')
             except Exception as e:  # noqa: BLE001
                 print(f'{slug}: artifact listesi alınamadı: {e}'); continue
             for a in arts:
-                key = f"{plat}:{ch['repo']}#{a['id']}"
+                key = f"{plat}:{a.get('_repo', ch['repo'])}#{a['id']}"
                 if key in state['posted'] or state['fails'].get(key, 0) >= 3:
                     continue
                 try:

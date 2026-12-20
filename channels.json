@@ -207,7 +207,13 @@
       "#youtubeshorts",
       "#contentcreator"
     ],
-    "warm": 2
+    "warm": 2,
+    "slot_wf": {
+      "22": [
+        "olgunkadirgulhan/faceless-lab:videos.yml",
+        "ig-studio.yml"
+      ]
+    }
   },
   "abc": {
     "workflow": "ig-abc.yml",

@@ -60,6 +60,17 @@ DM = {
     'english': {'key': re.compile(r'\b(start|link)\b', re.I),
                 'text': 'Hi! 🦊 Here is your link: https://getfenek.com/get?src=ig_en_dm\nPractise English a few minutes every day with Fenek, it\'s free. Have fun!',
                 'public': ['Sent you the link in DM 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
+    # 12-20 @fennecvideo kaydırmalı gönderiler: 'PROMPTS yaz' → prompt paketi DM'den (≤1000 karakter)
+    'studio': {'key': re.compile(r'\b(prompts?|guide|link|send)\b', re.I),
+               'text': ("Here's your faceless YouTube prompt pack 🦊\n\n"
+                        "1) Niche: \"List 15 faceless niches with high ad rates + 3 title examples each.\"\n"
+                        "2) Ideas: \"Give me 20 [niche] questions people search that big channels haven't covered.\"\n"
+                        "3) Hook: \"Write 5 opening lines for a Short about [topic] that create a question.\"\n"
+                        "4) Script: \"60-sec Shorts script on [topic]: hook, 3 surprising facts, twist, loop ending.\"\n"
+                        "5) Human tone: \"Rewrite like a curious friend. Short sentences, no AI clichés.\"\n"
+                        "6) Plan: \"30-day upload calendar for a new [niche] channel, 1 Short a day.\"\n\n"
+                        "Then paste your script into Fennec Studio: voice, visuals and captions in ~2 minutes 👉 https://fennecvideo.com/?src=ig_dm"),
+               'public': ['Sent it to your DMs 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
     # ş/s, Ş/S, harf uzatma (başlaaa), 'başlat', 'b a ş l a', büyük/küçük harf fark etmez. 'başta' gibi başka kelimeler tetiklemez.
     'fenek': {'key': re.compile(r'(?<![a-zçğıöşü])b\W?a+\W?[şsŞS]+\W?l+\W?a+t?(?![a-zçğıöşü])', re.I),
               'text': 'Merhaba! 🦊 İstediğin link burada: https://getfenek.com/get?src=ig_dm\nFenek ile her gün birkaç dakika ücretsiz pratik yapabilirsin. Kolay gelsin!',

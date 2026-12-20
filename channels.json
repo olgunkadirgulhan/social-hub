@@ -212,7 +212,7 @@
  "abc": {
   "workflow": "ig-abc.yml",
   "name": "Fenek ABC",
-  "repo": "olgunkadirgulhan/harflerle-oyna",
+  "repo": "olgunkadirgulhan/social-hub",
   "hours": [
    15
   ],

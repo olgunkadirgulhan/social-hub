@@ -1,0 +1,28 @@
+name: ig-abc
+# @fenekabc (slug abc): günün Fenek ABC oyun videosu → social-* artifact → publish.yml paylaşır (UTC 15 yuvası). abc/pick.py
+on:
+  schedule:
+    - cron: "20 14 * * *"
+  workflow_dispatch:
+    inputs:
+      shift: {description: "Kaç video ileri (elle)", default: "0"}
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: abc}
+      - id: pick
+        run: python3 abc/pick.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHIFT: ${{ inputs.shift }}
+        continue-on-error: true
+      - if: steps.pick.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-${{ github.run_id }}
+          path: out/
+          retention-days: 3

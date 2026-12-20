@@ -208,5 +208,21 @@
    "#contentcreator"
   ],
   "warm": 2
+ },
+ "abc": {
+  "workflow": "ig-abc.yml",
+  "name": "Fenek ABC",
+  "repo": "olgunkadirgulhan/harflerle-oyna",
+  "hours": [
+   15
+  ],
+  "comment": "Which game would your little one try first? 👇 Follow for daily learning fun 🦊",
+  "tags": [
+   "#kidslearning",
+   "#preschool",
+   "#abc",
+   "#toddleractivities",
+   "#homeschool"
+  ]
  }
 }

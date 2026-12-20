@@ -83,7 +83,7 @@ DM = {
                      "1) \"Write a 1-minute bedtime story for a 4-year-old named [name] who loves [thing]. Calm, happy ending.\"\n"
                      "2) \"Use 5 words that start with the letter [B] and repeat them gently.\"\n"
                      "3) \"Add a funny animal friend and a small lesson about sharing.\"\n\n"
-                     "More letter, coloring and word games every day in Fenek ABC 👉 https://getfenek.com/abc?src=ig_dm"),
+                     "Want it as a real cartoon video with a voice? Paste the story into Fennec Studio 👉 https://fennecvideo.com/?src=ig_abc_dm"),
             'public': ['Sent it to your DMs 🦊 Check message requests if you don\'t see it.', 'Done! 🦊 Check your DMs (or message requests).']},
     # 12-20 @fennecvideo kaydırmalı gönderiler: 'PROMPTS yaz' → prompt paketi DM'den (≤1000 karakter)
     'studio': {'key': re.compile(r'\b(prompts?|guide|link|send|studio)\b', re.I),

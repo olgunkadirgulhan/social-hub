@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       slot: {description: "Yuva 0/1/2 (elle)", default: "0"}
+      carousel: {description: "1 = kaydırmalı gönderi üret", default: ""}
 permissions:
   contents: read
 jobs:
@@ -20,6 +21,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ inputs.slot }}
+          CAROUSEL: ${{ inputs.carousel }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         continue-on-error: true
       - if: steps.pick.outcome == 'success'

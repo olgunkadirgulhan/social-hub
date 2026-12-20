@@ -1,0 +1,402 @@
+[
+ {
+  "id": "prompts-ideas",
+  "cover": [
+   "7 AI prompts that plan",
+   "a faceless YouTube channel",
+   "for you.",
+   "",
+   "Save this before you start 👇"
+  ],
+  "slides": [
+   [
+    "1. Find a niche that pays",
+    "Prompt: \"List 15 faceless YouTube niches with high ad rates (finance, tech, history...). For each: audience, RPM range, and 3 example video titles.\""
+   ],
+   [
+    "2. Steal-proof your ideas",
+    "Prompt: \"Give me 20 video ideas in [niche] that answer questions people search for but big channels haven't covered yet.\""
+   ],
+   [
+    "3. Titles people click",
+    "Prompt: \"Write 10 titles for a video about [topic]. Under 55 characters, curiosity + a number, no clickbait lies.\""
+   ],
+   [
+    "4. The first 3 seconds",
+    "Prompt: \"Write 5 opening lines for a Short about [topic]. Each must create a question the viewer needs answered.\""
+   ],
+   [
+    "5. A 60-second script",
+    "Prompt: \"Write a 60-second Shorts script about [topic]: hook, 3 surprising facts, a twist, and a one-line ending that loops back to the start.\""
+   ],
+   [
+    "6. One video → 5 posts",
+    "Prompt: \"Turn this script into: a Short, an Instagram carousel, a TikTok caption, a tweet thread and a community post.\""
+   ],
+   [
+    "7. A 30-day plan",
+    "Prompt: \"Make a 30-day upload calendar for a new [niche] channel: 1 Short a day, mixed formats, with a weekly theme.\""
+   ]
+  ],
+  "cap": "7 prompts to plan a faceless YouTube channel 🧠\n\nSave it, then turn the scripts into finished videos in 2 minutes 👉 fennecvideo.com"
+ },
+ {
+  "id": "niches",
+  "cover": [
+   "8 faceless YouTube niches",
+   "that don't need",
+   "your face, your voice",
+   "or a camera.",
+   "",
+   "Swipe 👉"
+  ],
+  "slides": [
+   [
+    "1. \"Then vs Now\" prices",
+    "A burger in 1980 vs today. Simple, shareable, endless topics."
+   ],
+   [
+    "2. \"How long would it take?\"",
+    "Walking around Earth. Counting to a billion. People can't resist guessing."
+   ],
+   [
+    "3. Bigger than you think",
+    "Scale comparisons: planets, animals, buildings. Huge watch time."
+   ],
+   [
+    "4. Animal vs Animal",
+    "Who wins? Stats + a verdict. Comments explode every time."
+   ],
+   [
+    "5. \"What if you lived in year X\"",
+    "History told in second person. Feels personal, gets saved."
+   ],
+   [
+    "6. The real cost of...",
+    "What a pet / a wedding / a car really costs. High-RPM finance audience."
+   ],
+   [
+    "7. Two-character cartoon dialogues",
+    "Mom vs Dad, Boss vs Intern. Relatable = shares."
+   ],
+   [
+    "8. Local business promos",
+    "Make them for shops near you and get paid per video."
+   ]
+  ],
+  "cap": "8 faceless niches that work in 2026 🎬\n\nEvery one of these is a ready template in Fennec Studio 👉 fennecvideo.com"
+ },
+ {
+  "id": "hooks",
+  "cover": [
+   "Your Short dies",
+   "in the first 2 seconds.",
+   "",
+   "8 hook formulas that",
+   "keep people watching 👇"
+  ],
+  "slides": [
+   [
+    "1. The wrong belief",
+    "\"You've been told X your whole life. It's wrong.\""
+   ],
+   [
+    "2. The number",
+    "\"This costs $3. In 1970 it cost 9 cents.\""
+   ],
+   [
+    "3. The challenge",
+    "\"Only 1 in 10 people can answer this.\""
+   ],
+   [
+    "4. The mid-action start",
+    "Start in the middle of the moment. Explain later."
+   ],
+   [
+    "5. The 'you' frame",
+    "\"If you were born in 1850, this would be your morning.\""
+   ],
+   [
+    "6. The countdown",
+    "\"3 things nobody tells you about...\" and deliver all 3."
+   ],
+   [
+    "7. The impossible question",
+    "\"How long would it take to walk to the Moon?\""
+   ],
+   [
+    "8. The end that loops",
+    "Make your last line lead back into your first. Rewatches = reach."
+   ]
+  ],
+  "cap": "8 hook formulas for Shorts & Reels 🪝 Save this.\n\nType your idea, get a finished video with the hook built in 👉 fennecvideo.com"
+ },
+ {
+  "id": "mistakes",
+  "cover": [
+   "8 mistakes that keep",
+   "faceless channels",
+   "under 1,000 subs.",
+   "",
+   "#6 is the most common 👇"
+  ],
+  "slides": [
+   [
+    "1. No niche",
+    "Cooking today, crypto tomorrow. The algorithm can't find your viewers."
+   ],
+   [
+    "2. Slow intro",
+    "\"Hey guys, welcome back...\" = swipe."
+   ],
+   [
+    "3. Robot voice, no emotion",
+    "Viewers forgive cheap visuals. They don't forgive a boring voice."
+   ],
+   [
+    "4. Copying viral videos 1:1",
+    "Reused content gets demonetized. Make it yours."
+   ],
+   [
+    "5. Posting once a week",
+    "Shorts need volume. 1 a day beats 7 on Sunday."
+   ],
+   [
+    "6. Quitting at video 20",
+    "Most channels take off after 50–100 uploads."
+   ],
+   [
+    "7. Ignoring comments",
+    "Replies push your video back into feeds."
+   ],
+   [
+    "8. Spending days per video",
+    "Speed matters more than perfection at the start."
+   ]
+  ],
+  "cap": "8 mistakes that kill faceless channels 🚫 Which one were you making?\n\nFix #8: one sentence → finished video in 2 minutes 👉 fennecvideo.com"
+ },
+ {
+  "id": "prompts-scripts",
+  "cover": [
+   "ChatGPT wrote my script.",
+   "Now what?",
+   "",
+   "6 prompts that make",
+   "AI scripts sound human 👇"
+  ],
+  "slides": [
+   [
+    "1. Kill the robot tone",
+    "Prompt: \"Rewrite this like a curious friend talking. Short sentences. No 'delve', no 'in today's world'.\""
+   ],
+   [
+    "2. Add a twist",
+    "Prompt: \"Add one surprising fact near the end that changes how the viewer sees the topic.\""
+   ],
+   [
+    "3. Make it visual",
+    "Prompt: \"For each line, describe one image that should be on screen.\""
+   ],
+   [
+    "4. Cut to 45 seconds",
+    "Prompt: \"Cut this to 110 words without losing the hook or the twist.\""
+   ],
+   [
+    "5. Fact check",
+    "Prompt: \"List every claim in this script and how confident you are it's true. Flag anything I should verify.\""
+   ],
+   [
+    "6. Translate, not just convert",
+    "Prompt: \"Adapt this for [language] viewers: local examples, natural phrasing, same length.\""
+   ]
+  ],
+  "cap": "6 prompts that make AI scripts sound human ✍️\n\nPaste the result into Fennec Studio → voice, visuals, captions done 👉 fennecvideo.com"
+ },
+ {
+  "id": "business",
+  "cover": [
+   "Own a small business?",
+   "",
+   "5 videos you should post",
+   "this month",
+   "(no camera needed) 👇"
+  ],
+  "slides": [
+   [
+    "1. The 'meet us' video",
+    "Who you are, what you do, where you are. 30 seconds."
+   ],
+   [
+    "2. The product spotlight",
+    "One product, 3 reasons to buy it, the price."
+   ],
+   [
+    "3. The before/after",
+    "Haircut, renovation, car detailing: transformation sells."
+   ],
+   [
+    "4. The FAQ video",
+    "Answer the 3 questions customers ask every day."
+   ],
+   [
+    "5. The offer video",
+    "A clear deal with an end date. Urgency works."
+   ],
+   [
+    "Bonus",
+    "Real estate? Car dealer? Turn listing photos into a video in minutes."
+   ]
+  ],
+  "cap": "5 videos every small business should post 📣\n\nUpload photos, type one line, get the video 👉 fennecvideo.com"
+ },
+ {
+  "id": "growth",
+  "cover": [
+   "0 → 1,000 subscribers",
+   "with a faceless channel:",
+   "",
+   "the 7-step plan 👇"
+  ],
+  "slides": [
+   [
+    "Step 1",
+    "Pick one niche and one format. Write both down."
+   ],
+   [
+    "Step 2",
+    "Make 10 videos before posting the first one."
+   ],
+   [
+    "Step 3",
+    "Post 1 Short every day at the same time."
+   ],
+   [
+    "Step 4",
+    "After 14 days, check which 2 videos got the most views."
+   ],
+   [
+    "Step 5",
+    "Make 5 more videos exactly like those 2."
+   ],
+   [
+    "Step 6",
+    "Reply to every comment in the first hour."
+   ],
+   [
+    "Step 7",
+    "Repeat steps 4–6 every two weeks. Don't change niche."
+   ]
+  ],
+  "cap": "The 0 → 1,000 subscriber plan for faceless channels 📈 Save + share with someone starting out.\n\nMake the 10 videos fast 👉 fennecvideo.com"
+ },
+ {
+  "id": "languages",
+  "cover": [
+   "The cheapest way to",
+   "10x your YouTube views:",
+   "",
+   "post the same video",
+   "in other languages 🌍"
+  ],
+  "slides": [
+   [
+    "Why it works",
+    "Most viral ideas are only made in English. Spanish, Portuguese, Arabic and German viewers are waiting."
+   ],
+   [
+    "1. Spanish",
+    "500M+ speakers. Huge Shorts audience in Latin America."
+   ],
+   [
+    "2. Portuguese",
+    "Brazil is one of YouTube's biggest markets."
+   ],
+   [
+    "3. Arabic",
+    "High-RPM Gulf viewers, very few faceless channels."
+   ],
+   [
+    "4. German",
+    "One of the highest ad rates in Europe."
+   ],
+   [
+    "How",
+    "Same script → native voice + translated captions. Separate channel per language."
+   ]
+  ],
+  "cap": "One video, 10 languages, 10x the audience 🌍\n\nFennec Studio makes every video in 10 languages 👉 fennecvideo.com"
+ },
+ {
+  "id": "rules",
+  "cover": [
+   "Will YouTube demonetize",
+   "your AI videos?",
+   "",
+   "What the rules actually say 👇"
+  ],
+  "slides": [
+   [
+    "Allowed",
+    "AI voices, AI visuals, faceless channels. Many monetized channels use them."
+   ],
+   [
+    "The risk",
+    "\"Inauthentic content\": mass-produced, near-identical videos with no added value."
+   ],
+   [
+    "Do this",
+    "Original scripts, your own angle, real variety between videos."
+   ],
+   [
+    "Avoid this",
+    "Re-uploading others' clips, the same template with only words swapped, misleading titles."
+   ],
+   [
+    "Label it",
+    "Realistic AI that could be mistaken for real events → use YouTube's 'altered content' label."
+   ],
+   [
+    "Bottom line",
+    "AI is a tool. The idea and the value still have to be yours."
+   ]
+  ],
+  "cap": "AI videos & YouTube monetization: what's allowed ✅❌ (always check YouTube's current policies)\n\nOriginal scripts, fast videos 👉 fennecvideo.com"
+ },
+ {
+  "id": "prompts-ideas2",
+  "cover": [
+   "Out of video ideas?",
+   "",
+   "6 prompts that give you",
+   "100 ideas in 5 minutes 👇"
+  ],
+  "slides": [
+   [
+    "1. The question mine",
+    "Prompt: \"List 25 questions people ask about [topic] on Reddit and Google that have surprising answers.\""
+   ],
+   [
+    "2. The comparison engine",
+    "Prompt: \"Give me 20 'X vs Y' matchups in [niche] where most people would guess wrong.\""
+   ],
+   [
+    "3. The time machine",
+    "Prompt: \"20 everyday things and what they were like 100 years ago.\""
+   ],
+   [
+    "4. The money angle",
+    "Prompt: \"15 things people buy without knowing the true cost over 10 years.\""
+   ],
+   [
+    "5. The series",
+    "Prompt: \"Turn [topic] into a 10-part Shorts series where each episode ends with a reason to watch the next.\""
+   ],
+   [
+    "6. The trend twist",
+    "Prompt: \"Here are this week's trending topics: [list]. Connect each one to [niche] in one video idea.\""
+   ]
+  ],
+  "cap": "6 prompts = 100 video ideas 💡 Save it for your next idea drought.\n\nTurn the best ones into videos today 👉 fennecvideo.com"
+ }
+]

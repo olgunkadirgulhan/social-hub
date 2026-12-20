@@ -17,6 +17,17 @@ d = max((now - START).days, 0)
 if d < 7 and slot == 2 and not os.environ.get('FORCE'):
     sys.exit('hafta 1: günde 2, bu yuva boş')
 idx = (min(d, 7) * 2 + max(d - 7, 0) * 3 + slot) % len(bank)
+# 12-20: Salı+Cuma 2. yuva → kaydırmalı gönderi (carousels.json; görseller public fenek-shorts @SHA, render_carousels.py ile Mac'te)
+CSHA = 'c1add2289cf0bf5e46735066e7681d494d3fcb76'
+if slot == 1 and now.weekday() in (1, 4) or os.environ.get('CAROUSEL'):
+    cs = json.load(open(os.path.join(os.path.dirname(__file__), 'carousels.json')))
+    n = sum(1 for k in range(d + 1) if (START.weekday() + k) % 7 in (1, 4)) - 1
+    c = cs[max(n, 0) % len(cs)]
+    urls = [f'https://raw.githubusercontent.com/olgunkadirgulhan/fenek-shorts/{CSHA}/ig_carousel/studio/{c["id"]}/{i:02d}.jpg' for i in range(1, len(c['slides']) + 3)]
+    os.makedirs('out', exist_ok=True)
+    json.dump({'title': f'Studio carousel: {c["id"]}', 'instagram': c['cap'] + '\n\nSave this 🔖 and send it to a creator friend 📤\nFollow @fennecvideo for more 🦊', 'carousel': urls},
+              open('out/post.json', 'w'), ensure_ascii=False)
+    print('carousel', c['id']); sys.exit(0)
 name = bank[idx]; parts = name[:-4].split('_'); kind, lang = parts[0], parts[-1]
 what, hook = FMT.get(kind, ('a video', 'Made with AI 🎬'))
 lng = '' if lang == 'en' else f' — in {LANG.get(lang, lang)}'

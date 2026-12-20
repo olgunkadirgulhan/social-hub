@@ -1,8 +1,8 @@
 name: ig-abc
-# @fenekabc (slug abc): günün Fenek ABC oyun videosu → social-* artifact → publish.yml paylaşır (UTC 15 yuvası). abc/pick.py
+# @fenekabc (slug abc): günün Fenek ABC oyun videosu → social-* artifact → publish.yml paylaşır (UTC 15 + 23 yuvaları, günde 2). abc/pick.py
 on:
   schedule:
-    - cron: "20 14 * * *"
+    - cron: "20 14,22 * * *"
   workflow_dispatch:
     inputs:
       shift: {description: "Kaç video ileri (elle)", default: "0"}

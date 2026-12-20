@@ -214,7 +214,8 @@
   "name": "Fenek ABC",
   "repo": "olgunkadirgulhan/social-hub",
   "hours": [
-   15
+   15,
+   23
   ],
   "comment": "Which game would your little one try first? 👇 Follow for daily learning fun 🦊",
   "tags": [
@@ -223,6 +224,7 @@
    "#abc",
    "#toddleractivities",
    "#homeschool"
-  ]
+  ],
+  "warm": 2
  }
 }

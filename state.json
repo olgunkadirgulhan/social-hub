@@ -669,6 +669,11 @@
    "at": "2026-12-21T19:01+00:00",
    "ref": "17908878078611746",
    "title": "Normal People vs Psychopaths (Guitar & Pie) 💀"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17480798074": {
+   "at": "2026-12-21T22:01+00:00",
+   "ref": "18115740035295998",
+   "title": "6 palavras em inglês: Lugares na cidade"
   }
  },
  "last": {
@@ -679,7 +684,7 @@
   "tt:paw": "2026-12-21T18:01:13.432687+00:00",
   "ig:english": "2026-12-21T17:01:23.726163+00:00",
   "ig:arabic": "2026-12-20T17:59:57.279958+00:00",
-  "ig:brasil": "2026-12-21T13:01:14.145057+00:00",
+  "ig:brasil": "2026-12-21T22:01:21.752134+00:00",
   "ig:studio": "2026-12-21T17:47:27.082288+00:00",
   "ig:abc": "2026-12-21T15:01:18.830627+00:00",
   "tt:studio": "2026-12-21T17:47:27.082288+00:00",
@@ -807,7 +812,11 @@
   "50706375121": "ig-abc.yml",
   "50850033355": "videos.yml",
   "50854960429": "ig-studio.yml",
-  "50854969167": "ig-abc.yml"
+  "50854969167": "ig-abc.yml",
+  "50900054096": "ig-ar.yml",
+  "50899792588": "ig-pt.yml",
+  "50899574488": "ig-en.yml",
+  "50909522206": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -841,7 +850,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17321171509": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17324599107": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17381587742": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17436045326": 3
+  "ig:olgunkadirgulhan/fenek-shorts#17436045326": 3,
+  "ig:olgunkadirgulhan/fenek-shorts#17481680128": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1009,6 +1019,7 @@
   "17958918483305535": "cumle",
   "18120612128164269": "ig-studio",
   "18128350343322026": "",
-  "17908878078611746": ""
+  "17908878078611746": "",
+  "18115740035295998": "kelime"
  }
 }

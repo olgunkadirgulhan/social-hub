@@ -47,5 +47,6 @@ vf = (f"scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-i
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/raw.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
                 '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'out/video.mp4'], check=True)
 os.remove('out/raw.mp4')
-json.dump({'title': f'Studio #{idx + 1}: {name}', 'instagram': cap}, open('out/post.json', 'w'), ensure_ascii=False)
+tt = f"{hook} One sentence in, {what}{lng} out in about 2 minutes. fennecvideo.com 🦊 #facelessyoutube #aivideo #contentcreator #youtubeshorts"
+json.dump({'title': f'Studio #{idx + 1}: {name}', 'instagram': cap, 'tiktok': tt}, open('out/post.json', 'w'), ensure_ascii=False)
 print(idx, name)

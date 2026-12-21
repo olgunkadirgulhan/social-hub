@@ -203,7 +203,7 @@ def main():
                             except Exception as e:  # noqa: BLE001
                                 print(f'ilk yorum yazılamadı: {e}')
                         ref = mid
-                    elif PANEL_SECRET:
+                    elif PANEL_SECRET and not ch.get('tt_inbox'):
                         q = queue_tt(ch, slug, post, mp4)
                         ref = q['id']
                         tg(f"🎵 TikTok — {ch['name']}: yeni video hazır\n{post.get('title', '')}\n👉 Paylaş: {q['url']}")
@@ -220,7 +220,7 @@ def main():
                     break
                 if plat == 'ig':
                     tg(f"✅ Instagram'da paylaşıldı — {ch['name']} (@{accs['ig'].get('username', slug)})\n{post.get('title', '')}\n{ig.permalink(accs['ig'], ref)}")
-                elif PANEL_SECRET:
+                elif PANEL_SECRET and not ch.get('tt_inbox'):
                     pass                                      # panel: link Telegram'a yukarıda gitti
                 elif tt_mode != 'inbox' and tt.LAST_LEVEL != 'PUBLIC_TO_EVERYONE':
                     tg(f"🔒 TikTok'a gizli yüklendi — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}\n"

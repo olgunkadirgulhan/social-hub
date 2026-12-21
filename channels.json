@@ -192,6 +192,7 @@
   },
   "studio": {
     "workflow": "ig-studio.yml",
+    "tt_inbox": true,
     "name": "Fennec Studio",
     "repo": "olgunkadirgulhan/social-hub",
     "hours": [

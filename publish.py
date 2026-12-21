@@ -18,6 +18,7 @@ from pathlib import Path
 import requests
 
 import buffer_tt
+import captions
 import ig
 import tt
 import vault
@@ -179,6 +180,10 @@ def main():
                     post = json.loads(files['post.json'])
                 except Exception as e:  # noqa: BLE001
                     print(f'{key}: indirilemedi {e}'); continue
+                if ch.get('no_repeat') and any(k.startswith(f'{plat}:') and v.get('title') == post.get('title') for k, v in state['posted'].items()):
+                    continue                                  # aynı banka videosu son 10 günde paylaşıldı (12-21 studio)
+                if plat == 'ig' or post.get('tiktok'):
+                    captions.enhance(slug, post)
                 nb = post.get('not_before')
                 if nb and datetime.fromisoformat(nb.replace('Z', '+00:00')) > NOW:
                     continue                                  # YouTube'da henüz yayında değil (Marble)

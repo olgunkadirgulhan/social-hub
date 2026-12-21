@@ -2,7 +2,9 @@ name: ig-studio
 # @fennecvideo (slug studio): Studio örnek videosu → social-* artifact → publish.yml paylaşır. Hafta 1 günde 2, sonra 3 (studio/pick.py).
 on:
   schedule:
-    - cron: "20 12,16,21 * * *"
+    - cron: "20 12 * * *"
+    - cron: "20 16 * * *"
+    - cron: "20 21 * * *"
   workflow_dispatch:
     inputs:
       slot: {description: "Yuva 0/1/2 (elle)", default: "0"}
@@ -21,6 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ inputs.slot }}
+          SCHED: ${{ github.event.schedule }}
           CAROUSEL: ${{ inputs.carousel }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         continue-on-error: true

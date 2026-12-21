@@ -12,8 +12,9 @@ FMT = {'versus': ('an X vs Y showdown', 'Who wins? 🥊'), 'thennow': ('a "Then 
        'photos': ('a photo-to-video clip', 'Your photos → a video 📸'), 'skit': ('a cartoon skit', 'Cartoon skit in minutes 😂')}
 LANG = {'en': 'English', 'ar': 'Arabic', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'it': 'Italian', 'pt': 'Portuguese', 'ru': 'Russian', 'tr': 'Turkish', 'uk': 'Ukrainian'}
 bank = json.load(open(os.path.join(os.path.dirname(__file__), 'bank.json')))
-now = datetime.now(timezone.utc); slot = {12: 0, 16: 1, 21: 2}.get(now.hour, int(os.environ.get('SLOT', '0')))
-d = max((now - START).days, 0)
+now = datetime.now(timezone.utc); # 12-21: yuva hangi cron'un tetiklediğinden gelir (GitHub 1-3 saat geciktiriyor; saate bakınca aynı video tekrar seçiliyordu)
+slot = {'20 12 * * *': 0, '20 16 * * *': 1, '20 21 * * *': 2}.get(os.environ.get('SCHED', ''), int(os.environ.get('SLOT') or 0))
+d = max((now - START).days - (1 if slot == 2 and os.environ.get('SCHED') and now.hour < 12 else 0), 0)
 if d < 7 and slot == 2 and not os.environ.get('FORCE'):
     sys.exit('hafta 1: günde 2, bu yuva boş')
 idx = (min(d, 7) * 2 + max(d - 7, 0) * 3 + slot) % len(bank)

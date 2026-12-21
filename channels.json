@@ -199,9 +199,9 @@
     "name": "Fennec Studio",
     "repo": "olgunkadirgulhan/social-hub",
     "hours": [
-      13,
       17,
-      22
+      22,
+      13
     ],
     "comment": "Made in 2 minutes with Fennec Studio 🦊 Comment PROMPTS and I'll DM you my free prompt pack 👇 fennecvideo.com",
     "tags": [
@@ -219,7 +219,8 @@
       ]
     },
     "tt_name": "fennecvideo",
-    "tt_brand": true
+    "tt_brand": true,
+    "no_repeat": true
   },
   "abc": {
     "workflow": "ig-abc.yml",

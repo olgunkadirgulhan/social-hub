@@ -40,6 +40,11 @@ FENEK = ["Bugün bir cümle, yarın bir sohbet. Almanca böyle öğrenilir 🧡"
 FENEK_TAGS = ['#almanca', '#almanya', '#almancaöğreniyorum', '#deutsch', '#keşfet']
 FENEK_EXAM = ['#almanca', '#öğren', '#almancaöğreniyorum', '#9sinif', '#keşfet']
 
+# Fenek ABC: ebeveyne seslenir (çocuğa değil). Ölçüm 12-21: #parenting 128B, #toddlermom 73B, #coloring 40B, #handwriting 26B, #kindergarten 24B, #kidsactivities 20B, #preschool 14B
+ABC = ["You're doing better than you think. Five calm minutes together still count 🧡", "Every child gets there in their own time. Yours will too 🌱",
+       "One day they'll read to you. It starts with moments like this 🧡", "Little hands, big progress. Celebrate the small wins 🌟",
+       "They don't need a perfect parent. They need you, cheering 🧡", "Today a wobbly line, one day their own name 🌱"]
+
 
 def _pick(lst, title):
     return lst[zlib.crc32(title.encode()) % len(lst)]
@@ -68,6 +73,16 @@ def enhance(slug, post):
             return post
         post['instagram'] = f"{core}\n\n👉 Make yours: fennecvideo.com (link in bio)\n💬 Comment PROMPTS and I'll DM you my free prompt pack\n🔖 Save this for the day you start"
         post['tiktok'] = f"{core}\n\n👉 fennecvideo.com\n\n{' '.join(tags)}"
+        post['tags'] = tags
+    elif slug == 'abc':
+        g = title.split(': ')[-1]
+        tags = ['#parenting', '#toddlermom', '#coloring' if g.startswith(('color', 'draw')) else '#handwriting' if g.startswith('write') else '#kindergarten', '#kidsactivities', '#preschool']
+        parts = post.get('instagram', '').split('\n\n')
+        head = '\n\n'.join(parts[:2])                                 # başlık + videonun kendi metni
+        hope = _pick(ABC, title)
+        post['instagram'] = '\n\n'.join([head, hope] + parts[2:])
+        post['tiktok'] = (f"{head}\n\n{hope}\n\n📌 Save it for your next quiet moment together\n💬 Which one would your little one try first?\n"
+                          f"🦊 For parents of 4–7 year olds: getfenek.com/abc\n\n{' '.join(tags)}")
         post['tags'] = tags
     elif slug == 'fenek' and post.get('tiktok'):
         hope = _pick(FENEK, title)

@@ -155,6 +155,12 @@ def main():
         if only and slug not in only:
             continue
         accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p] and (not os.environ.get('PLAT') or p == os.environ['PLAT'])}
+        if 'tt' not in accs and ch.get('tt_since') and os.environ.get('PLAT') != 'ig':   # sadece Buffer'da bağlı TikTok (12-21 abc)
+            try:
+                if buffer_tt.channel((data.get('buffer') or {}).get('key'), ch.get('tt_name')):
+                    accs['tt'] = {'since': ch['tt_since'], 'username': ch['tt_name']}
+            except Exception as e:  # noqa: BLE001
+                print(f'{slug}: Buffer kanalı okunamadı {e}')
         due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state) or (FORCE and only and NOW))}
         if not due:
             continue

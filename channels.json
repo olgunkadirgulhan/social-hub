@@ -238,6 +238,10 @@
       "#toddleractivities",
       "#homeschool"
     ],
-    "warm": 2
+    "warm": 2,
+    "tt_name": "fenek.abc",
+    "tt_brand": true,
+    "tt_since": "2026-12-21T09:00:00+00:00",
+    "no_repeat": true
   }
 }

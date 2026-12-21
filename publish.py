@@ -17,6 +17,7 @@ from pathlib import Path
 
 import requests
 
+import buffer_tt
 import ig
 import tt
 import vault
@@ -189,6 +190,7 @@ def main():
                 print(f"→ {plat} {slug}: {post.get('title')} ({len(mp4) / 1e6:.1f} MB)")
                 if DRY:
                     break
+                bch = None
                 try:
                     if plat == 'ig':
                         cap = five_tags(post['instagram'], post.get('tags') or ch.get('tags'))
@@ -205,6 +207,12 @@ def main():
                             except Exception as e:  # noqa: BLE001
                                 print(f'ilk yorum yazılamadı: {e}')
                         ref = mid
+                    elif (bch := buffer_tt.channel((data.get('buffer') or {}).get('key'), ch.get('tt_name'))):
+                        # 12-21: Buffer'a bağlı TikTok → tam otomatik, herkese açık
+                        bp = buffer_tt.post(data['buffer']['key'], bch, mp4, post['tiktok'], brand=bool(ch.get('tt_brand')))
+                        ref = bp['id']
+                        tg(f"✅ TikTok'ta paylaşıldı — {ch['name']} (@{ch['tt_name']})\n{post.get('title', '')}\n{bp.get('externalLink') or ''}" if bp['status'] == 'sent'
+                           else f"⏳ TikTok'a gönderildi, onay bekleniyor — {ch['name']} (@{ch['tt_name']})\n{post.get('title', '')}")
                     elif PANEL_SECRET and not ch.get('tt_inbox'):
                         q = queue_tt(ch, slug, post, mp4)
                         ref = q['id']
@@ -222,6 +230,8 @@ def main():
                     break
                 if plat == 'ig':
                     tg(f"✅ Instagram'da paylaşıldı — {ch['name']} (@{accs['ig'].get('username', slug)})\n{post.get('title', '')}\n{ig.permalink(accs['ig'], ref)}")
+                elif bch:
+                    pass                                      # Buffer: mesaj yukarıda gitti
                 elif PANEL_SECRET and not ch.get('tt_inbox'):
                     pass                                      # panel: link Telegram'a yukarıda gitti
                 elif tt_mode != 'inbox' and tt.LAST_LEVEL != 'PUBLIC_TO_EVERYONE':

@@ -183,6 +183,8 @@ def main():
                     continue                                  # YouTube'da henüz yayında değil (Marble)
                 if post.get('carousel') and plat != 'ig':
                     continue                                  # kaydırmalı gönderi yalnız Instagram (fenek ig-en)
+                if plat == 'tt' and not post.get('tiktok'):
+                    continue                                  # TikTok açıklaması olmayan eski artifact (12-21)
                 mp4 = files.get('video.mp4', b'')
                 print(f"→ {plat} {slug}: {post.get('title')} ({len(mp4) / 1e6:.1f} MB)")
                 if DRY:

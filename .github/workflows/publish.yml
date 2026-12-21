@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write      # ig-studio / ig-abc üretimini tetikler
 
 concurrency:
   group: publish
@@ -33,6 +33,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:
+      # 12-21: GitHub cron'u güvenilmez (saatlerce gecikti/atladı) → üretimi, cron-job.org'un her saat tetiklediği bu iş başlatır
+      - name: Studio + ABC videosunu üret
+        if: github.event_name == 'workflow_dispatch' && !inputs.only && !inputs.dry && !inputs.force
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          case "$(date -u +%H)" in
+            12) gh workflow run ig-studio.yml -f slot=0 ;;
+            16) gh workflow run ig-studio.yml -f slot=1 ;;
+            21) if [ "$(date -u +%Y%m%d)" -ge 20261226 ]; then gh workflow run ig-studio.yml -f slot=2; fi ;;
+            14|22) gh workflow run ig-abc.yml ;;
+          esac
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:

@@ -87,7 +87,7 @@ def enhance(slug, post):
     elif slug == 'fenek' and post.get('tiktok'):
         hope = _pick(FENEK, title)
         tags = FENEK_EXAM if re.search(r'9\. ?s[ıi]n[ıi]f', title, re.I) else FENEK_TAGS
-        post['tiktok'] = (f"{_strip(post['tiktok'])}\n\n{hope}\n\n📌 Kaydet, yarın tekrar et\n💬 Hangisi sana yeniydi? Yoruma yaz\n🦊 Her gün ücretsiz pratik: getfenek.com\n\n{' '.join(tags)}")
+        post['tiktok'] = (f"{_strip(post['tiktok']).splitlines()[0].strip()}\n\n{hope}\n\n📌 Kaydet, yarın tekrar et\n💬 Hangisi sana yeniydi? Yoruma yaz\n🦊 Her gün ücretsiz pratik: getfenek.com\n\n{' '.join(tags)}")
         head, sep, rest = post.get('instagram', '').partition('\n\n')
         if sep:
             post['instagram'] = f"{head}\n\n{hope}\n\n{rest}"

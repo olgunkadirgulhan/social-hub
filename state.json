@@ -644,6 +644,11 @@
    "at": "2026-12-21T13:01+00:00",
    "ref": "18023983253986668",
    "title": "6 palavras em inglês: Roupas"
+  },
+  "ig:olgunkadirgulhan/social-hub#17398182903": {
+   "at": "2026-12-21T15:01+00:00",
+   "ref": "17876878032646504",
+   "title": "ABC #3: write_A"
   }
  },
  "last": {
@@ -656,7 +661,7 @@
   "ig:arabic": "2026-12-20T17:59:57.279958+00:00",
   "ig:brasil": "2026-12-21T13:01:14.145057+00:00",
   "ig:studio": "2026-12-20T17:01:12.040192+00:00",
-  "ig:abc": "2026-12-20T23:01:14.929905+00:00"
+  "ig:abc": "2026-12-21T15:01:18.830627+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -776,7 +781,8 @@
   "50662657087": "ig-abc.yml",
   "50796270568": "ig-en.yml",
   "50795564015": "ig-tr.yml",
-  "50795842998": "ig-pt.yml"
+  "50795842998": "ig-pt.yml",
+  "50706375121": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -810,7 +816,7 @@
   "ig:olgunkadirgulhan/fenek-shorts#17321171509": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17324599107": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17381587742": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17436045326": 2
+  "ig:olgunkadirgulhan/fenek-shorts#17436045326": 3
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -972,6 +978,7 @@
   "18124583233959041": "",
   "18118437191581194": "ig-abc",
   "18073232660685386": "oyun",
-  "18023983253986668": "kelime"
+  "18023983253986668": "kelime",
+  "17876878032646504": "ig-abc"
  }
 }

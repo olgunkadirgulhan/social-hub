@@ -36,4 +36,5 @@ def secrets(data):
         out += [acc.get('token'), acc.get('user_token')]
     for acc in data.get('tt', {}).values():
         out += [acc.get('access'), acc.get('refresh')]
+    out.append((data.get('buffer') or {}).get('key'))
     return [s for s in out if s]

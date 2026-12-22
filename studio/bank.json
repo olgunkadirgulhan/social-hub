@@ -1,81 +1,395 @@
 [
-"bigger_en.mp4",
-"business_en.mp4",
-"car_en.mp4",
-"dialogue_en.mp4",
-"howlong_en.mp4",
-"listing_en.mp4",
-"pastyou_en.mp4",
-"product_en.mp4",
-"real_bread_en.mp4",
-"real_cats_en.mp4",
-"real_honey_en.mp4",
-"realcost_en.mp4",
-"thennow_en.mp4",
-"versus_en.mp4",
-"bigger_ar.mp4",
-"bigger_de.mp4",
-"bigger_es.mp4",
-"bigger_fr.mp4",
-"bigger_it.mp4",
-"bigger_pt.mp4",
-"bigger_ru.mp4",
-"bigger_tr.mp4",
-"bigger_uk.mp4",
-"dialogue_ar.mp4",
-"dialogue_de.mp4",
-"dialogue_es.mp4",
-"dialogue_fr.mp4",
-"dialogue_it.mp4",
-"dialogue_pt.mp4",
-"dialogue_ru.mp4",
-"dialogue_tr.mp4",
-"dialogue_uk.mp4",
-"howlong_ar.mp4",
-"howlong_de.mp4",
-"howlong_es.mp4",
-"howlong_fr.mp4",
-"howlong_it.mp4",
-"howlong_pt.mp4",
-"howlong_ru.mp4",
-"howlong_tr.mp4",
-"howlong_uk.mp4",
-"pastyou_ar.mp4",
-"pastyou_de.mp4",
-"pastyou_es.mp4",
-"pastyou_fr.mp4",
-"pastyou_it.mp4",
-"pastyou_pt.mp4",
-"pastyou_ru.mp4",
-"pastyou_tr.mp4",
-"pastyou_uk.mp4",
-"realcost_ar.mp4",
-"realcost_de.mp4",
-"realcost_es.mp4",
-"realcost_fr.mp4",
-"realcost_it.mp4",
-"realcost_pt.mp4",
-"realcost_ru.mp4",
-"photos_tr.mp4",
-"realcost_uk.mp4",
-"thennow_ar.mp4",
-"thennow_de.mp4",
-"thennow_es.mp4",
-"thennow_fr.mp4",
-"thennow_it.mp4",
-"thennow_pt.mp4",
-"thennow_ru.mp4",
-"realcost_tr.mp4",
-"thennow_uk.mp4",
-"versus_ar.mp4",
-"versus_de.mp4",
-"versus_es.mp4",
-"versus_fr.mp4",
-"versus_it.mp4",
-"versus_pt.mp4",
-"versus_ru.mp4",
-"skit_tr.mp4",
-"versus_uk.mp4",
-"thennow_tr.mp4",
-"versus_tr.mp4"
+ {
+  "file": "talk3d_newyear_en.mp4",
+  "kind": "talk",
+  "hook": "Still no New Year video for your shop? 🎄",
+  "body": "Say thank you, share one thing you're proud of, show one thing that's coming. That's the whole video.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ],
+  "until": "2026-12-31"
+ },
+ {
+  "file": "mix3d_winter_en.mp4",
+  "kind": "scene",
+  "hook": "Your New Year video, before midnight 🎁",
+  "body": "Pick a scene, type your shop's name, post it.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ],
+  "until": "2026-12-31"
+ },
+ {
+  "file": "ad3d_pizza_en.mp4",
+  "kind": "scene",
+  "hook": "This pizza is not real 🍕",
+  "body": "It's a 3D model. Your restaurant's name goes right above it.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "talk3d_nocamera_en.mp4",
+  "kind": "talk",
+  "hook": "POV: you hate cameras but post every day 😅",
+  "body": "She never filmed a thing. She typed the lines and these two did the talking.",
+  "tags": [
+   "#animation",
+   "#contentcreator",
+   "#storytelling",
+   "#aivideo",
+   "#ai"
+  ]
+ },
+ {
+  "file": "mix3d_food_en.mp4",
+  "kind": "scene",
+  "hook": "Which one are you ordering? 🍕🍔🍣",
+  "body": "Six food videos. None of this food is real, it's all 3D.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "ad3d_roket_en.mp4",
+  "kind": "scene",
+  "hook": "Launching something? 🚀",
+  "body": "Give it a countdown, not just a post.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "talk3d_upstairs_en.mp4",
+  "kind": "talk",
+  "hook": "Read the last line twice 👀",
+  "body": "\"I live on the top floor.\" A horror story in twenty seconds. Should we write part two?",
+  "tags": [
+   "#animation",
+   "#contentcreator",
+   "#storytelling",
+   "#aivideo",
+   "#ai"
+  ]
+ },
+ {
+  "file": "mix3d_creator_en.mp4",
+  "kind": "scene",
+  "hook": "What is your channel about? 🎙️",
+  "body": "Six openers for six kinds of channels. Tell us yours below 👇",
+  "tags": [
+   "#contentcreator",
+   "#youtuber",
+   "#animation",
+   "#aivideo",
+   "#youtubeshorts"
+  ]
+ },
+ {
+  "file": "ad3d_fincan_en.mp4",
+  "kind": "scene",
+  "hook": "Good morning from your cafe ☕",
+  "body": "Twelve seconds, your name, one perfect cup.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "talk3d_january_en.mp4",
+  "kind": "talk",
+  "hook": "Tag the friend who said \"in January\" 😂",
+  "body": "Three Januaries later, the camera is no longer an excuse.",
+  "tags": [
+   "#animation",
+   "#contentcreator",
+   "#storytelling",
+   "#aivideo",
+   "#ai"
+  ],
+  "until": "2027-01-31"
+ },
+ {
+  "file": "mix3d_places_en.mp4",
+  "kind": "scene",
+  "hook": "Where would you go first? 🌍",
+  "body": "Forest, beach, tulip fields, space or snow?",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "ad3d_hediye_en.mp4",
+  "kind": "scene",
+  "hook": "There's something in the box 🎁",
+  "body": "Type a name, send it to one person.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "talk3d_restaurant_en.mp4",
+  "kind": "talk",
+  "hook": "3 videos every small restaurant should post 👩‍🍳",
+  "body": "The dish people ask about. The story behind one recipe. A busy kitchen. Which one would you watch first?",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "mix3d_shops_en.mp4",
+  "kind": "scene",
+  "hook": "Which shop would you walk into? 🛍️",
+  "body": "Flowers, bakery, beauty, spa, dentist, fashion. Every one deserves its own video.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "ad3d_burger_en.mp4",
+  "kind": "scene",
+  "hook": "Hungry yet? This burger is 3D 🍔",
+  "body": "No food stylist, no lights, no camera.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "talk3d_mechanic_en.mp4",
+  "kind": "talk",
+  "hook": "\"I turn the music up\" 🚗😂",
+  "body": "Be honest: have you ever fixed your car this way?",
+  "tags": [
+   "#animation",
+   "#contentcreator",
+   "#storytelling",
+   "#aivideo",
+   "#ai"
+  ]
+ },
+ {
+  "file": "mix3d_sport_en.mp4",
+  "kind": "scene",
+  "hook": "Pick your sport 🏆",
+  "body": "Teams, gyms, school tournaments: your name goes up there in 3D.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "ad3d_lunapark_en.mp4",
+  "kind": "scene",
+  "hook": "Your name in lights 🎡",
+  "body": "What would you write on it?",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "talk3d_hook_en.mp4",
+  "kind": "talk",
+  "hook": "Stop starting your videos with \"hello\" ✋",
+  "body": "Same topic, different first second. Write the first line of your next video in the comments 👇",
+  "tags": [
+   "#contentcreator",
+   "#youtuber",
+   "#marketing",
+   "#aivideo",
+   "#youtubeshorts"
+  ]
+ },
+ {
+  "file": "mix3d_moments_en.mp4",
+  "kind": "scene",
+  "hook": "Who would you send one to? 💌",
+  "body": "Birthdays, weddings, graduations. Type a name and it's theirs.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "ad3d_anahtar_en.mp4",
+  "kind": "scene",
+  "hook": "Somebody just got their first keys 🔑",
+  "body": "A small video for a very big day.",
+  "tags": [
+   "#realestate",
+   "#smallbusiness",
+   "#marketing",
+   "#aivideo",
+   "#contentcreator"
+  ]
+ },
+ {
+  "file": "talk3d_zanzibar_en.mp4",
+  "kind": "talk",
+  "hook": "A war that was over before lunch ⏱️",
+  "body": "The Anglo-Zanzibar War, 27 August 1896. It lasted less than 45 minutes.",
+  "tags": [
+   "#facts",
+   "#history",
+   "#didyouknow",
+   "#aivideo",
+   "#animation"
+  ]
+ },
+ {
+  "file": "mix3d_kids_en.mp4",
+  "kind": "scene",
+  "hook": "Which one would your kid pick? 🧸",
+  "body": "Storybooks, toy trains and a sleepy bunny.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "ad3d_podcast_en.mp4",
+  "kind": "scene",
+  "hook": "Your podcast needs an opening shot 🎙️",
+  "body": "Type the name of your show and pick a scene.",
+  "tags": [
+   "#podcast",
+   "#contentcreator",
+   "#youtuber",
+   "#aivideo",
+   "#animation"
+  ]
+ },
+ {
+  "file": "talk3d_listing_en.mp4",
+  "kind": "talk",
+  "hook": "The worst way to show a home 🏡",
+  "body": "Twenty photos and no story. Sell the morning, not the square metres.",
+  "tags": [
+   "#realestate",
+   "#smallbusiness",
+   "#marketing",
+   "#aivideo",
+   "#contentcreator"
+  ]
+ },
+ {
+  "file": "ad3d_dugun_en.mp4",
+  "kind": "scene",
+  "hook": "A save-the-date they'll actually open 💍",
+  "body": "Two names, one flower arch.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "talk3d_firstone_en.mp4",
+  "kind": "talk",
+  "hook": "Nobody remembers your first video 🌅",
+  "body": "That's the best thing about it. Go and make the bad one today.",
+  "tags": [
+   "#contentcreator",
+   "#youtuber",
+   "#motivation",
+   "#aivideo",
+   "#youtubeshorts"
+  ]
+ },
+ {
+  "file": "ad3d_dunya_en.mp4",
+  "kind": "scene",
+  "hook": "Your name, bigger than the world 🌍",
+  "body": "Yes, that's a full 3D Earth.",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ },
+ {
+  "file": "ad3d_sushi_en.mp4",
+  "kind": "scene",
+  "hook": "Sushi, but make it 3D 🍣",
+  "body": "Your restaurant's name goes on top.",
+  "tags": [
+   "#smallbusiness",
+   "#contentcreator",
+   "#marketing",
+   "#aivideo",
+   "#smallbusinessowner"
+  ]
+ },
+ {
+  "file": "ad3d_kupa_en.mp4",
+  "kind": "scene",
+  "hook": "Who deserves this trophy? 🏆",
+  "body": "Tag them below 👇",
+  "tags": [
+   "#animation",
+   "#3d",
+   "#contentcreator",
+   "#aivideo",
+   "#smallbusiness"
+  ]
+ }
 ]

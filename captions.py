@@ -62,7 +62,12 @@ def enhance(slug, post):
     if slug == 'studio':
         end = _pick(STUDIO_END, title)
         m = re.match(r'Studio #\d+: ([a-z]+)_(?:.*_)?([a-z]{2})\.mp4$', title)
-        if m and m[1] in STUDIO:
+        if post.get('hook'):   # 12-22 yeni 3D motor bankası: metin videonun kendisine ait (studio/bank.json)
+            tags = post['vtags']
+            how = ("Made with Fennec Studio: type the lines, pick the characters and the place, and they say it for you." if post.get('kind') == 'talk'
+                   else "Made with Fennec Studio: type a name, pick a 3D scene, download the video.")
+            core = f"{post['hook']}\n\n{post['body']}\n\n{how}\n\n{end}"
+        elif m and m[1] in STUDIO:
             hook, body, tags = STUDIO[m[1]]
             lang = f" In {LANG[m[2]]}, too." if m[2] in LANG else ''
             core = f"{hook}\n\n{body}\n\nMade with Fennec Studio: one sentence in, a video with voice and captions out.{lang}\n\n{end}"

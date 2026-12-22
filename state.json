@@ -684,6 +684,11 @@
    "at": "2026-12-21T23:01+00:00",
    "ref": "6b29afeb14f5e292b14fb457",
    "title": "ABC #4: maze"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#17491089602": {
+   "at": "2026-12-22T00:01+00:00",
+   "ref": "6b29be70b73269c56608f8d0",
+   "title": "Faceless Lab: Why YouTube Faceless Niche Payouts Vary (RPM & Rules)"
   }
  },
  "last": {
@@ -697,7 +702,7 @@
   "ig:brasil": "2026-12-21T22:01:21.752134+00:00",
   "ig:studio": "2026-12-21T17:47:27.082288+00:00",
   "ig:abc": "2026-12-21T23:01:14.364446+00:00",
-  "tt:studio": "2026-12-21T17:47:27.082288+00:00",
+  "tt:studio": "2026-12-22T00:01:16.475807+00:00",
   "tt:abc": "2026-12-21T23:01:14.364446+00:00"
  },
  "runs": {
@@ -826,7 +831,8 @@
   "50900054096": "ig-ar.yml",
   "50899792588": "ig-pt.yml",
   "50899574488": "ig-en.yml",
-  "50909522206": "ig-abc.yml"
+  "50909522206": "ig-abc.yml",
+  "50928131389": "videos.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -861,7 +867,8 @@
   "ig:olgunkadirgulhan/bloop-bonkers#17324599107": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17381587742": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17436045326": 3,
-  "ig:olgunkadirgulhan/fenek-shorts#17481680128": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17481680128": 1,
+  "ig:olgunkadirgulhan/faceless-lab#17491089602": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

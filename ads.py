@@ -49,5 +49,6 @@ def report(slug, preset):
 if __name__ == '__main__':
     for s in (os.environ.get('ONLY') or 'fenek').split(','):
         txt = report(s, os.environ.get('DATE') or 'yesterday')
-        print(txt)
+        if not os.environ.get('GITHUB_ACTIONS'):   # repo herkese açık (12-23): rapor yalnız Telegram'a
+            print(txt)
         tg(txt)

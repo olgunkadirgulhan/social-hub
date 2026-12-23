@@ -66,5 +66,6 @@ if __name__ == '__main__':
     days = int(os.environ.get('DAYS') or 7)
     for s in (os.environ.get('ONLY') or 'fenek').split(','):
         txt = report(s, days)
-        print(txt)
+        if not os.environ.get('GITHUB_ACTIONS'):   # repo herkese açık (12-23): rapor yalnız Telegram'a
+            print(txt)
         tg(txt)

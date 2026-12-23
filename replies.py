@@ -157,13 +157,13 @@ def dm_replies(slug, acc, done, dry):
         msg = ai_reply(slug, '', m['message'], rules=DM_RULES[slug], links=True)
         if not msg or msg == 'SKIP':
             done[m['id']] = 'atla'; continue   # cevap üretilemedi → insan bakar
-        print(f"{slug} DM @{m['from'].get('username')}: {m['message'][:60]!r} → {msg}")
+        print(f'{slug}: DM cevaplanıyor')   # repo herkese açık: içerik ve kullanıcı adı loga/state'e yazılmaz
         if dry:
             continue
         try:
             ig._ok(requests.post(f'{G}/{ig.VER}/me/messages', timeout=30, params={'access_token': tok},
                                  json={'recipient': {'id': m['from']['id']}, 'message': {'text': msg}}))
-            done[m['id']] = msg
+            done[m['id']] = 'dm'
         except Exception as e:  # noqa: BLE001
             print(f'{slug}: DM cevabı gitmedi {e}')
 

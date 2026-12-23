@@ -1,20 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/paw-rivals#16678823116": {
-   "at": "2026-12-13T18:01+00:00",
-   "ref": "17919976731490143",
-   "title": "Part 2: Mochi vs Koda: Who Handled Thunder & Sunflower Better? 🐾"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#16678823116": {
-   "at": "2026-12-13T18:01+00:00",
-   "ref": "_Gtt249FTcoC",
-   "title": "Part 2: Mochi vs Koda: Who Handled Thunder & Sunflower Better? 🐾"
-  },
-  "ig:olgunkadirgulhan/fenek-shorts#16656452561": {
-   "at": "2026-12-13T18:01+00:00",
-   "ref": "17935375416426158",
-   "title": "6 Almanca cümle: Yolculuk"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#16690458954": {
    "at": "2026-12-13T19:01+00:00",
    "ref": "18083751143406353",
@@ -769,14 +754,24 @@
    "at": "2026-12-23T17:01+00:00",
    "ref": "6b2bff3ddd84ee16c20af36e",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Soru ve küçük kelimeler | Ders 7"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#17670503642": {
+   "at": "2026-12-23T18:01+00:00",
+   "ref": "18122836514104768",
+   "title": "Team Cat or Team Dog? Thunder & Sushi 🤔"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#17670503642": {
+   "at": "2026-12-23T18:01+00:00",
+   "ref": "3LWtof3mySG8",
+   "title": "Team Cat or Team Dog? Thunder & Sushi 🤔"
   }
  },
  "last": {
   "ig:fenek": "2026-12-23T17:01:16.798113+00:00",
-  "ig:paw": "2026-12-22T18:01:16.228722+00:00",
+  "ig:paw": "2026-12-23T18:01:17.994065+00:00",
   "ig:bloop": "2026-12-22T19:01:13.430096+00:00",
   "tt:fenek": "2026-12-23T17:01:16.798113+00:00",
-  "tt:paw": "2026-12-22T18:01:16.228722+00:00",
+  "tt:paw": "2026-12-23T18:01:17.994065+00:00",
   "ig:english": "2026-12-23T17:01:16.798113+00:00",
   "ig:arabic": "2026-12-23T09:01:14.213875+00:00",
   "ig:brasil": "2026-12-23T14:38:55.849495+00:00",
@@ -975,7 +970,7 @@
   "ig:olgunkadirgulhan/fenek-shorts#17571976139": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17610986605": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17658680571": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17657034402": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17657034402": 2
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1033,7 +1028,8 @@
   "17944783410401759": "Team dog 🐶 noted! Who wins next round?",
   "17989567224065945": "Thanks for voting Team Cat! At least the pup gets to enjoy the fireworks without a treasure hunt. 🦊",
   "18126532570938425": "Thanks for the support, Team Dog! 🦊",
-  "17983270833152422": "atla"
+  "17983270833152422": "atla",
+  "17997099753073041": "atla"
  },
  "fmt": {
   "18082647590420675": "bulmaca",
@@ -1169,6 +1165,7 @@
   "18118415345463041": "ig-abc",
   "18075036902509845": "ig-studio",
   "18120520226047329": "cumle",
-  "17911017951347785": "videos"
+  "17911017951347785": "videos",
+  "18122836514104768": ""
  }
 }

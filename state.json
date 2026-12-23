@@ -774,6 +774,16 @@
    "at": "2026-12-23T21:01+00:00",
    "ref": "18111949298339435",
    "title": "6 palavras em inglês: Natureza e estações"
+  },
+  "ig:olgunkadirgulhan/faceless-lab#17697428948": {
+   "at": "2026-12-23T22:01+00:00",
+   "ref": "18359660164266546",
+   "title": "Faceless Lab: Do Fast Cuts Really Help YouTube Shorts Retention?"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#17697428948": {
+   "at": "2026-12-23T22:01+00:00",
+   "ref": "6b2c45573503cc1080ce3d78",
+   "title": "Faceless Lab: Do Fast Cuts Really Help YouTube Shorts Retention?"
   }
  },
  "last": {
@@ -785,9 +795,9 @@
   "ig:english": "2026-12-23T17:01:16.798113+00:00",
   "ig:arabic": "2026-12-23T19:01:10.425090+00:00",
   "ig:brasil": "2026-12-23T21:01:18.460857+00:00",
-  "ig:studio": "2026-12-23T17:01:16.798113+00:00",
+  "ig:studio": "2026-12-23T22:01:11.406471+00:00",
   "ig:abc": "2026-12-23T15:01:13.841090+00:00",
-  "tt:studio": "2026-12-23T17:01:16.798113+00:00",
+  "tt:studio": "2026-12-23T22:01:11.406471+00:00",
   "tt:abc": "2026-12-23T15:01:13.841090+00:00"
  },
  "runs": {
@@ -944,7 +954,9 @@
   "51415122835": "ig-pt.yml",
   "51414373109": "ig-en.yml",
   "51415411853": "ig-tr.yml",
-  "51415445364": "ig-ar.yml"
+  "51415445364": "ig-ar.yml",
+  "51417980366": "videos.yml",
+  "51448317550": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1183,6 +1195,7 @@
   "18122836514104768": "",
   "18183735898481985": "",
   "18046665731836520": "kelime",
-  "18111949298339435": "kelime"
+  "18111949298339435": "kelime",
+  "18359660164266546": "videos"
  }
 }

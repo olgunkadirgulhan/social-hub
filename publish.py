@@ -10,8 +10,10 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -151,9 +153,11 @@ def main():
             print(f'::add-mask::{s}')
     dirty = refresh_all(data)
     tt_mode = os.environ.get('TT_MODE') or 'inbox'
-    for slug, ch in chans.items():
+    fmt_lock = threading.Lock()
+
+    def one(slug, ch):   # 12-23: kanallar paralel — IG/Buffer işleme beklemesi sırayla olunca Actions dakikasını yiyordu
         if only and slug not in only:
-            continue
+            return
         accs = {p: data[p][slug] for p in ('ig', 'tt') if slug in data[p] and (not os.environ.get('PLAT') or p == os.environ['PLAT'])}
         if 'tt' not in accs and ch.get('tt_since') and os.environ.get('PLAT') != 'ig':   # sadece Buffer'da bağlı TikTok (12-21 abc)
             try:
@@ -163,7 +167,7 @@ def main():
                 print(f'{slug}: Buffer kanalı okunamadı {e}')
         due = {p: s for p, acc in accs.items() if (s := slot_open(ch, acc, p, slug, state) or (FORCE and only and NOW))}
         if not due:
-            continue
+            return
         for plat in due:
             # yuvaya özel kaynak (12-02 fenek: 09 UTC İngilizce ig-en, 17 UTC Türkçe Almanca videos.yml)
             wf = (ch.get('slot_wf') or {}).get(str(due[plat].hour), ch.get('workflow')) if isinstance(due[plat], datetime) else ch.get('workflow')
@@ -186,7 +190,7 @@ def main():
                     post = json.loads(files['post.json'])
                 except Exception as e:  # noqa: BLE001
                     print(f'{key}: indirilemedi {e}'); continue
-                if ch.get('no_repeat') and any(k.startswith(f'{plat}:') and v.get('title') == post.get('title') for k, v in state['posted'].items()):
+                if ch.get('no_repeat') and any(k.startswith(f'{plat}:') and v.get('title') == post.get('title') for k, v in list(state['posted'].items())):
                     continue                                  # aynı banka videosu son 10 günde paylaşıldı (12-21 studio)
                 if plat == 'ig' or post.get('tiktok'):
                     captions.enhance(slug, post)
@@ -252,11 +256,20 @@ def main():
                     tg(f"✅ TikTok'ta paylaşıldı — {ch['name']} (@{accs['tt'].get('username', slug)})\n{post.get('title', '')}")
                 state['posted'][key] = {'at': NOW.isoformat(timespec='minutes'), 'ref': str(ref), 'title': post.get('title')}
                 if plat == 'ig':   # insights.py formatları karşılaştırır (12-10)
-                    fm = state.setdefault('fmt', {}); fm[str(ref)] = post.get('format') or state['runs'].get(str(a['workflow_run']['id']), '').replace('.yml', '')
-                    state['fmt'] = dict(list(fm.items())[-500:])
+                    with fmt_lock:
+                        fm = state.setdefault('fmt', {}); fm[str(ref)] = post.get('format') or state['runs'].get(str(a['workflow_run']['id']), '').replace('.yml', '')
+                        state['fmt'] = dict(list(fm.items())[-500:])
                 state['last'][f'{plat}:{slug}'] = (NOW.replace(hour=23, minute=59) if FORCE else NOW).isoformat()   # elle gönderim o günün yuvalarını doldurur (yeni hesapta günde 1 kuralı bozulmasın)
                 print(f'✓ {key} → {ref}')
                 break
+
+    def safe(item):   # bir kanalın hatası diğerlerini ve state kaydını düşürmesin (kayıt düşerse aynı video tekrar gider)
+        try:
+            one(*item)
+        except Exception as e:  # noqa: BLE001
+            print(f'{item[0]}: beklenmeyen hata {type(e).__name__}: {e}')
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(safe, chans.items()))
     cutoff = (NOW - timedelta(days=10)).isoformat()
     state['posted'] = {k: v for k, v in state['posted'].items() if v['at'] >= cutoff}
     state['runs'] = dict(list(state['runs'].items())[-300:])

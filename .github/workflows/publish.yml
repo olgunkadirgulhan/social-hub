@@ -1,8 +1,8 @@
 name: publish
-# Kanal repolarının 'social-*' videolarını Instagram Reels + TikTok'a koyar. cron-job.org her saat :50'de tetikler; GitHub cron yedek.
+# Kanal repolarının 'social-*' videolarını Instagram Reels + TikTok'a koyar. cron-job.org günde 16 kez :00'da tetikler (UTC 0,3,6,9,10,12-19,21-23); GitHub cron yedek.
 on:
   schedule:
-    - cron: "50 * * * *"
+    - cron: "50 10,18 * * *"   # yalnız yedek; özel repo dakikası sınırlı (12-23)
   workflow_dispatch:
     inputs:
       only:

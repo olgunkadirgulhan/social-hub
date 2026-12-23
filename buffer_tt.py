@@ -1,12 +1,14 @@
 """TikTok'u Buffer (ücretsiz plan, 3 kanal) üzerinden OTOMATİK ve herkese açık yayınlar (12-21; kendi TikTok uygulamamız denetimsiz → sadece gizli).
 Anahtar: vault data['buffer']['key']. Kanal eşleşmesi: channels.json 'tt_name' = TikTok kullanıcı adı."""
 import base64
+import threading
 import time
 
 import requests
 
 API, UP = 'https://api.buffer.com', 'https://uploads.buffer.com/uploads'
 _ch = None
+_lock = threading.Lock()
 
 
 def _q(key, query, var=None):
@@ -25,12 +27,14 @@ def channel(key, name):
     global _ch
     if not key or not name:
         return None
-    if _ch is None:
-        _ch = {}
-        for o in _q(key, '{account{organizations{id}}}')['account']['organizations']:
-            for c in _q(key, 'query($o:OrganizationId!){channels(input:{organizationId:$o}){id name service}}', {'o': o['id']})['channels']:
-                if c['service'] == 'tiktok':
-                    _ch[c['name'].lower()] = (c['id'], o['id'])
+    with _lock:   # kanallar paralel: liste tamamlanmadan başka iş parçacığı yarım liste görmesin
+        if _ch is None:
+            found = {}
+            for o in _q(key, '{account{organizations{id}}}')['account']['organizations']:
+                for c in _q(key, 'query($o:OrganizationId!){channels(input:{organizationId:$o}){id name service}}', {'o': o['id']})['channels']:
+                    if c['service'] == 'tiktok':
+                        found[c['name'].lower()] = (c['id'], o['id'])
+            _ch = found
     return _ch.get(name.lower())
 
 

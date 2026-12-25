@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/paw-rivals#16888737645": {
-   "at": "2026-12-15T18:01+00:00",
-   "ref": "18021775418966838",
-   "title": "Cats Do This, Dogs Do That: Cucumber & Map 😂"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#16888737645": {
-   "at": "2026-12-15T18:01+00:00",
-   "ref": "7pXZDpCN7Fj8",
-   "title": "Cats Do This, Dogs Do That: Cucumber & Map 😂"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#16916848031": {
    "at": "2026-12-15T19:01+00:00",
    "ref": "18027568568722970",
@@ -859,14 +849,24 @@
    "at": "2026-12-25T17:24+00:00",
    "ref": "18022485464967128",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ İnsanlar ve aile | Ders 9"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#17853273209": {
+   "at": "2026-12-25T18:01+00:00",
+   "ref": "18086144630770008",
+   "title": "CAT vs DOG (Mail & Napkin) 🐱🐶"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#17853273209": {
+   "at": "2026-12-25T18:01+00:00",
+   "ref": "5h6PogDb8PVl",
+   "title": "CAT vs DOG (Mail & Napkin) 🐱🐶"
   }
  },
  "last": {
   "ig:fenek": "2026-12-25T17:24:34.579298+00:00",
-  "ig:paw": "2026-12-24T18:01:15.006924+00:00",
+  "ig:paw": "2026-12-25T18:01:15.595081+00:00",
   "ig:bloop": "2026-12-24T19:01:09.837131+00:00",
   "tt:fenek": "2026-12-25T17:01:17.025737+00:00",
-  "tt:paw": "2026-12-24T18:01:15.006924+00:00",
+  "tt:paw": "2026-12-25T18:01:15.595081+00:00",
   "ig:english": "2026-12-25T17:01:17.025737+00:00",
   "ig:arabic": "2026-12-25T17:01:17.025737+00:00",
   "ig:brasil": "2026-12-25T12:01:15.665759+00:00",
@@ -1317,6 +1317,7 @@
   "18110441804531888": "ig-studio",
   "18120791870024937": "kelime",
   "18129105977471679": "cumle",
-  "18022485464967128": "videos"
+  "18022485464967128": "videos",
+  "18086144630770008": ""
  }
 }

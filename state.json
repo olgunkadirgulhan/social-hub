@@ -864,6 +864,16 @@
    "at": "2026-12-25T19:01+00:00",
    "ref": "18070016291802045",
    "title": "Normal vs Psychopath 😂 Chips & Fish Bowl"
+  },
+  "ig:olgunkadirgulhan/faceless-lab#17867995795": {
+   "at": "2026-12-25T22:01+00:00",
+   "ref": "18121815973840611",
+   "title": "Faceless Lab: Why Weak Script Lines Hurt Shorts (Before vs After)"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#17867995795": {
+   "at": "2026-12-25T22:01+00:00",
+   "ref": "6b2ee8556a8dfd2bf7f3a546",
+   "title": "Faceless Lab: Why Weak Script Lines Hurt Shorts (Before vs After)"
   }
  },
  "last": {
@@ -875,9 +885,9 @@
   "ig:english": "2026-12-25T17:01:17.025737+00:00",
   "ig:arabic": "2026-12-25T17:01:17.025737+00:00",
   "ig:brasil": "2026-12-25T19:01:16.697729+00:00",
-  "ig:studio": "2026-12-25T17:01:17.025737+00:00",
+  "ig:studio": "2026-12-25T22:01:09.116133+00:00",
   "ig:abc": "2026-12-25T15:01:16.194015+00:00",
-  "tt:studio": "2026-12-25T17:01:17.025737+00:00",
+  "tt:studio": "2026-12-25T22:01:09.116133+00:00",
   "tt:abc": "2026-12-25T15:01:16.194015+00:00"
  },
  "runs": {
@@ -1060,7 +1070,9 @@
   "51832165317": "ig-ar.yml",
   "51831655837": "ig-en.yml",
   "51831954546": "ig-pt.yml",
-  "51832123780": "ig-tr.yml"
+  "51832123780": "ig-tr.yml",
+  "51833886726": "videos.yml",
+  "51854349133": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1329,6 +1341,7 @@
   "18022485464967128": "videos",
   "18086144630770008": "",
   "18141879694658360": "kelime",
-  "18070016291802045": ""
+  "18070016291802045": "",
+  "18121815973840611": "videos"
  }
 }

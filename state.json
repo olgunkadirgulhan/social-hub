@@ -924,6 +924,11 @@
    "at": "2026-12-26T19:01+00:00",
    "ref": "18105330401424076",
    "title": "The Worst Interview Ever 🤧 | Mimi vs Her Clone Ep 4"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#17875627890": {
+   "at": "2026-12-26T22:01+00:00",
+   "ref": "6b3039d96a8dfd2bf768fc28",
+   "title": "Faceless Lab: Why YouTube RPM Varies by Niche and Audience (Faceless Channel Guide)"
   }
  },
  "last": {
@@ -937,7 +942,7 @@
   "ig:brasil": "2026-12-26T18:01:10.954237+00:00",
   "ig:studio": "2026-12-26T17:01:10.702083+00:00",
   "ig:abc": "2026-12-26T15:01:11.365401+00:00",
-  "tt:studio": "2026-12-26T17:01:10.702083+00:00",
+  "tt:studio": "2026-12-26T22:01:23.665491+00:00",
   "tt:abc": "2026-12-26T15:01:11.365401+00:00"
  },
  "runs": {
@@ -1133,7 +1138,10 @@
   "51972082372": "ig-studio.yml",
   "51984735120": "ig-ar.yml",
   "51984594157": "ig-pt.yml",
-  "51984732574": "ig-tr.yml"
+  "51984732574": "ig-tr.yml",
+  "51854795165": "videos.yml",
+  "52008036518": "ig-studio.yml",
+  "52015018128": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1176,7 +1184,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17657034402": 2,
   "ig:olgunkadirgulhan/fenek-shorts#17763693200": 2,
   "ig:olgunkadirgulhan/fenek-shorts#17860128973": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17908522598": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17908522598": 1,
+  "ig:olgunkadirgulhan/faceless-lab#17875627890": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

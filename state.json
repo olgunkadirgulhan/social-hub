@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/paw-rivals#17009953415": {
-   "at": "2026-12-16T18:01+00:00",
-   "ref": "17961761334332563",
-   "title": "Cat Owners vs Dog Owners Know This (Doorbell & Mango) 😂"
-  },
-  "tt:olgunkadirgulhan/paw-rivals#17009953415": {
-   "at": "2026-12-16T18:01+00:00",
-   "ref": "TXlEmDOYNHai",
-   "title": "Cat Owners vs Dog Owners Know This (Doorbell & Mango) 😂"
-  },
   "ig:olgunkadirgulhan/bloop-bonkers#17036936582": {
    "at": "2026-12-16T19:01+00:00",
    "ref": "18159726766465373",
@@ -914,17 +904,37 @@
    "at": "2026-12-26T17:01+00:00",
    "ref": "6b2ff3e42b0a8710745a0ece",
    "title": "6 Almanca cümle: Kafede"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17908522598": {
+   "at": "2026-12-26T18:01+00:00",
+   "ref": "18024821633956446",
+   "title": "6 كلمات إنجليزية: في المدينة"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17926216648": {
+   "at": "2026-12-26T18:01+00:00",
+   "ref": "17925875754549649",
+   "title": "6 palavras em inglês: Fazer compras"
+  },
+  "ig:olgunkadirgulhan/paw-rivals#17916352661": {
+   "at": "2026-12-26T18:01+00:00",
+   "ref": "18081848756760158",
+   "title": "The Cat Found the Vet Card 😨 | Vet Day Ep 1"
+  },
+  "tt:olgunkadirgulhan/paw-rivals#17916352661": {
+   "at": "2026-12-26T18:01+00:00",
+   "ref": "hFkIdOO6oT7n",
+   "title": "The Cat Found the Vet Card 😨 | Vet Day Ep 1"
   }
  },
  "last": {
   "ig:fenek": "2026-12-26T17:01:10.702083+00:00",
-  "ig:paw": "2026-12-25T18:01:15.595081+00:00",
+  "ig:paw": "2026-12-26T18:01:10.954237+00:00",
   "ig:bloop": "2026-12-25T19:01:16.697729+00:00",
   "tt:fenek": "2026-12-26T17:01:10.702083+00:00",
-  "tt:paw": "2026-12-25T18:01:15.595081+00:00",
+  "tt:paw": "2026-12-26T18:01:10.954237+00:00",
   "ig:english": "2026-12-26T17:01:10.702083+00:00",
-  "ig:arabic": "2026-12-26T09:01:14.198061+00:00",
-  "ig:brasil": "2026-12-26T12:01:17.096929+00:00",
+  "ig:arabic": "2026-12-26T18:01:10.954237+00:00",
+  "ig:brasil": "2026-12-26T18:01:10.954237+00:00",
   "ig:studio": "2026-12-26T17:01:10.702083+00:00",
   "ig:abc": "2026-12-26T15:01:11.365401+00:00",
   "tt:studio": "2026-12-26T17:01:10.702083+00:00",
@@ -1120,7 +1130,10 @@
   "51958075790": "ig-abc.yml",
   "51944699557": "ig-studio.yml",
   "51977666309": "videos.yml",
-  "51972082372": "ig-studio.yml"
+  "51972082372": "ig-studio.yml",
+  "51984735120": "ig-ar.yml",
+  "51984594157": "ig-pt.yml",
+  "51984732574": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1402,6 +1415,9 @@
   "17981401356178027": "ig-studio",
   "18150116041593046": "kelime",
   "18199141861398457": "ig-studio",
-  "18069077651527052": "cumle"
+  "18069077651527052": "cumle",
+  "18024821633956446": "kelime",
+  "17925875754549649": "kelime",
+  "18081848756760158": ""
  }
 }

@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/bloop-bonkers#17150487379": {
-   "at": "2026-12-17T19:01+00:00",
-   "ref": "18093021587330799",
-   "title": "Jojo's Chaotic Day: Darts & Snowball 💀"
-  },
-  "ig:olgunkadirgulhan/paw-rivals#17125013610": {
-   "at": "2026-12-17T19:01+00:00",
-   "ref": "17982314265177078",
-   "title": "Cats vs Dogs: Bath & Lemon Edition 😹"
-  },
   "ig:olgunkadirgulhan/fenek-shorts#17140142684": {
    "at": "2026-12-18T09:01+00:00",
    "ref": "18219792871317872",
@@ -964,6 +954,16 @@
    "at": "2026-12-27T18:01+00:00",
    "ref": "WudVY1mDeAks",
    "title": "Cats vs Dogs: New Bed & First Snow Edition 😹"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17992101863": {
+   "at": "2026-12-27T19:01+00:00",
+   "ref": "18184779523395620",
+   "title": "6 English sentences: Daily routine"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17991248622": {
+   "at": "2026-12-27T19:01+00:00",
+   "ref": "18001784709099079",
+   "title": "6 palavras em inglês: Tempo e estações"
   }
  },
  "last": {
@@ -972,9 +972,9 @@
   "ig:bloop": "2026-12-26T19:01:11.079462+00:00",
   "tt:fenek": "2026-12-27T17:01:11.131552+00:00",
   "tt:paw": "2026-12-27T18:01:17.023778+00:00",
-  "ig:english": "2026-12-27T13:01:10.447843+00:00",
+  "ig:english": "2026-12-27T19:01:11.335981+00:00",
   "ig:arabic": "2026-12-27T17:01:11.131552+00:00",
-  "ig:brasil": "2026-12-27T12:01:11.403232+00:00",
+  "ig:brasil": "2026-12-27T19:01:11.335981+00:00",
   "ig:studio": "2026-12-27T17:01:11.131552+00:00",
   "ig:abc": "2026-12-27T15:01:09.701459+00:00",
   "tt:studio": "2026-12-27T17:01:11.131552+00:00",
@@ -1183,7 +1183,10 @@
   "52105364604": "ig-studio.yml",
   "52119496836": "ig-abc.yml",
   "52134284963": "ig-studio.yml",
-  "52140022208": "videos.yml"
+  "52140022208": "videos.yml",
+  "52149844096": "ig-en.yml",
+  "52150033341": "ig-ar.yml",
+  "52149982709": "ig-pt.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1229,7 +1232,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17908522598": 1,
   "ig:olgunkadirgulhan/faceless-lab#17875627890": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17926576368": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17972486951": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17972486951": 1,
+  "ig:olgunkadirgulhan/bloop-bonkers#17994130236": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1485,6 +1489,8 @@
   "18045538181895275": "ig-studio",
   "18099358580286010": "videos",
   "18124461652973999": "kelime",
-  "18029837684725734": ""
+  "18029837684725734": "",
+  "18184779523395620": "cumle",
+  "18001784709099079": "kelime"
  }
 }

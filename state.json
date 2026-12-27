@@ -934,6 +934,11 @@
    "at": "2026-12-27T10:01+00:00",
    "ref": "18083957423756338",
    "title": "6 كلمات إنجليزية: التسوق"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#17972915335": {
+   "at": "2026-12-27T12:01+00:00",
+   "ref": "17895122697468973",
+   "title": "6 palavras em inglês: No médico"
   }
  },
  "last": {
@@ -944,7 +949,7 @@
   "tt:paw": "2026-12-26T18:01:10.954237+00:00",
   "ig:english": "2026-12-26T17:01:10.702083+00:00",
   "ig:arabic": "2026-12-27T10:01:08.332102+00:00",
-  "ig:brasil": "2026-12-26T18:01:10.954237+00:00",
+  "ig:brasil": "2026-12-27T12:01:11.403232+00:00",
   "ig:studio": "2026-12-26T22:27:13.083842+00:00",
   "ig:abc": "2026-12-26T23:01:13.731449+00:00",
   "tt:studio": "2026-12-26T22:01:23.665491+00:00",
@@ -1146,7 +1151,10 @@
   "51984732574": "ig-tr.yml",
   "51854795165": "videos.yml",
   "52008036518": "ig-studio.yml",
-  "52015018128": "ig-abc.yml"
+  "52015018128": "ig-abc.yml",
+  "52100350871": "ig-pt.yml",
+  "52100273797": "ig-ar.yml",
+  "52100409236": "ig-en.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1191,7 +1199,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17860128973": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17908522598": 1,
   "ig:olgunkadirgulhan/faceless-lab#17875627890": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17926576368": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17926576368": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#17972486951": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1438,6 +1447,7 @@
   "18087052718741868": "videos",
   "18135843670864750": "ig-abc",
   "18651835111050616": "cumle",
-  "18083957423756338": "kelime"
+  "18083957423756338": "kelime",
+  "17895122697468973": "kelime"
  }
 }

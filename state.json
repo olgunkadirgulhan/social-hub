@@ -969,17 +969,32 @@
    "at": "2026-12-28T13:01+00:00",
    "ref": "6b325dd7f6a868c2c9365dc9",
    "title": "Studio #7: ad3d_pizza_en.mp4"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#18052844753": {
+   "at": "2026-12-28T14:01+00:00",
+   "ref": "18143211907656165",
+   "title": "6 palavras em inglês: Esporte e hobbies"
+  },
+  "ig:olgunkadirgulhan/fenek-shorts#18053898185": {
+   "at": "2026-12-28T14:01+00:00",
+   "ref": "18009755421003000",
+   "title": "German mini scene: Separate bills 😂"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#18053812628": {
+   "at": "2026-12-28T14:01+00:00",
+   "ref": "6b326c4cb92eeac1a488847e",
+   "title": "Almanca mini sahne: Sadece 5 dakika rötar 😂"
   }
  },
  "last": {
   "ig:fenek": "2026-12-27T17:01:11.131552+00:00",
   "ig:paw": "2026-12-27T18:01:17.023778+00:00",
   "ig:bloop": "2026-12-27T21:01:10.424896+00:00",
-  "tt:fenek": "2026-12-27T17:01:11.131552+00:00",
+  "tt:fenek": "2026-12-28T14:01:15.220434+00:00",
   "tt:paw": "2026-12-27T18:01:17.023778+00:00",
-  "ig:english": "2026-12-27T19:01:11.335981+00:00",
+  "ig:english": "2026-12-28T14:01:15.220434+00:00",
   "ig:arabic": "2026-12-28T10:01:15.446442+00:00",
-  "ig:brasil": "2026-12-27T19:01:11.335981+00:00",
+  "ig:brasil": "2026-12-28T14:01:15.220434+00:00",
   "ig:studio": "2026-12-28T13:01:18.806065+00:00",
   "ig:abc": "2026-12-27T23:01:10.627913+00:00",
   "tt:studio": "2026-12-28T13:01:18.806065+00:00",
@@ -1196,7 +1211,11 @@
   "52151091491": "videos.yml",
   "52170839874": "ig-studio.yml",
   "52177960346": "ig-abc.yml",
-  "52290571232": "ig-studio.yml"
+  "52290571232": "ig-studio.yml",
+  "52304866886": "ig-en.yml",
+  "52303883898": "ig-tr.yml",
+  "52304549949": "ig-pt.yml",
+  "52304202355": "ig-ar.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1244,7 +1263,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#17926576368": 1,
   "ig:olgunkadirgulhan/fenek-shorts#17972486951": 1,
   "ig:olgunkadirgulhan/bloop-bonkers#17994130236": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#17991248675": 1
+  "ig:olgunkadirgulhan/fenek-shorts#17991248675": 1,
+  "ig:olgunkadirgulhan/fenek-shorts#18053812628": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1507,6 +1527,8 @@
   "18364407679169775": "videos",
   "18045478736821157": "ig-abc",
   "18155394103584295": "kelime",
-  "17985645774140118": "ig-studio"
+  "17985645774140118": "ig-studio",
+  "18143211907656165": "kelime",
+  "18009755421003000": "skit"
  }
 }

@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#17218650437": {
-   "at": "2026-12-18T13:01+00:00",
-   "ref": "18229782481342549",
-   "title": "Almanca pratik: Havalimanında"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#17218650437": {
-   "at": "2026-12-18T13:01+00:00",
-   "ref": "qVElAj774zJB",
-   "title": "Almanca pratik: Havalimanında"
-  },
   "tt:olgunkadirgulhan/fenek-shorts#17247571627": {
    "at": "2026-12-18T17:01+00:00",
    "ref": "ToPaqo0P4ZS1",
@@ -969,6 +959,16 @@
    "at": "2026-12-28T10:01+00:00",
    "ref": "18155394103584295",
    "title": "6 كلمات إنجليزية: الطقس والفصول"
+  },
+  "ig:olgunkadirgulhan/social-hub#18000612085": {
+   "at": "2026-12-28T13:01+00:00",
+   "ref": "17985645774140118",
+   "title": "Studio #8: cast3d_bananacoffee_en.mp4"
+  },
+  "tt:olgunkadirgulhan/social-hub#17986036298": {
+   "at": "2026-12-28T13:01+00:00",
+   "ref": "6b325dd7f6a868c2c9365dc9",
+   "title": "Studio #7: ad3d_pizza_en.mp4"
   }
  },
  "last": {
@@ -980,9 +980,9 @@
   "ig:english": "2026-12-27T19:01:11.335981+00:00",
   "ig:arabic": "2026-12-28T10:01:15.446442+00:00",
   "ig:brasil": "2026-12-27T19:01:11.335981+00:00",
-  "ig:studio": "2026-12-27T22:01:08.739034+00:00",
+  "ig:studio": "2026-12-28T13:01:18.806065+00:00",
   "ig:abc": "2026-12-27T23:01:10.627913+00:00",
-  "tt:studio": "2026-12-27T22:01:08.739034+00:00",
+  "tt:studio": "2026-12-28T13:01:18.806065+00:00",
   "tt:abc": "2026-12-27T23:01:10.627913+00:00"
  },
  "runs": {
@@ -1195,7 +1195,8 @@
   "52174669401": "videos.yml",
   "52151091491": "videos.yml",
   "52170839874": "ig-studio.yml",
-  "52177960346": "ig-abc.yml"
+  "52177960346": "ig-abc.yml",
+  "52290571232": "ig-studio.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1505,6 +1506,7 @@
   "18121177231827382": "",
   "18364407679169775": "videos",
   "18045478736821157": "ig-abc",
-  "18155394103584295": "kelime"
+  "18155394103584295": "kelime",
+  "17985645774140118": "ig-studio"
  }
 }

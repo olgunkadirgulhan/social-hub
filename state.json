@@ -1004,6 +1004,16 @@
    "at": "2026-12-28T22:01+00:00",
    "ref": "6b32dcd3342c77b88159f54c",
    "title": "Faceless Lab: YouTube Automation Niches: 3 Monetization Myths vs Facts"
+  },
+  "ig:olgunkadirgulhan/social-hub#18092445878": {
+   "at": "2026-12-28T23:01+00:00",
+   "ref": "17973870948196545",
+   "title": "ABC #18: parent_stars"
+  },
+  "tt:olgunkadirgulhan/social-hub#18092445878": {
+   "at": "2026-12-28T23:01+00:00",
+   "ref": "6b32ea6b87798c4a5e5f9bb5",
+   "title": "ABC #18: parent_stars"
   }
  },
  "last": {
@@ -1016,9 +1026,9 @@
   "ig:arabic": "2026-12-28T19:01:13.123397+00:00",
   "ig:brasil": "2026-12-28T14:01:15.220434+00:00",
   "ig:studio": "2026-12-28T17:01:20.794465+00:00",
-  "ig:abc": "2026-12-28T15:01:19.334014+00:00",
+  "ig:abc": "2026-12-28T23:01:16.122173+00:00",
   "tt:studio": "2026-12-28T22:01:16.619237+00:00",
-  "tt:abc": "2026-12-28T15:01:19.334014+00:00"
+  "tt:abc": "2026-12-28T23:01:16.122173+00:00"
  },
  "runs": {
   "46848988653": "ig-en.yml",
@@ -1292,7 +1302,7 @@
   "ig:olgunkadirgulhan/fenek-shorts#18053812628": 2,
   "ig:olgunkadirgulhan/fenek-shorts#18052743239": 2,
   "ig:olgunkadirgulhan/bloop-bonkers#18078451271": 1,
-  "ig:olgunkadirgulhan/faceless-lab#18001827579": 1
+  "ig:olgunkadirgulhan/faceless-lab#18001827579": 2
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1564,6 +1574,7 @@
   "18138773944690631": "videos",
   "18120120080037670": "",
   "17974160133215850": "kelime",
-  "17885129190662979": ""
+  "17885129190662979": "",
+  "17973870948196545": "ig-abc"
  }
 }

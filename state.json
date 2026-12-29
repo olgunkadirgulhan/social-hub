@@ -1,15 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#17304527226": {
-   "at": "2026-12-19T13:01+00:00",
-   "ref": "18124305692100758",
-   "title": "6 Almanca cümle: Aile"
-  },
-  "tt:olgunkadirgulhan/fenek-shorts#17249989803": {
-   "at": "2026-12-19T13:01+00:00",
-   "ref": "WN8HMyeTbIzN",
-   "title": "Almanca pratik: İş görüşmesi"
-  },
   "ig:olgunkadirgulhan/social-hub#17315275751": {
    "at": "2026-12-19T14:52+00:00",
    "ref": "18132925195848414",
@@ -1024,20 +1014,35 @@
    "at": "2026-12-29T09:01+00:00",
    "ref": "6b33773b13c76ae06232e102",
    "title": "Almanca mini sahne: İş görüşmesi 😂"
+  },
+  "ig:olgunkadirgulhan/social-hub#18088270377": {
+   "at": "2026-12-29T13:01+00:00",
+   "ref": "18106678538648563",
+   "title": "Studio #10: talk3d_nocamera_en.mp4"
+  },
+  "tt:olgunkadirgulhan/social-hub#18065981126": {
+   "at": "2026-12-29T13:01+00:00",
+   "ref": "6b33af4c929979eff73d7c43",
+   "title": "Studio #9: cast3d_hotcold_en.mp4"
+  },
+  "tt:olgunkadirgulhan/fenek-shorts#18144049475": {
+   "at": "2026-12-29T13:01+00:00",
+   "ref": "6b33afbd8c7ad6599fc00257",
+   "title": "6 Almanca cümle: Doktorda"
   }
  },
  "last": {
   "ig:fenek": "2026-12-29T09:01:10.539806+00:00",
   "ig:paw": "2026-12-28T18:01:20.854204+00:00",
   "ig:bloop": "2026-12-28T21:01:20.760453+00:00",
-  "tt:fenek": "2026-12-29T09:01:10.539806+00:00",
+  "tt:fenek": "2026-12-29T13:01:14.345476+00:00",
   "tt:paw": "2026-12-28T18:01:20.854204+00:00",
   "ig:english": "2026-12-29T09:01:10.539806+00:00",
   "ig:arabic": "2026-12-29T09:01:10.539806+00:00",
   "ig:brasil": "2026-12-29T09:01:10.539806+00:00",
-  "ig:studio": "2026-12-29T03:01:12.402945+00:00",
+  "ig:studio": "2026-12-29T13:01:14.345476+00:00",
   "ig:abc": "2026-12-28T23:01:16.122173+00:00",
-  "tt:studio": "2026-12-28T22:01:16.619237+00:00",
+  "tt:studio": "2026-12-29T13:01:14.345476+00:00",
   "tt:abc": "2026-12-28T23:01:16.122173+00:00"
  },
  "runs": {
@@ -1265,7 +1270,10 @@
   "52401573490": "ig-pt.yml",
   "52402069714": "ig-tr.yml",
   "52400707637": "ig-en.yml",
-  "52402081891": "ig-ar.yml"
+  "52402081891": "ig-ar.yml",
+  "52516109821": "ig-studio.yml",
+  "52523950061": "ig-ar.yml",
+  "52523734252": "ig-tr.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1317,7 +1325,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#18053812628": 2,
   "ig:olgunkadirgulhan/fenek-shorts#18052743239": 2,
   "ig:olgunkadirgulhan/bloop-bonkers#18078451271": 1,
-  "ig:olgunkadirgulhan/faceless-lab#18001827579": 3
+  "ig:olgunkadirgulhan/faceless-lab#18001827579": 3,
+  "ig:olgunkadirgulhan/fenek-shorts#18144049475": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",
@@ -1595,6 +1604,7 @@
   "18044034581845307": "kelime",
   "18454058557130225": "kelime",
   "18034953845858590": "kelime",
-  "17935347855430640": "skit"
+  "17935347855430640": "skit",
+  "18106678538648563": "ig-studio"
  }
 }

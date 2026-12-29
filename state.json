@@ -1292,7 +1292,10 @@
   "52524120957": "ig-pt.yml",
   "52536479111": "ig-abc.yml",
   "52558748469": "ig-studio.yml",
-  "52567397860": "videos.yml"
+  "52567397860": "videos.yml",
+  "52603911215": "ig-pt.yml",
+  "52604412221": "ig-tr.yml",
+  "52604429077": "ig-ar.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,

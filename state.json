@@ -1044,6 +1044,16 @@
    "at": "2026-12-29T19:01+00:00",
    "ref": "18009619794037839",
    "title": "A Totally Normal Day for Ziggy... 💀 (Controller & Grapes)"
+  },
+  "ig:olgunkadirgulhan/social-hub#18183127061": {
+   "at": "2026-12-29T22:01+00:00",
+   "ref": "18208366294376551",
+   "title": "Studio #11: cast3d_giraffe_en.mp4"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#18097330596": {
+   "at": "2026-12-29T22:01+00:00",
+   "ref": "6b342ddc83506ddaddf2fa88",
+   "title": "Faceless Lab: Quality vs Quantity for Faceless Channels: 3 Beginner Mistakes"
   }
  },
  "last": {
@@ -1055,9 +1065,9 @@
   "ig:english": "2026-12-29T09:01:10.539806+00:00",
   "ig:arabic": "2026-12-29T17:01:13.307665+00:00",
   "ig:brasil": "2026-12-29T17:01:13.307665+00:00",
-  "ig:studio": "2026-12-29T17:01:13.307665+00:00",
+  "ig:studio": "2026-12-29T22:01:10.749554+00:00",
   "ig:abc": "2026-12-29T15:01:09.740875+00:00",
-  "tt:studio": "2026-12-29T17:01:13.307665+00:00",
+  "tt:studio": "2026-12-29T22:01:10.749554+00:00",
   "tt:abc": "2026-12-29T15:01:09.740875+00:00"
  },
  "runs": {
@@ -1295,7 +1305,9 @@
   "52567397860": "videos.yml",
   "52603911215": "ig-pt.yml",
   "52604412221": "ig-tr.yml",
-  "52604429077": "ig-ar.yml"
+  "52604429077": "ig-ar.yml",
+  "52612874319": "ig-studio.yml",
+  "52623063926": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1636,6 +1648,7 @@
   "18664605553027955": "kelime",
   "18089553596380766": "",
   "18007674897032591": "videos",
-  "18009619794037839": ""
+  "18009619794037839": "",
+  "18208366294376551": "ig-studio"
  }
 }

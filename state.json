@@ -1094,6 +1094,11 @@
    "at": "2026-12-30T21:01+00:00",
    "ref": "18506031247104817",
    "title": "6 English sentences: Talking about the weather"
+  },
+  "tt:olgunkadirgulhan/faceless-lab#18272203446": {
+   "at": "2026-12-30T22:01+00:00",
+   "ref": "6b357fc82d966fc1e3d9b087",
+   "title": "Faceless Lab: 15-Second vs 60-Second Shorts: Which Length Works Best?"
   }
  },
  "last": {
@@ -1107,7 +1112,7 @@
   "ig:brasil": "2026-12-30T17:01:16.816601+00:00",
   "ig:studio": "2026-12-30T17:01:16.816601+00:00",
   "ig:abc": "2026-12-30T15:01:14.067648+00:00",
-  "tt:studio": "2026-12-30T17:01:16.816601+00:00",
+  "tt:studio": "2026-12-30T22:01:11.098834+00:00",
   "tt:abc": "2026-12-30T15:01:14.067648+00:00"
  },
  "runs": {
@@ -1360,7 +1365,10 @@
   "52826456488": "ig-tr.yml",
   "52826524511": "ig-ar.yml",
   "52826206304": "ig-pt.yml",
-  "52825710005": "ig-en.yml"
+  "52825710005": "ig-en.yml",
+  "52828608568": "videos.yml",
+  "52839103288": "ig-studio.yml",
+  "52848766758": "ig-abc.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1418,7 +1426,8 @@
   "ig:olgunkadirgulhan/fenek-shorts#18198714689": 1,
   "ig:olgunkadirgulhan/fenek-shorts#18180566709": 1,
   "ig:olgunkadirgulhan/fenek-shorts#18239281468": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#18238681446": 1
+  "ig:olgunkadirgulhan/fenek-shorts#18238681446": 1,
+  "ig:olgunkadirgulhan/faceless-lab#18272203446": 1
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

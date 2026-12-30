@@ -1,10 +1,5 @@
 {
  "posted": {
-  "ig:olgunkadirgulhan/fenek-shorts#17359987972": {
-   "at": "2026-12-20T11:01+00:00",
-   "ref": "18110878601198724",
-   "title": "6 كلمات إنجليزية: في البيت"
-  },
   "ig:olgunkadirgulhan/social-hub#17319063488": {
    "at": "2026-12-20T13:01+00:00",
    "ref": "18176592862461981",
@@ -1323,7 +1318,10 @@
   "52604429077": "ig-ar.yml",
   "52612874319": "ig-studio.yml",
   "52623063926": "ig-abc.yml",
-  "52653666742": "ig-games.yml"
+  "52653666742": "ig-games.yml",
+  "52745340942": "ig-tr.yml",
+  "52745335230": "ig-ar.yml",
+  "52745436842": "ig-pt.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,

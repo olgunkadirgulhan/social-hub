@@ -171,6 +171,8 @@ def main():
         for plat in due:
             # yuvaya özel kaynak (12-02 fenek: 09 UTC İngilizce ig-en, 17 UTC Türkçe Almanca videos.yml)
             wf = (ch.get('slot_wf') or {}).get(str(due[plat].hour), ch.get('workflow')) if isinstance(due[plat], datetime) else ch.get('workflow')
+            if plat == 'tt' and ch.get('tt_workflow'):
+                wf = ch['tt_workflow']                        # TikTok'a yalnız bu kaynak (2027-01-01 fenek: cümle ~190, yazılı serisi ~60 izlenme)
             try:   # liste = tercih sırası (fenek 17 UTC: önce ig-tr karakter/cümle, o gün yoksa eski videos.yml)
                 # 'sahip/repo:workflow' = başka repodan kaynak (12-20 studio 22 UTC: faceless-lab Short'u, yoksa ig-studio)
                 arts = []

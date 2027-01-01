@@ -210,7 +210,7 @@ def main():
                     if plat == 'ig':
                         cap = five_tags(post['instagram'], post.get('tags') or ch.get('tags'))
                         mid = (ig.post_carousel(accs['ig'], post['carousel'], cap) if post.get('carousel')
-                               else ig.post_reel(accs['ig'], mp4, cap))
+                               else ig.post_reel(accs['ig'], mp4, cap, thumb_ms=post.get('thumb_ms')))
                         if ch.get('story') and mp4:                   # Reel'i Story olarak da paylaş (takipçiye hatırlatma)
                             try:
                                 ig.post_reel(accs['ig'], mp4, '', story=True)

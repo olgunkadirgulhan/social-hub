@@ -29,14 +29,14 @@ def base(acc):
     return 'https://graph.facebook.com' if acc.get('api') == 'fb' else G
 
 
-def post_reel(acc, mp4, caption, story=False):
+def post_reel(acc, mp4, caption, story=False, thumb_ms=None):
     """story=True: aynı video Story olarak (açıklama/sticker yok — API izin vermiyor)."""
     tok, uid, G = acc['token'], acc['user_id'], base(acc)
     for k in range(3):   # 12-10: yeni hesapta rupload geçici 'ProcessingFailedError' verdi → yeni container ile 3 deneme
         cid = _ok(requests.post(f'{G}/{VER}/{uid}/media', timeout=60, data=(
             {'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': tok} if story else
             {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true',
-             'access_token': tok})))['id']
+             **({'thumb_offset': int(thumb_ms)} if thumb_ms else {}), 'access_token': tok})))['id']
         try:
             _ok(requests.post(f'https://rupload.facebook.com/ig-api-upload/{VER}/{cid}', data=mp4, timeout=900,
                               headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(len(mp4))}))

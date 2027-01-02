@@ -1435,7 +1435,9 @@
   "53192801882": "ig-ar.yml",
   "53191506599": "ig-en.yml",
   "53199040747": "ig-studio.yml",
-  "53206163792": "ig-abc.yml"
+  "53206163792": "ig-abc.yml",
+  "53291869369": "ig-ar.yml",
+  "53291918704": "ig-pt.yml"
  },
  "fails": {
   "tt:olgunkadirgulhan/paw-rivals#13862764736": 1,
@@ -1500,7 +1502,7 @@
   "ig:olgunkadirgulhan/fenek-shorts#18329283075": 1,
   "ig:olgunkadirgulhan/fenek-shorts#18355179043": 1,
   "ig:olgunkadirgulhan/fenek-shorts#18399962705": 1,
-  "ig:olgunkadirgulhan/fenek-shorts#18403045252": 2
+  "ig:olgunkadirgulhan/fenek-shorts#18403045252": 3
  },
  "replied": {
   "18080708939535735": "Çok güzel! 🦊 Yarın tekrar etmeyi unutma.",

@@ -65,6 +65,8 @@ def enhance(slug, post):
         if post.get('hook'):   # 12-22 yeni 3D motor bankası: metin videonun kendisine ait (studio/bank.json)
             tags = post['vtags']
             how = ("Made with Fennec Studio: type the lines, pick the characters and the place, and they say it for you." if post.get('kind') == 'talk'
+                   else "Made with Fennec Studio's own 3D engine: write what happens, pick one of 12 looks and watch it play." if post.get('kind') == 'film'
+                   else "Made with Fennec Studio: pick a cartoon presenter, type the words, and they say it for you." if post.get('kind') == 'presenter'
                    else "Made with Fennec Studio: type a name, pick a 3D scene, download the video.")
             core = f"{post['hook']}\n\n{post['body']}\n\n{how}\n\n{end}"
         elif m and m[1] in STUDIO:
